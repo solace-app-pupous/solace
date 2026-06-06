@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+venv/
+*.log
+.env
+db.sqlite3
+media/
+staticfiles/
+logs/*.log
+frontend/solace-app/node_modules/
+frontend/solace-app/dist/
+frontend/solace-app/.angular/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
