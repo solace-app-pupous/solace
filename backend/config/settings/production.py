@@ -1,7 +1,3 @@
-"""
-SOLACE - Production Settings
-Future: Dedicated production server (TBD)
-"""
 from .base import *
 from decouple import config, Csv
 
@@ -17,4 +13,4 @@ CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
 
-print("🌿 Solace — Production Mode")
+print('Solace - Production Mode')
