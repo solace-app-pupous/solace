@@ -1,0 +1,62 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">🪷</div>
+    <span class="logo-text">Solace</span>
+  </div>
+
+  <!-- User Profile Mini -->
+  @if (authService.currentUser(); as user) {
+    <div class="sidebar-user">
+      <span class="user-avatar">{{ user.avatar_emoji }}</span>
+      <div class="user-info">
+        <span class="user-alias">{{ user.alias }}</span>
+        <span class="user-status">{{ user.custom_status || 'Available' }}</span>
+      </div>
+    </div>
+  }
+
+  <!-- Main Nav -->
+  <nav class="sidebar-nav">
+    @for (item of mainItems; track item.label) {
+      <a
+        class="sidebar-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+      >
+        <span class="item-icon">{{ item.icon }}</span>
+        <span class="item-label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- Divider -->
+  <div class="sidebar-divider"></div>
+
+  <!-- Bottom Nav -->
+  <nav class="sidebar-nav sidebar-bottom">
+    @for (item of bottomItems; track item.label) {
+      <a
+        class="sidebar-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        <span class="item-icon">{{ item.icon }}</span>
+        <span class="item-label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" (click)="themeService.toggle()">
+    <span class="toggle-icon">{{ themeService.isDark() ? '☀️' : '🌙' }}</span>
+    <span class="toggle-label">{{ themeService.isDark() ? 'Light Mode' : 'Dark Mode' }}</span>
+  </button>
+
+  <!-- Logout -->
+  <button class="sidebar-logout" (click)="logout()">
+    <span class="item-icon">🚪</span>
+    <span class="item-label">Logout</span>
+  </button>
+</aside>

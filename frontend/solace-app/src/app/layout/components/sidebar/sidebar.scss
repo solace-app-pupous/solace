@@ -1,0 +1,269 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+$sb-teal: #5D9E8F;
+$sb-teal-dark: #4A8A7B;
+$sb-bg: rgba(255, 255, 255, 0.7);
+$sb-text: #3E5C52;
+$sb-text-light: #7A9990;
+$sb-hover: rgba(93, 158, 143, 0.08);
+$sb-active: rgba(93, 158, 143, 0.12);
+$sb-width: 240px;
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: $sb-width;
+  background: $sb-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(93, 158, 143, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: $space-lg $space-md;
+  z-index: $z-fixed;
+  overflow-y: auto;
+
+  @include mobile-only {
+    display: none;
+  }
+}
+
+// --- Logo ---
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-sm;
+  margin-bottom: $space-lg;
+}
+
+.logo-icon {
+  font-size: 2rem;
+}
+
+.logo-text {
+  font-family: 'Quicksand', $font-family;
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: $sb-teal-dark;
+  letter-spacing: 1px;
+}
+
+// --- User Mini Profile ---
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-md;
+  background: $sb-hover;
+  border-radius: $radius-lg;
+  margin-bottom: $space-lg;
+}
+
+.user-avatar {
+  font-size: 1.75rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-alias {
+  font-family: 'Quicksand', $font-family;
+  font-size: $font-size-sm;
+  font-weight: 700;
+  color: $sb-text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-status {
+  font-family: 'Nunito', $font-family;
+  font-size: $font-size-xs;
+  color: $sb-text-light;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// --- Navigation ---
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: 10px $space-md;
+  border-radius: $radius-lg;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+
+  .item-icon {
+    font-size: 1.2rem;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .item-label {
+    font-family: 'Nunito', $font-family;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $sb-text-light;
+    letter-spacing: 0.2px;
+  }
+
+  &:hover {
+    background: $sb-hover;
+
+    .item-label {
+      color: $sb-text;
+    }
+  }
+
+  &.active {
+    background: $sb-active;
+
+    .item-label {
+      color: $sb-teal-dark;
+      font-weight: 700;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      background: $sb-teal;
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+
+// --- Divider ---
+.sidebar-divider {
+  height: 1px;
+  background: rgba(93, 158, 143, 0.1);
+  margin: $space-md 0;
+}
+
+.sidebar-bottom {
+  margin-bottom: auto;
+}
+
+// --- Theme Toggle ---
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: 10px $space-md;
+  border-radius: $radius-lg;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-bottom: $space-xs;
+  font-family: 'Nunito', $font-family;
+
+  .toggle-icon {
+    font-size: 1.2rem;
+    width: 28px;
+    text-align: center;
+  }
+
+  .toggle-label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $sb-text-light;
+  }
+
+  &:hover {
+    background: $sb-hover;
+
+    .toggle-label {
+      color: $sb-text;
+    }
+  }
+}
+
+// --- Logout ---
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: 10px $space-md;
+  border-radius: $radius-lg;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  font-family: 'Nunito', $font-family;
+
+  .item-icon {
+    font-size: 1.2rem;
+    width: 28px;
+    text-align: center;
+  }
+
+  .item-label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $sb-text-light;
+  }
+
+  &:hover {
+    background: rgba(198, 40, 40, 0.06);
+
+    .item-label {
+      color: $solace-red;
+    }
+  }
+}
+
+// --- Dark Theme ---
+:host-context(.dark-theme) {
+  .sidebar {
+    background: rgba(30, 30, 30, 0.9);
+    border-right-color: rgba(93, 158, 143, 0.1);
+  }
+
+  .logo-text { color: #B8D8CF; }
+  .user-alias { color: #D0E8E0; }
+  .user-status { color: #7A9990; }
+  .sidebar-user { background: rgba(93, 158, 143, 0.08); }
+
+  .sidebar-item {
+    .item-label { color: #8AABA0; }
+
+    &:hover {
+      background: rgba(93, 158, 143, 0.08);
+      .item-label { color: #B8D8CF; }
+    }
+
+    &.active {
+      background: rgba(93, 158, 143, 0.12);
+      .item-label { color: #7DBDAD; }
+    }
+  }
+
+  .toggle-label, .sidebar-logout .item-label {
+    color: #8AABA0;
+  }
+}

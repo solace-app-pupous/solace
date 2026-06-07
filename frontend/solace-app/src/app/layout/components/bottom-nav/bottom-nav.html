@@ -1,0 +1,30 @@
+<nav class="bottom-nav">
+  @for (item of navItems; track item.label) {
+    @if (item.label === 'Logout') {
+      <button
+        class="nav-item"
+        (click)="onNavClick(item)"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </button>
+    } @else {
+      <a
+        class="nav-item"
+        [class.center-item]="item.isCenter"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+      >
+        @if (item.isCenter) {
+          <div class="center-circle">
+            <span class="nav-icon">{{ item.icon }}</span>
+          </div>
+        } @else {
+          <span class="nav-icon">{{ item.icon }}</span>
+        }
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    }
+  }
+</nav>
