@@ -144,7 +144,29 @@ class User(AbstractUser):
         default=False,
         help_text="Consent to include anonymized journal data in research"
     )
-
+    
+    # --- Notification Preferences ---
+    notify_mood_reminder = models.BooleanField(
+        default=True,
+        help_text="Receive daily mood check-in reminders"
+    )
+    notify_journal_nudge = models.BooleanField(
+        default=True,
+        help_text="Receive journaling nudges after 3 days of inactivity"
+    )
+    notify_selfcare_reminder = models.BooleanField(
+        default=True,
+        help_text="Receive daily self-care checklist reminders"
+    )
+    notify_community_messages = models.BooleanField(
+        default=True,
+        help_text="Receive notifications for community messages"
+    )
+    notify_affirmations = models.BooleanField(
+        default=True,
+        help_text="Receive daily affirmation messages"
+    )
+    
     # --- Tracking ---
     last_mood_checkin = models.DateTimeField(
         null=True,
