@@ -1,13 +1,22 @@
 """
 SOLACE — Main URL Configuration
+Mental Health Companion for PUP-OUS Students
 """
 from django.contrib import admin
 from django.urls import path, include
+from .api_views import api_root, health_check, version_info, endpoint_list, dashboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # API Routes
+    # API System
+    path('api/', api_root, name='api-root'),
+    path('api/health/', health_check, name='health-check'),
+    path('api/version/', version_info, name='version-info'),
+    path('api/endpoints/', endpoint_list, name='endpoint-list'),
+    path('api/dashboard/', dashboard, name='dashboard'),
+
+    # API Modules
     path('api/auth/', include('apps.accounts.urls')),
     path('api/moods/', include('apps.moods.urls')),
     path('api/journals/', include('apps.journals.urls')),
