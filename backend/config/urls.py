@@ -11,4 +11,5 @@ urlpatterns = [
     path('api/auth/', include('apps.accounts.urls')),
     path('api/moods/', include('apps.moods.urls')),
     path('api/journals/', include('apps.journals.urls')),
+    path('api/wellness/', include('apps.wellness.urls')),
 ]
