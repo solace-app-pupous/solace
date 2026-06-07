@@ -10,4 +10,5 @@ urlpatterns = [
     # API Routes
     path('api/auth/', include('apps.accounts.urls')),
     path('api/moods/', include('apps.moods.urls')),
+    path('api/journals/', include('apps.journals.urls')),
 ]
