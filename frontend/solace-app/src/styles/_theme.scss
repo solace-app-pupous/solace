@@ -1,0 +1,99 @@
+// ============================================================
+// 🌿 SOLACE — Theme (CSS Custom Properties)
+// Light & Dark mode via CSS variables
+// ============================================================
+
+@use 'variables' as *;
+
+// --- Light Theme (Default) ---
+:root,
+.light-theme {
+  // Surfaces
+  --bg: #{$light-bg};
+  --surface: #{$light-surface};
+  --card: #{$light-card};
+
+  // Text
+  --text: #{$light-text};
+  --text-secondary: #{$light-text-secondary};
+  --text-hint: #{$light-text-hint};
+
+  // Borders
+  --border: #{$light-border};
+  --divider: #{$light-divider};
+
+  // Brand
+  --primary: #{$solace-green};
+  --primary-light: #{$solace-green-light};
+  --primary-dark: #{$solace-green-dark};
+  --primary-soft: #{$solace-green-soft};
+
+  --secondary: #{$solace-blue};
+  --secondary-light: #{$solace-blue-light};
+  --secondary-soft: #{$solace-blue-soft};
+
+  --accent: #{$solace-amber};
+  --accent-light: #{$solace-amber-light};
+  --accent-soft: #{$solace-amber-soft};
+
+  --danger: #{$solace-red};
+  --danger-light: #{$solace-red-light};
+  --danger-soft: #{$solace-red-soft};
+
+  // Shadows
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+
+  // Specific
+  --navbar-bg: #{$solace-green-dark};
+  --navbar-text: #FFFFFF;
+  --input-bg: #{$light-surface};
+  --hover-bg: #{$gray-100};
+  --active-bg: #{$solace-green-soft};
+
+  color-scheme: light;
+}
+
+// --- Dark Theme ---
+.dark-theme {
+  --bg: #{$dark-bg};
+  --surface: #{$dark-surface};
+  --card: #{$dark-card};
+
+  --text: #{$dark-text};
+  --text-secondary: #{$dark-text-secondary};
+  --text-hint: #{$dark-text-hint};
+
+  --border: #{$dark-border};
+  --divider: #{$dark-divider};
+
+  --primary: #{$solace-green-light};
+  --primary-light: #{$solace-green};
+  --primary-dark: #{$solace-green-dark};
+  --primary-soft: rgba(46, 125, 50, 0.15);
+
+  --secondary: #{$solace-blue-light};
+  --secondary-light: #{$solace-blue};
+  --secondary-soft: rgba(21, 101, 192, 0.15);
+
+  --accent: #{$solace-amber-light};
+  --accent-light: #{$solace-amber};
+  --accent-soft: rgba(255, 143, 0, 0.15);
+
+  --danger: #{$solace-red-light};
+  --danger-light: #{$solace-red};
+  --danger-soft: rgba(198, 40, 40, 0.15);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+  --navbar-bg: #{$dark-surface};
+  --navbar-text: #{$dark-text};
+  --input-bg: #{$dark-card};
+  --hover-bg: #{$dark-card};
+  --active-bg: rgba(46, 125, 50, 0.2);
+
+  color-scheme: dark;
+}

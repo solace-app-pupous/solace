@@ -1,0 +1,124 @@
+// ============================================================
+// 🌿 SOLACE — Design System Variables
+// "If ever you need help, we are just right here."
+// ============================================================
+
+// --- Brand Colors ---
+$solace-green:       #2E7D32;
+$solace-green-light: #4CAF50;
+$solace-green-dark:  #1B5E20;
+$solace-green-soft:  #E8F5E9;
+
+$solace-blue:        #1565C0;
+$solace-blue-light:  #42A5F5;
+$solace-blue-dark:   #0D47A1;
+$solace-blue-soft:   #E3F2FD;
+
+$solace-amber:       #FF8F00;
+$solace-amber-light: #FFB300;
+$solace-amber-soft:  #FFF8E1;
+
+$solace-red:         #C62828;
+$solace-red-light:   #EF5350;
+$solace-red-soft:    #FFEBEE;
+
+// --- Neutral Colors ---
+$gray-50:   #FAFAFA;
+$gray-100:  #F5F5F5;
+$gray-200:  #EEEEEE;
+$gray-300:  #E0E0E0;
+$gray-400:  #BDBDBD;
+$gray-500:  #9E9E9E;
+$gray-600:  #757575;
+$gray-700:  #616161;
+$gray-800:  #424242;
+$gray-900:  #212121;
+
+// --- Light Theme ---
+$light-bg:           #F5F5F5;
+$light-surface:      #FFFFFF;
+$light-card:         #FFFFFF;
+$light-text:         #212121;
+$light-text-secondary: #616161;
+$light-text-hint:    #9E9E9E;
+$light-border:       #E0E0E0;
+$light-divider:      #EEEEEE;
+
+// --- Dark Theme ---
+$dark-bg:            #121212;
+$dark-surface:       #1E1E1E;
+$dark-card:          #252525;
+$dark-text:          #E0E0E0;
+$dark-text-secondary: #AAAAAA;
+$dark-text-hint:     #757575;
+$dark-border:        #333333;
+$dark-divider:       #2C2C2C;
+
+// --- Typography ---
+$font-family:        'Roboto', 'Segoe UI', sans-serif;
+$font-size-xs:       0.75rem;    // 12px
+$font-size-sm:       0.875rem;   // 14px
+$font-size-base:     1rem;       // 16px
+$font-size-md:       1.125rem;   // 18px
+$font-size-lg:       1.25rem;    // 20px
+$font-size-xl:       1.5rem;     // 24px
+$font-size-2xl:      2rem;       // 32px
+$font-size-3xl:      2.5rem;     // 40px
+
+$font-weight-light:    300;
+$font-weight-regular:  400;
+$font-weight-medium:   500;
+$font-weight-bold:     700;
+
+$line-height-tight:    1.25;
+$line-height-normal:   1.5;
+$line-height-relaxed:  1.75;
+
+// --- Spacing ---
+$space-xs:  0.25rem;   // 4px
+$space-sm:  0.5rem;    // 8px
+$space-md:  1rem;      // 16px
+$space-lg:  1.5rem;    // 24px
+$space-xl:  2rem;      // 32px
+$space-2xl: 3rem;      // 48px
+$space-3xl: 4rem;      // 64px
+
+// --- Border Radius ---
+$radius-sm:    4px;
+$radius-md:    8px;
+$radius-lg:    12px;
+$radius-xl:    16px;
+$radius-2xl:   24px;
+$radius-full:  50%;
+$radius-pill:  999px;
+
+// --- Shadows ---
+$shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md:    0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg:    0 10px 25px rgba(0, 0, 0, 0.12);
+$shadow-xl:    0 20px 40px rgba(0, 0, 0, 0.15);
+$shadow-glow:  0 0 20px rgba(46, 125, 50, 0.3);
+
+// --- Transitions ---
+$transition-fast:   150ms ease;
+$transition-base:   250ms ease;
+$transition-slow:   400ms ease;
+$transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// --- Breakpoints ---
+$bp-xs:   0;
+$bp-sm:   576px;
+$bp-md:   768px;
+$bp-lg:   992px;
+$bp-xl:   1200px;
+$bp-2xl:  1400px;
+
+// --- Z-Index ---
+$z-dropdown:   1000;
+$z-sticky:     1020;
+$z-fixed:      1030;
+$z-backdrop:   1040;
+$z-modal:      1050;
+$z-popover:    1060;
+$z-tooltip:    1070;
+$z-toast:      1080;

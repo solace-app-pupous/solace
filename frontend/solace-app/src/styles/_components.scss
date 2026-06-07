@@ -1,0 +1,308 @@
+// ============================================================
+// 🌿 SOLACE — Reusable Component Styles
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// --- Buttons ---
+.btn {
+  @include btn-base;
+}
+
+.btn-primary {
+  @include btn-base;
+  background: var(--primary);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  @include btn-base;
+  background: var(--secondary);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: $solace-blue-dark;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-outline {
+  @include btn-base;
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-soft);
+  }
+}
+
+.btn-danger {
+  @include btn-base;
+  background: var(--danger);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: $solace-red;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-ghost {
+  @include btn-base;
+  background: transparent;
+  color: var(--text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--hover-bg);
+    color: var(--text);
+  }
+}
+
+.btn-lg {
+  padding: $space-md $space-xl;
+  font-size: $font-size-base;
+}
+
+.btn-sm {
+  padding: $space-xs $space-md;
+  font-size: $font-size-xs;
+}
+
+.btn-icon {
+  @include btn-base;
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: $radius-full;
+  background: transparent;
+  color: var(--text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--hover-bg);
+    color: var(--primary);
+  }
+}
+
+// --- Cards ---
+.solace-card {
+  @include card;
+}
+
+.solace-card-interactive {
+  @include card;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary);
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// --- Form Inputs ---
+.solace-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: $radius-md;
+  transition: all $transition-base;
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-hint);
+  }
+
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.solace-textarea {
+  @extend .solace-input;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.solace-label {
+  display: block;
+  margin-bottom: $space-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: var(--text-secondary);
+}
+
+.form-group {
+  margin-bottom: $space-lg;
+}
+
+.form-error {
+  margin-top: $space-xs;
+  font-size: $font-size-xs;
+  color: var(--danger);
+}
+
+// --- Badges ---
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-pill;
+}
+
+.badge-primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge-secondary {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+}
+
+// --- Divider ---
+.divider {
+  height: 1px;
+  background: var(--divider);
+  margin: $space-lg 0;
+  border: none;
+}
+
+// --- Page Layout ---
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $space-lg;
+
+  @include mobile-only {
+    padding: $space-md;
+  }
+}
+
+.page-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: var(--text);
+  margin-bottom: $space-sm;
+
+  @include mobile-only {
+    font-size: $font-size-xl;
+  }
+}
+
+.page-subtitle {
+  font-size: $font-size-base;
+  color: var(--text-secondary);
+  margin-bottom: $space-xl;
+}
+
+// --- Loading ---
+.solace-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-container {
+  @include flex-column-center;
+  gap: $space-md;
+  padding: $space-3xl;
+  color: var(--text-secondary);
+}
+
+// --- Empty State ---
+.empty-state {
+  @include flex-column-center;
+  gap: $space-md;
+  padding: $space-3xl $space-lg;
+  text-align: center;
+
+  .empty-emoji {
+    font-size: 4rem;
+  }
+
+  .empty-title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    color: var(--text);
+  }
+
+  .empty-message {
+    font-size: $font-size-base;
+    color: var(--text-secondary);
+    max-width: 400px;
+  }
+}
+
+// --- Toast/Snackbar ---
+.solace-toast {
+  position: fixed;
+  bottom: $space-xl;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: $space-md $space-xl;
+  background: var(--card);
+  color: var(--text);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  border-left: 4px solid var(--primary);
+  z-index: $z-toast;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

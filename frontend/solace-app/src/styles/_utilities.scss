@@ -1,0 +1,82 @@
+// ============================================================
+// 🌿 SOLACE — Utility Classes
+// ============================================================
+
+@use 'variables' as *;
+
+// --- Text ---
+.text-primary   { color: var(--primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-hint      { color: var(--text-hint) !important; }
+.text-accent    { color: var(--accent) !important; }
+.text-danger    { color: var(--danger) !important; }
+.text-success   { color: var(--primary) !important; }
+.text-center    { text-align: center !important; }
+.text-right     { text-align: right !important; }
+.text-bold      { font-weight: $font-weight-bold !important; }
+.text-medium    { font-weight: $font-weight-medium !important; }
+.text-sm        { font-size: $font-size-sm !important; }
+.text-lg        { font-size: $font-size-lg !important; }
+.text-xl        { font-size: $font-size-xl !important; }
+.text-2xl       { font-size: $font-size-2xl !important; }
+
+// --- Spacing ---
+.mt-0  { margin-top: 0 !important; }
+.mt-xs { margin-top: $space-xs !important; }
+.mt-sm { margin-top: $space-sm !important; }
+.mt-md { margin-top: $space-md !important; }
+.mt-lg { margin-top: $space-lg !important; }
+.mt-xl { margin-top: $space-xl !important; }
+
+.mb-0  { margin-bottom: 0 !important; }
+.mb-xs { margin-bottom: $space-xs !important; }
+.mb-sm { margin-bottom: $space-sm !important; }
+.mb-md { margin-bottom: $space-md !important; }
+.mb-lg { margin-bottom: $space-lg !important; }
+.mb-xl { margin-bottom: $space-xl !important; }
+
+.p-0   { padding: 0 !important; }
+.p-sm  { padding: $space-sm !important; }
+.p-md  { padding: $space-md !important; }
+.p-lg  { padding: $space-lg !important; }
+.p-xl  { padding: $space-xl !important; }
+
+.gap-xs { gap: $space-xs !important; }
+.gap-sm { gap: $space-sm !important; }
+.gap-md { gap: $space-md !important; }
+.gap-lg { gap: $space-lg !important; }
+
+// --- Display ---
+.d-flex    { display: flex !important; }
+.d-grid    { display: grid !important; }
+.d-block   { display: block !important; }
+.d-none    { display: none !important; }
+
+.flex-center   { display: flex; align-items: center; justify-content: center; }
+.flex-between  { display: flex; align-items: center; justify-content: space-between; }
+.flex-column   { display: flex; flex-direction: column; }
+.flex-wrap     { flex-wrap: wrap !important; }
+.flex-1        { flex: 1 !important; }
+.align-center  { align-items: center !important; }
+
+// --- Width ---
+.w-100 { width: 100% !important; }
+.w-auto { width: auto !important; }
+
+// --- Border Radius ---
+.rounded-sm   { border-radius: $radius-sm !important; }
+.rounded-md   { border-radius: $radius-md !important; }
+.rounded-lg   { border-radius: $radius-lg !important; }
+.rounded-xl   { border-radius: $radius-xl !important; }
+.rounded-full { border-radius: $radius-full !important; }
+.rounded-pill { border-radius: $radius-pill !important; }
+
+// --- Emoji Size ---
+.emoji-sm { font-size: 1.25rem; }
+.emoji-md { font-size: 1.75rem; }
+.emoji-lg { font-size: 2.5rem; }
+.emoji-xl { font-size: 3.5rem; }
+
+// --- Responsive Hide ---
+.hide-mobile  { @media (max-width: 767px) { display: none !important; } }
+.hide-desktop { @media (min-width: 768px) { display: none !important; } }

@@ -1,0 +1,74 @@
+// ============================================================
+// 🌿 SOLACE — Animations
+// Gentle, calming animations for a mental health app
+// ============================================================
+
+// --- Fade In ---
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+// --- Gentle Pulse (for breathing) ---
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+// --- Breathing Circle ---
+@keyframes breatheIn {
+  from { transform: scale(0.6); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes breatheOut {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.6); opacity: 0.5; }
+}
+
+// --- Utility Classes ---
+.animate-fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.5s ease;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.3s ease;
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+// --- Staggered Children ---
+.stagger-children > * {
+  animation: fadeInUp 0.4s ease both;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+// ============================================================
+// 🌿 SOLACE — Global Styles
+// Mental Health Companion for PUP-OUS Students
+// ============================================================
+
+// Solace Design System
+@use 'styles/variables' as *;
+@use 'styles/theme';
+@use 'styles/utilities';
+@use 'styles/components';
+@use 'styles/animations';
+
+// --- CSS Reset & Base ---
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+// --- Typography ---
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: var(--text);
+}
+
+h1 { font-size: $font-size-3xl; }
+h2 { font-size: $font-size-2xl; }
+h3 { font-size: $font-size-xl; }
+h4 { font-size: $font-size-lg; }
+h5 { font-size: $font-size-md; }
+h6 { font-size: $font-size-base; }
+
+p {
+  color: var(--text-secondary);
+  line-height: $line-height-relaxed;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--primary-dark);
+  }
+}
+
+// --- Lists ---
+ul, ol {
+  list-style: none;
+}
+
+// --- Images ---
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// --- Selection ---
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+// --- Focus ---
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// --- Scrollbar ---
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: $radius-pill;
+
+  &:hover {
+    background: var(--text-hint);
+  }
+}
+
+// --- Material Overrides ---
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--card);
+  --mdc-snackbar-supporting-text-color: var(--text);
+}
