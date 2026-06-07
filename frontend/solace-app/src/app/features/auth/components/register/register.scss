@@ -1,0 +1,270 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.register-page {
+  display: flex;
+  min-height: 100vh;
+
+  @include mobile-only {
+    flex-direction: column;
+  }
+}
+
+// --- Left Brand Panel ---
+.register-brand {
+  flex: 0 0 40%;
+  background: linear-gradient(135deg, $solace-green-dark 0%, $solace-green 60%, $solace-blue 100%);
+  color: white;
+  @include flex-column-center;
+  padding: $space-2xl;
+  position: relative;
+  overflow: hidden;
+
+  @include mobile-only {
+    padding: $space-xl $space-lg;
+    flex: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+  }
+}
+
+.brand-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.brand-logo {
+  font-size: 4rem;
+  margin-bottom: $space-sm;
+  animation: gentlePulse 3s ease-in-out infinite;
+
+  @include mobile-only {
+    font-size: 2.5rem;
+  }
+}
+
+.brand-name {
+  font-size: 3rem;
+  font-weight: $font-weight-bold;
+  margin-bottom: $space-xs;
+
+  @include mobile-only {
+    font-size: 2rem;
+  }
+}
+
+.brand-tagline {
+  font-size: $font-size-lg;
+  opacity: 0.9;
+  margin-bottom: $space-2xl;
+
+  @include mobile-only {
+    font-size: $font-size-base;
+    margin-bottom: $space-lg;
+  }
+}
+
+.brand-promise {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  text-align: left;
+
+  @include mobile-only {
+    display: none;
+  }
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  font-size: $font-size-base;
+  opacity: 0.9;
+}
+
+// --- Right Form Panel ---
+.register-form-panel {
+  flex: 1;
+  @include flex-column-center;
+  padding: $space-xl;
+  background: var(--bg);
+  overflow-y: auto;
+
+  @include mobile-only {
+    padding: $space-lg;
+  }
+}
+
+.register-form-container {
+  width: 100%;
+  max-width: 460px;
+}
+
+.register-header {
+  margin-bottom: $space-xl;
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: var(--text);
+    margin-bottom: $space-xs;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+}
+
+.register-error {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  padding: $space-md;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  margin-bottom: $space-lg;
+  border: 1px solid var(--danger);
+}
+
+// --- User Type Selector ---
+.user-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-sm;
+}
+
+.type-btn {
+  @include flex-column-center;
+  gap: $space-xs;
+  padding: $space-md;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-base;
+  font-family: $font-family;
+
+  &:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  &.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .type-emoji {
+    font-size: 1.5rem;
+  }
+
+  .type-label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: var(--text);
+  }
+}
+
+.optional-tag {
+  font-weight: $font-weight-regular;
+  color: var(--text-hint);
+  font-size: $font-size-xs;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.register-login-link {
+  text-align: center;
+  margin-top: $space-lg;
+  font-size: $font-size-sm;
+  color: var(--text-secondary);
+
+  a {
+    color: var(--primary);
+    font-weight: $font-weight-medium;
+    margin-left: $space-xs;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// --- Success Screen ---
+.register-success {
+  @include flex-column-center;
+  text-align: center;
+  padding: $space-xl 0;
+
+  .success-emoji {
+    font-size: 5rem;
+    margin-bottom: $space-lg;
+  }
+
+  h2 {
+    font-size: $font-size-2xl;
+    color: var(--text);
+    margin-bottom: $space-sm;
+  }
+
+  .success-message {
+    color: var(--text-secondary);
+    margin-bottom: $space-xl;
+  }
+}
+
+.alias-card {
+  background: var(--primary-soft);
+  border: 2px solid var(--primary);
+  border-radius: $radius-xl;
+  padding: $space-xl;
+  margin-bottom: $space-xl;
+  width: 100%;
+
+  .alias-label {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    margin-bottom: $space-sm;
+  }
+
+  .alias-name {
+    font-size: $font-size-2xl;
+    color: var(--primary);
+    margin-bottom: $space-sm;
+  }
+
+  .alias-note {
+    font-size: $font-size-sm;
+    color: var(--text-hint);
+    line-height: $line-height-relaxed;
+  }
+}

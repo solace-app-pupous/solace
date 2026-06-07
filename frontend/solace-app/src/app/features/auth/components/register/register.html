@@ -1,0 +1,214 @@
+<div class="register-page">
+  <!-- Left Panel — Branding (same as login) -->
+  <div class="register-brand">
+    <div class="brand-content animate-fade-in">
+      <div class="brand-logo">🌿</div>
+      <h1 class="brand-name">Solace</h1>
+      <p class="brand-tagline">Your safe space starts here.</p>
+
+      <div class="brand-promise">
+        <div class="promise-item">
+          <span>🔐</span>
+          <span>Your real name is never shown</span>
+        </div>
+        <div class="promise-item">
+          <span>🦊</span>
+          <span>You get an anonymous alias</span>
+        </div>
+        <div class="promise-item">
+          <span>📓</span>
+          <span>Your journal is 100% private</span>
+        </div>
+        <div class="promise-item">
+          <span>🗑️</span>
+          <span>Delete your data anytime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="register-form-panel">
+    <div class="register-form-container">
+
+      <!-- STEP 1: Registration Form -->
+      @if (step() === 1) {
+        <div class="animate-fade-in-up">
+          <div class="register-header">
+            <h2>Create Your Safe Space</h2>
+            <p>Join Solace — it takes less than a minute</p>
+          </div>
+
+          <!-- Error -->
+          @if (error()) {
+            <div class="register-error animate-fade-in-scale">
+              <span>⚠️</span>
+              <span>{{ error() }}</span>
+            </div>
+          }
+
+          <form (ngSubmit)="onSubmit()" class="register-form">
+
+            <!-- User Type -->
+            <div class="form-group">
+              <label class="solace-label">I am a...</label>
+              <div class="user-type-grid">
+                @for (type of userTypes; track type.value) {
+                  <button
+                    type="button"
+                    class="type-btn"
+                    [class.active]="userType === type.value"
+                    (click)="userType = type.value"
+                  >
+                    <span class="type-emoji">{{ type.emoji }}</span>
+                    <span class="type-label">{{ type.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+              <label class="solace-label" for="username">Username</label>
+              <input
+                class="solace-input"
+                id="username"
+                type="text"
+                placeholder="Choose a username"
+                [(ngModel)]="username"
+                name="username"
+                autocomplete="username"
+                [disabled]="isLoading()"
+                required
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="solace-label" for="email">Email</label>
+              <input
+                class="solace-input"
+                id="email"
+                type="email"
+                placeholder="your.email@pup.edu.ph"
+                [(ngModel)]="email"
+                name="email"
+                autocomplete="email"
+                [disabled]="isLoading()"
+                required
+              />
+            </div>
+
+            <!-- PUP Student ID (optional) -->
+            @if (userType === 'student' || userType === 'working_student') {
+              <div class="form-group">
+                <label class="solace-label" for="studentId">
+                  PUP Student ID
+                  <span class="optional-tag">(optional)</span>
+                </label>
+                <input
+                  class="solace-input"
+                  id="studentId"
+                  type="text"
+                  placeholder="e.g., 2026-00001-MN-0"
+                  [(ngModel)]="pupStudentId"
+                  name="pupStudentId"
+                  [disabled]="isLoading()"
+                />
+              </div>
+            }
+
+            <!-- Password -->
+            <div class="form-group">
+              <label class="solace-label" for="password">Password</label>
+              <div class="password-wrapper">
+                <input
+                  class="solace-input"
+                  id="password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  placeholder="At least 8 characters"
+                  [(ngModel)]="password"
+                  name="password"
+                  autocomplete="new-password"
+                  [disabled]="isLoading()"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  (click)="togglePassword()"
+                >
+                  {{ showPassword() ? '🙈' : '👁️' }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label class="solace-label" for="passwordConfirm">Confirm Password</label>
+              <input
+                class="solace-input"
+                id="passwordConfirm"
+                [type]="showPassword() ? 'text' : 'password'"
+                placeholder="Re-enter your password"
+                [(ngModel)]="passwordConfirm"
+                name="passwordConfirm"
+                autocomplete="new-password"
+                [disabled]="isLoading()"
+                required
+              />
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn-primary btn-lg w-100"
+              [disabled]="isLoading()"
+            >
+              @if (isLoading()) {
+                <span class="solace-spinner" style="width:20px;height:20px;border-width:2px;"></span>
+                <span>Creating your space...</span>
+              } @else {
+                <span>Create Account</span>
+                <span>🌿</span>
+              }
+            </button>
+          </form>
+
+          <!-- Login Link -->
+          <div class="register-login-link">
+            <span>Already have an account?</span>
+            <a routerLink="/login">Sign in</a>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 2: Success! -->
+      @if (step() === 2) {
+        <div class="register-success animate-fade-in-scale">
+          <div class="success-emoji">🎉</div>
+          <h2>Welcome to Solace!</h2>
+          <p class="success-message">{{ success() }}</p>
+
+          <div class="alias-card">
+            <p class="alias-label">Your anonymous alias is</p>
+            <h3 class="alias-name">{{ generatedAlias() }}</h3>
+            <p class="alias-note">
+              This is how others will see you.<br>
+              Your real name is never shown.
+            </p>
+          </div>
+
+          <button
+            class="btn-primary btn-lg w-100"
+            (click)="goToLogin()"
+          >
+            <span>Sign In Now</span>
+            <span>→</span>
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>

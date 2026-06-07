@@ -1,0 +1,132 @@
+<div class="login-page">
+  <!-- Left Panel — Branding -->
+  <div class="login-brand">
+    <div class="brand-content animate-fade-in">
+      <div class="brand-logo">🌿</div>
+      <h1 class="brand-name">Solace</h1>
+      <p class="brand-tagline">If ever you need help,<br>we are just right here.</p>
+
+      <div class="brand-features">
+        <div class="feature">
+          <span class="feature-emoji">😊</span>
+          <span>Track your mood</span>
+        </div>
+        <div class="feature">
+          <span class="feature-emoji">📓</span>
+          <span>Journal your thoughts</span>
+        </div>
+        <div class="feature">
+          <span class="feature-emoji">🧘</span>
+          <span>Breathing exercises</span>
+        </div>
+        <div class="feature">
+          <span class="feature-emoji">🔐</span>
+          <span>100% anonymous</span>
+        </div>
+      </div>
+
+      <p class="brand-footer">
+        For PUP Open University System<br>Students & Working Students
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Panel — Login Form -->
+  <div class="login-form-panel">
+    <div class="login-form-container animate-fade-in-up">
+
+      <!-- Greeting -->
+      <div class="login-header">
+        <h2 class="login-greeting">{{ greeting }}</h2>
+        <p class="login-subtitle">Sign in to your safe space</p>
+      </div>
+
+      <!-- Error Message -->
+      @if (error()) {
+        <div class="login-error animate-fade-in-scale">
+          <span>⚠️</span>
+          <span>{{ error() }}</span>
+        </div>
+      }
+
+      <!-- Form -->
+      <form (ngSubmit)="onSubmit()" class="login-form">
+
+        <!-- Username -->
+        <div class="form-group">
+          <label class="solace-label" for="username">Username</label>
+          <input
+            class="solace-input"
+            id="username"
+            type="text"
+            placeholder="Enter your username"
+            [(ngModel)]="username"
+            name="username"
+            autocomplete="username"
+            [disabled]="isLoading()"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="solace-label" for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              class="solace-input"
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Enter your password"
+              [(ngModel)]="password"
+              name="password"
+              autocomplete="current-password"
+              [disabled]="isLoading()"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword() ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn-primary btn-lg w-100 login-btn"
+          [disabled]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span class="solace-spinner" style="width:20px;height:20px;border-width:2px;"></span>
+            <span>Signing in...</span>
+          } @else {
+            <span>Sign In</span>
+            <span>🌿</span>
+          }
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="login-divider">
+        <span>New to Solace?</span>
+      </div>
+
+      <!-- Register Link -->
+      <a routerLink="/register" class="btn-outline btn-lg w-100 register-link">
+        Create Your Safe Space
+      </a>
+
+      <!-- Emergency -->
+      <div class="login-emergency">
+        <p>In crisis? You don't need an account.</p>
+        <a href="tel:1553" class="emergency-link">
+          🆘 Call NCMH Hotline: 1553 (24/7)
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
