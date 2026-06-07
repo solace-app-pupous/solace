@@ -206,3 +206,64 @@ class BreathingSession(models.Model):
         if minutes > 0:
             return f"{minutes}m {seconds}s"
         return f"{seconds}s"
+    
+
+
+class WelcomeMessage(models.Model):
+    """
+    Courtesy greetings, affirmations, quotes, and nudges.
+    Managed via admin — can be expanded by moderators.
+    """
+
+    class CategoryChoice(models.TextChoices):
+        GREETING = 'greeting', 'Greeting'
+        AFFIRMATION = 'affirmation', 'Daily Affirmation'
+        QUOTE = 'quote', 'Motivational Quote'
+        NUDGE = 'nudge', 'Gentle Nudge'
+        ENCOURAGEMENT = 'encouragement', 'Encouragement'
+
+    class TimeOfDay(models.TextChoices):
+        MORNING = 'morning', 'Morning (5am-12pm)'
+        AFTERNOON = 'afternoon', 'Afternoon (12pm-5pm)'
+        EVENING = 'evening', 'Evening (5pm-9pm)'
+        NIGHT = 'night', 'Night (9pm-5am)'
+        ANY = 'any', 'Any Time'
+
+    class MoodContext(models.TextChoices):
+        POSITIVE = 'positive', 'When feeling positive'
+        NEGATIVE = 'negative', 'When feeling down'
+        NEUTRAL = 'neutral', 'When feeling neutral'
+        ANY = 'any', 'Any mood'
+
+    message = models.TextField(help_text="The greeting or affirmation text")
+    category = models.CharField(
+        max_length=20,
+        choices=CategoryChoice.choices,
+        default=CategoryChoice.AFFIRMATION,
+    )
+    time_of_day = models.CharField(
+        max_length=20,
+        choices=TimeOfDay.choices,
+        default=TimeOfDay.ANY,
+    )
+    mood_context = models.CharField(
+        max_length=20,
+        choices=MoodContext.choices,
+        default=MoodContext.ANY,
+    )
+    author = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="Quote attribution (e.g., 'Maya Angelou')"
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Welcome Message'
+        verbose_name_plural = 'Welcome Messages'
+        ordering = ['category', '?']
+
+    def __str__(self):
+        preview = self.message[:50] + '...' if len(self.message) > 50 else self.message
+        return f"[{self.get_category_display()}] {preview}"

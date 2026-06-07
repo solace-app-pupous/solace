@@ -9,7 +9,8 @@ from django.db.models import Sum, Count, Avg
 from datetime import timedelta
 from django.utils import timezone
 
-from .models import BreathingTechnique, BreathingSession
+
+from .models import BreathingTechnique, BreathingSession, WelcomeMessage
 from .serializers import (
     BreathingTechniqueSerializer,
     BreathingSessionCreateSerializer,
@@ -169,3 +170,288 @@ def breathing_stats(request):
             "improvement_rate": f"{round((improved / total_with_moods) * 100)}%" if total_with_moods > 0 else "N/A",
         },
     })
+    
+# ============================================================
+# COURTESY GREETINGS & REMINDERS (Chapter 1.10)
+# ============================================================
+
+def _get_time_of_day():
+    """Determine current time of day in Manila timezone."""
+    now = timezone.localtime()
+    hour = now.hour
+    if 5 <= hour < 12:
+        return 'morning'
+    elif 12 <= hour < 17:
+        return 'afternoon'
+    elif 17 <= hour < 21:
+        return 'evening'
+    else:
+        return 'night'
+
+
+def _get_mood_context(user):
+    """Determine mood context from user's latest mood entry."""
+    from apps.moods.models import MoodEntry
+    latest = MoodEntry.objects.filter(user=user).first()
+    if not latest:
+        return 'any'
+
+    positive_moods = ['happy', 'calm', 'grateful', 'hopeful']
+    negative_moods = ['sad', 'anxious', 'angry', 'lonely', 'frustrated', 'overwhelmed']
+
+    if latest.mood in positive_moods:
+        return 'positive'
+    elif latest.mood in negative_moods:
+        return 'negative'
+    return 'neutral'
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def welcome_greeting(request):
+    """
+    GET /api/wellness/greeting/
+    Returns a context-aware greeting based on time of day and mood.
+    If authenticated, personalizes with alias and mood context.
+    """
+    import random
+
+    time_of_day = _get_time_of_day()
+    mood_context = 'any'
+    alias = None
+
+    if request.user.is_authenticated:
+        alias = request.user.alias
+        mood_context = _get_mood_context(request.user)
+
+    # Get time-specific greeting
+    greetings = WelcomeMessage.objects.filter(
+        category='greeting',
+        is_active=True,
+    ).filter(
+        time_of_day__in=[time_of_day, 'any'],
+    )
+
+    # Prefer mood-matched if available
+    mood_matched = greetings.filter(mood_context__in=[mood_context, 'any'])
+    greeting_pool = mood_matched if mood_matched.exists() else greetings
+
+    greeting = None
+    if greeting_pool.exists():
+        greeting = random.choice(list(greeting_pool))
+
+    # Build response
+    response_data = {
+        'time_of_day': time_of_day,
+        'greeting': greeting.message if greeting else f'Welcome to Solace!',
+    }
+
+    if alias:
+        response_data['alias'] = alias
+        response_data['mood_context'] = mood_context
+
+    return Response(response_data)
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def daily_affirmation(request):
+    """
+    GET /api/wellness/affirmation/
+    Returns a random daily affirmation.
+    Mood-aware if user is authenticated.
+    """
+    import random
+
+    mood_context = 'any'
+    if request.user.is_authenticated:
+        mood_context = _get_mood_context(request.user)
+
+    affirmations = WelcomeMessage.objects.filter(
+        category='affirmation',
+        is_active=True,
+        mood_context__in=[mood_context, 'any'],
+    )
+
+    if not affirmations.exists():
+        affirmations = WelcomeMessage.objects.filter(
+            category='affirmation', is_active=True,
+        )
+
+    affirmation = random.choice(list(affirmations)) if affirmations.exists() else None
+
+    return Response({
+        'affirmation': affirmation.message if affirmation else 'You are enough.',
+        'mood_context': mood_context,
+    })
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def motivational_quote(request):
+    """
+    GET /api/wellness/quote/
+    Returns a random motivational quote with attribution.
+    """
+    import random
+
+    mood_context = 'any'
+    if request.user.is_authenticated:
+        mood_context = _get_mood_context(request.user)
+
+    quotes = WelcomeMessage.objects.filter(
+        category='quote',
+        is_active=True,
+        mood_context__in=[mood_context, 'any'],
+    )
+
+    if not quotes.exists():
+        quotes = WelcomeMessage.objects.filter(
+            category='quote', is_active=True,
+        )
+
+    quote = random.choice(list(quotes)) if quotes.exists() else None
+
+    return Response({
+        'quote': quote.message if quote else 'Be gentle with yourself.',
+        'author': quote.author if quote and quote.author else 'Unknown',
+        'mood_context': mood_context,
+    })
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def gentle_nudge(request):
+    """
+    GET /api/wellness/nudge/
+    Returns a gentle wellness nudge/reminder.
+    Time-aware and mood-aware.
+    """
+    import random
+
+    time_of_day = _get_time_of_day()
+    mood_context = 'any'
+    if request.user.is_authenticated:
+        mood_context = _get_mood_context(request.user)
+
+    nudges = WelcomeMessage.objects.filter(
+        category='nudge',
+        is_active=True,
+        time_of_day__in=[time_of_day, 'any'],
+        mood_context__in=[mood_context, 'any'],
+    )
+
+    if not nudges.exists():
+        nudges = WelcomeMessage.objects.filter(
+            category='nudge', is_active=True,
+        )
+
+    nudge = random.choice(list(nudges)) if nudges.exists() else None
+
+    return Response({
+        'nudge': nudge.message if nudge else 'Take a moment to breathe.',
+        'time_of_day': time_of_day,
+    })
+
+
+@api_view(['GET'])
+@permission_classes([permissions.AllowAny])
+def encouragement(request):
+    """
+    GET /api/wellness/encouragement/
+    Returns mood-specific encouragement.
+    """
+    import random
+
+    mood_context = 'any'
+    if request.user.is_authenticated:
+        mood_context = _get_mood_context(request.user)
+
+    messages = WelcomeMessage.objects.filter(
+        category='encouragement',
+        is_active=True,
+        mood_context__in=[mood_context, 'any'],
+    )
+
+    if not messages.exists():
+        messages = WelcomeMessage.objects.filter(
+            category='encouragement', is_active=True,
+        )
+
+    msg = random.choice(list(messages)) if messages.exists() else None
+
+    return Response({
+        'encouragement': msg.message if msg else 'You are doing great.',
+        'mood_context': mood_context,
+    })
+
+
+@api_view(['GET'])
+@permission_classes([permissions.IsAuthenticated])
+def daily_bundle(request):
+    """
+    GET /api/wellness/daily-bundle/
+    Returns a complete daily wellness bundle:
+    greeting + affirmation + quote + nudge + encouragement
+    Perfect for the dashboard on login.
+    """
+    import random
+
+    time_of_day = _get_time_of_day()
+    mood_context = _get_mood_context(request.user)
+
+    def pick_random(category, time_filter=False):
+        qs = WelcomeMessage.objects.filter(
+            category=category,
+            is_active=True,
+            mood_context__in=[mood_context, 'any'],
+        )
+        if time_filter:
+            qs = qs.filter(time_of_day__in=[time_of_day, 'any'])
+        if not qs.exists():
+            qs = WelcomeMessage.objects.filter(
+                category=category, is_active=True,
+            )
+        return random.choice(list(qs)) if qs.exists() else None
+
+    greeting = pick_random('greeting', time_filter=True)
+    affirmation = pick_random('affirmation')
+    quote = pick_random('quote')
+    nudge = pick_random('nudge', time_filter=True)
+    enc = pick_random('encouragement')
+
+    return Response({
+        'alias': request.user.alias,
+        'time_of_day': time_of_day,
+        'mood_context': mood_context,
+        'greeting': greeting.message if greeting else 'Welcome back!',
+        'affirmation': affirmation.message if affirmation else 'You are enough.',
+        'quote': {
+            'text': quote.message if quote else 'Be kind to yourself.',
+            'author': quote.author if quote and quote.author else 'Unknown',
+        },
+        'nudge': nudge.message if nudge else 'Take a deep breath.',
+        'encouragement': enc.message if enc else 'You are doing great.',
+    })
+    """Determine current time of day in Manila timezone."""
+    now = timezone.localtime()
+    hour = now.hour
+    if 5 <= hour < 12:
+        return 'morning'
+    elif 12 <= hour < 17:
+        return 'afternoon'
+    elif 17 <= hour < 21:
+        return 'evening'
+    else:
+        return 'night'
+
+
+def _get_mood_context(user):
+    """Determine mood context from user's latest mood entry."""
+    from apps.moods.models import MoodEntry
+    latest = MoodEntry.objects.filter(user=user).first()
+    if not latest:
+        return 'any'
+
+    positive_moods = ['happy', 'calm', 'grateful', 'hopeful']
+    negative_moods = ['sad', 'anxious', 'angry', 'lonely', 'frustrated', 'overwhelmed']
+

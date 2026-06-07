@@ -49,3 +49,11 @@ class BreathingSessionSerializer(serializers.ModelSerializer):
             'cycles_completed', 'duration_seconds', 'duration_display',
             'mood_before', 'mood_after', 'notes', 'completed_at',
         ]
+        
+        
+class WelcomeMessageSerializer(serializers.Serializer):
+    """For returning a contextual greeting/message."""
+    message = serializers.CharField()
+    category = serializers.CharField()
+    author = serializers.CharField()
+    mood_context = serializers.CharField()
