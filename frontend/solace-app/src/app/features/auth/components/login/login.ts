@@ -18,14 +18,24 @@ export class LoginComponent {
   isLoading = signal(false);
   showPassword = signal(false);
 
-  // Random greeting on each visit
+  // Today's date
+  todayDate = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).toUpperCase();
+
+  // Soft greetings
   greetings = [
     'Welcome back. We missed you.',
-    'Hey there. Ready to check in?',
-    'Welcome home. How are you feeling?',
-    'Good to see you again.',
-    'You belong here. Welcome back.',
-    'Maligayang pagbabalik!',
+    'Hey, how are you today?',
+    'Take a deep breath. You are home.',
+    'Your safe space is right here.',
+    'Welcome back. You belong here.',
+    'Maligayang pagbabalik. 💚',
+    'It is good to see you again.',
+    'Breathe in. Breathe out. Welcome.',
   ];
   greeting = this.greetings[Math.floor(Math.random() * this.greetings.length)];
 
@@ -59,7 +69,7 @@ export class LoginComponent {
           if (err.status === 401) {
             this.error.set('Invalid username or password. Please try again.');
           } else if (err.status === 0) {
-            this.error.set('Cannot connect to the server. Please try again later.');
+            this.error.set('Cannot connect to server. Please try again later.');
           } else {
             this.error.set('Something went wrong. Please try again.');
           }

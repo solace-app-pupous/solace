@@ -1,63 +1,70 @@
 <div class="login-page">
-  <!-- Left Panel — Branding -->
-  <div class="login-brand">
-    <div class="brand-content animate-fade-in">
-      <div class="brand-logo">🌿</div>
-      <h1 class="brand-name">Solace</h1>
-      <p class="brand-tagline">If ever you need help,<br>we are just right here.</p>
 
-      <div class="brand-features">
-        <div class="feature">
-          <span class="feature-emoji">😊</span>
-          <span>Track your mood</span>
-        </div>
-        <div class="feature">
-          <span class="feature-emoji">📓</span>
-          <span>Journal your thoughts</span>
-        </div>
-        <div class="feature">
-          <span class="feature-emoji">🧘</span>
-          <span>Breathing exercises</span>
-        </div>
-        <div class="feature">
-          <span class="feature-emoji">🔐</span>
-          <span>100% anonymous</span>
-        </div>
-      </div>
+  <!-- Dreamy Background Elements -->
+  <div class="bg-layer">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+  </div>
 
-      <p class="brand-footer">
-        For PUP Open University System<br>Students & Working Students
+  <!-- Left — Quote Panel -->
+  <div class="quote-panel">
+    <div class="quote-content animate-fade-in">
+      <p class="quote-text">
+        "Track your mind like you track your battery —
+        because low energy needs attention too.
+        Your mental health matters, and every feeling
+        deserves to be heard."
       </p>
+      <span class="quote-author">— Solace</span>
+
+      <!-- Cute Characters -->
+      <div class="cute-characters">
+        <span class="character bounce-1">🌤️</span>
+        <span class="character bounce-2">🌈</span>
+        <span class="character bounce-3">☁️</span>
+        <span class="character bounce-4">🌸</span>
+        <span class="character bounce-5">💛</span>
+      </div>
     </div>
   </div>
 
-  <!-- Right Panel — Login Form -->
-  <div class="login-form-panel">
-    <div class="login-form-container animate-fade-in-up">
+  <!-- Right — Login Card -->
+  <div class="card-panel">
+    <div class="login-card animate-fade-in-up">
 
-      <!-- Greeting -->
-      <div class="login-header">
-        <h2 class="login-greeting">{{ greeting }}</h2>
-        <p class="login-subtitle">Sign in to your safe space</p>
+      <!-- Logo -->
+      <div class="logo-container">
+        <div class="logo-circle">
+          <span class="logo-icon">🪷</span>
+        </div>
       </div>
 
-      <!-- Error Message -->
+      <!-- Header -->
+      <p class="card-label">YOUR GENTLE SPACE</p>
+      <h1 class="card-title">Welcome to Solace</h1>
+      <p class="card-subtitle">A gentle space to breathe, reflect, and grow.</p>
+      <p class="card-tagline">" If ever you need help, we are just right here. "</p>
+
+      <!-- Date -->
+      <p class="card-date">{{ todayDate }}</p>
+
+      <!-- Error -->
       @if (error()) {
-        <div class="login-error animate-fade-in-scale">
-          <span>⚠️</span>
+        <div class="card-error animate-fade-in-scale">
+          <span>💭</span>
           <span>{{ error() }}</span>
         </div>
       }
 
       <!-- Form -->
-      <form (ngSubmit)="onSubmit()" class="login-form">
+      <form (ngSubmit)="onSubmit()" class="card-form">
 
-        <!-- Username -->
         <div class="form-group">
-          <label class="solace-label" for="username">Username</label>
           <input
-            class="solace-input"
-            id="username"
+            class="gentle-input"
             type="text"
             placeholder="Enter your username"
             [(ngModel)]="username"
@@ -68,13 +75,10 @@
           />
         </div>
 
-        <!-- Password -->
         <div class="form-group">
-          <label class="solace-label" for="password">Password</label>
           <div class="password-wrapper">
             <input
-              class="solace-input"
-              id="password"
+              class="gentle-input"
               [type]="showPassword() ? 'text' : 'password'"
               placeholder="Enter your password"
               [(ngModel)]="password"
@@ -87,44 +91,37 @@
               type="button"
               class="password-toggle"
               (click)="togglePassword()"
-              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
             >
               {{ showPassword() ? '🙈' : '👁️' }}
             </button>
           </div>
         </div>
 
-        <!-- Submit Button -->
         <button
           type="submit"
-          class="btn-primary btn-lg w-100 login-btn"
+          class="gentle-btn"
           [disabled]="isLoading()"
         >
           @if (isLoading()) {
-            <span class="solace-spinner" style="width:20px;height:20px;border-width:2px;"></span>
-            <span>Signing in...</span>
+            <span class="solace-spinner" style="width:18px;height:18px;border-width:2px;border-top-color:white;"></span>
+            <span>Finding your space...</span>
           } @else {
-            <span>Sign In</span>
-            <span>🌿</span>
+            <span>Start Journey</span>
           }
         </button>
       </form>
 
-      <!-- Divider -->
-      <div class="login-divider">
-        <span>New to Solace?</span>
-      </div>
-
-      <!-- Register Link -->
-      <a routerLink="/register" class="btn-outline btn-lg w-100 register-link">
-        Create Your Safe Space
-      </a>
+      <!-- Register -->
+      <p class="card-register">
+        New here?
+        <a routerLink="/register">Create your safe space</a>
+      </p>
 
       <!-- Emergency -->
-      <div class="login-emergency">
-        <p>In crisis? You don't need an account.</p>
+      <div class="card-emergency">
         <a href="tel:1553" class="emergency-link">
-          🆘 Call NCMH Hotline: 1553 (24/7)
+          🆘 Crisis? Call 1553
+          <span class="tag-247">24/7</span>
         </a>
       </div>
     </div>
