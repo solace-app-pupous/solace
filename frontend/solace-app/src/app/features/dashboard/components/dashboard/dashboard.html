@@ -1,0 +1,207 @@
+<!-- 🌿 SOLACE — Dashboard | Chapter 2.5 -->
+<div class="dashboard-container">
+
+  <!-- LOADING -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-pulse">
+      <div class="skeleton sk-greeting"></div>
+      <div class="skeleton sk-profile"></div>
+      <div class="sk-row">
+        <div class="skeleton sk-stat"></div>
+        <div class="skeleton sk-stat"></div>
+        <div class="skeleton sk-stat"></div>
+        <div class="skeleton sk-stat"></div>
+      </div>
+      <div class="skeleton sk-card"></div>
+      <div class="skeleton sk-card"></div>
+    </div>
+    <p class="loading-text">Loading your safe space...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-state" *ngIf="hasError && !isLoading">
+    <div class="error-card">
+      <span class="error-emoji">🌧️</span>
+      <h2>Something went wrong</h2>
+      <p>We couldn't load your dashboard right now. Take a breath.</p>
+      <button class="btn-retry" (click)="retry()">🔄 Try Again</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard-content" *ngIf="dashboard && !isLoading && !hasError">
+
+    <!-- 🌤️ GREETING -->
+    <section class="greeting-banner" (click)="goToProfile()">
+      <div class="greeting-left">
+        <span class="greeting-emoji">{{ dashboard.greeting.emoji }}</span>
+        <div>
+          <h1 class="greeting-msg">{{ dashboard.greeting.message }}</h1>
+          <p class="greeting-alias">
+            {{ dashboard.profile.avatar_emoji }} {{ dashboard.profile.alias }}
+            <span class="greeting-status">
+              • {{ dashboard.profile.custom_status || dashboard.profile.status }}
+            </span>
+          </p>
+        </div>
+      </div>
+      <span class="profile-avatar-lg">{{ dashboard.profile.avatar_emoji }}</span>
+    </section>
+
+    <!-- 📊 QUICK STATS -->
+    <section class="quick-stats">
+      <div class="stat-item" *ngFor="let stat of weeklyStats">
+        <span class="stat-emoji">{{ stat.emoji }}</span>
+        <span class="stat-value">{{ stat.value }}</span>
+        <span class="stat-label">{{ stat.sublabel }}</span>
+      </div>
+    </section>
+
+    <!-- 💚 AFFIRMATION -->
+    <section class="affirmation-card">
+      <span>💚</span>
+      <p>{{ dashboard.affirmation.message }}</p>
+    </section>
+
+    <!-- WIDGET GRID -->
+    <div class="widget-grid">
+
+      <!-- 😊 MOOD -->
+      <section class="widget" (click)="goToMoodCheckin()">
+        <div class="widget-header">
+          <h3>😊 Mood</h3>
+          <span class="widget-action">Check in →</span>
+        </div>
+        <div class="mood-content" *ngIf="dashboard.mood.latest">
+          <div class="mood-current">
+            <span class="mood-emoji-lg">{{ dashboard.mood.latest.emoji }}</span>
+            <div class="mood-details">
+              <span class="mood-type">{{ dashboard.mood.latest.mood_type | titlecase }}</span>
+              <span class="mood-time">{{ dashboard.mood.latest.time_ago }}</span>
+            </div>
+          </div>
+          <div class="mood-bar"><div class="mood-fill" [style.width.%]="moodIntensityPercent"></div></div>
+          <div class="mood-meta">
+            <span class="mood-streak" *ngIf="dashboard.mood.streak > 0">🔥 {{ dashboard.mood.streak }} day streak</span>
+            <span>{{ dashboard.mood.today_count }} today</span>
+          </div>
+        </div>
+        <div class="widget-empty" *ngIf="!dashboard.mood.latest">
+          <span class="empty-emoji">🌱</span>
+          <p>How are you feeling?</p>
+          <span class="empty-cta">Tap to check in</span>
+        </div>
+      </section>
+
+      <!-- ✅ SELF-CARE -->
+      <section class="widget" (click)="goToSelfCare()">
+        <div class="widget-header">
+          <h3>✅ Self-Care</h3>
+          <span class="widget-action">View →</span>
+        </div>
+        <div class="selfcare-content">
+          <svg viewBox="0 0 120 120" class="progress-ring">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="var(--color-border)" stroke-width="8"/>
+            <circle cx="60" cy="60" r="54" fill="none" stroke="var(--color-primary)" stroke-width="8"
+              stroke-linecap="round" class="progress-circle"
+              [attr.stroke-dasharray]="2 * 3.14159 * 54"
+              [attr.stroke-dashoffset]="selfCareOffset"/>
+            <text x="60" y="55" text-anchor="middle" class="ring-score">{{ dashboard.selfcare.today_score }}</text>
+            <text x="60" y="72" text-anchor="middle" class="ring-total">/ {{ dashboard.selfcare.total_items }}</text>
+          </svg>
+          <p class="selfcare-msg">{{ dashboard.selfcare.encouragement }}</p>
+          <span class="streak-badge" *ngIf="dashboard.selfcare.streak > 0">🔥 {{ dashboard.selfcare.streak }} day streak</span>
+        </div>
+      </section>
+
+      <!-- 📓 JOURNAL -->
+      <section class="widget" (click)="goToJournal()">
+        <div class="widget-header">
+          <h3>📓 Journal</h3>
+          <span class="widget-action">Write →</span>
+        </div>
+        <div class="journal-content" *ngIf="dashboard.journal.latest">
+          <h4 class="journal-title">{{ dashboard.journal.latest.mood_emoji }} {{ dashboard.journal.latest.title }}</h4>
+          <p class="journal-preview">{{ dashboard.journal.latest.content_preview }}</p>
+          <div class="journal-meta">
+            <span>{{ dashboard.journal.latest.time_ago }}</span>
+            <span>{{ dashboard.journal.latest.word_count }} words</span>
+            <span *ngIf="dashboard.journal.latest.is_favorite">❤️</span>
+          </div>
+          <div class="journal-stats">
+            {{ dashboard.journal.total_entries }} entries • {{ dashboard.journal.total_words }} words total
+          </div>
+        </div>
+        <div class="widget-empty" *ngIf="!dashboard.journal.latest">
+          <span class="empty-emoji">✍️</span>
+          <p>Your thoughts are safe here</p>
+          <span class="empty-cta">Start writing</span>
+        </div>
+      </section>
+
+      <!-- 🧘 BREATHING -->
+      <section class="widget" (click)="goToBreathing()">
+        <div class="widget-header">
+          <h3>🧘 Breathe</h3>
+          <span class="widget-action">Start →</span>
+        </div>
+        <div class="breathing-content" *ngIf="dashboard.breathing.last_session">
+          <div class="breathing-last">
+            <span class="breathing-emoji">{{ dashboard.breathing.last_session.technique_emoji }}</span>
+            <div>
+              <span class="breathing-name">{{ dashboard.breathing.last_session.technique_name }}</span>
+              <span class="breathing-time">{{ dashboard.breathing.last_session.time_ago }}</span>
+            </div>
+          </div>
+          <div class="breathing-stats">{{ dashboard.breathing.total_sessions }} sessions • {{ dashboard.breathing.total_minutes }} min</div>
+          <div class="breathing-improved" *ngIf="dashboard.breathing.last_session.mood_improved">✨ Mood improved</div>
+        </div>
+        <div class="widget-empty" *ngIf="!dashboard.breathing.last_session">
+          <span class="empty-emoji">🌊</span>
+          <p>Take a moment to breathe</p>
+          <span class="empty-cta">Start a session</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 💡 NUDGE -->
+    <section class="nudge-banner" *ngIf="dashboard.nudge">
+      <span>{{ dashboard.nudge.emoji }}</span>
+      <p>{{ dashboard.nudge.message }}</p>
+    </section>
+
+    <!-- 🚀 QUICK ACTIONS -->
+    <section class="quick-actions" *ngIf="dashboard.quick_actions?.length">
+      <h3 class="section-title">Suggested for you</h3>
+      <div class="action-chips">
+        <button class="action-chip" *ngFor="let action of dashboard.quick_actions" (click)="onQuickAction(action)">
+          <span>{{ action.icon }}</span> {{ action.label }}
+        </button>
+      </div>
+    </section>
+
+    <!-- 🆘 EMERGENCY -->
+    <section class="emergency-bar" (click)="goToEmergency()">
+      <span class="emergency-icon">🆘</span>
+      <div class="emergency-text">
+        <span class="emergency-label">Need help right now?</span>
+        <span class="emergency-sub">{{ dashboard.emergency.hotlines_count }} hotlines available 24/7</span>
+      </div>
+      <span class="emergency-arrow">→</span>
+    </section>
+
+    <!-- 🌿 CLOSING -->
+    <section class="closing-section">
+      <div class="closing-leaf">🌿</div>
+      <p class="closing-msg">{{ dashboard.closing }}</p>
+    </section>
+
+    <!-- 📜 QUOTE -->
+    <section class="quote-card" *ngIf="dashboard.quote">
+      <p class="quote-text">"{{ dashboard.quote.message }}"</p>
+      <span class="quote-author">— {{ dashboard.quote.author }}</span>
+    </section>
+
+  </div>
+</div>

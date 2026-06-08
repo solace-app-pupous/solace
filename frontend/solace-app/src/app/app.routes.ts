@@ -36,7 +36,7 @@ export const routes: Routes = [
             (m) => m.DashboardComponent
           ),
       },
-      {path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component') .then(m => m.DashboardComponent), canActivate: [authGuard]},
+      {path: 'dashboard', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard') .then(m => m.DashboardComponent), canActivate: [authGuard]},
       // Placeholders for future chapters
       { path: 'mood', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'journal', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },

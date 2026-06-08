@@ -14,7 +14,7 @@ import { DashboardResponse } from '../models/dashboard.model';
 })
 export class DashboardService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/api/dashboard/`;
+  private apiUrl = `${environment.apiUrl}/dashboard/`;
 
   /**
    * Fetch the complete dashboard data — one call, entire Solace experience.
