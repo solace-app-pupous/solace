@@ -66,7 +66,7 @@
 
         <!-- Mood Distribution -->
         @if (summary(); as s) {
-          @if (s.distribution.length) {
+          @if (s.distribution?.length) {
             <div class="section-card">
               <h3 class="section-title">😊 Mood Distribution</h3>
               <div class="distribution-list">

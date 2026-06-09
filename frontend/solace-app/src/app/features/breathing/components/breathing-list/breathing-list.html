@@ -1,0 +1,184 @@
+<div class="breathing-container">
+  <!-- Header -->
+  <div class="breathing-header">
+    <div class="header-top">
+      <div>
+        <h1 class="page-title">🧘 Breathe</h1>
+        <p class="page-subtitle">Take a moment for yourself</p>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    @if (stats(); as s) {
+      <div class="quick-stats">
+        <div class="qs-item">
+          <span class="qs-value">{{ s.total_sessions }}</span>
+          <span class="qs-label">Sessions</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.total_minutes | number:'1.0-0' }}</span>
+          <span class="qs-label">Minutes</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.total_cycles }}</span>
+          <span class="qs-label">Cycles</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.mood_improvement_rate }}%</span>
+          <span class="qs-label">Improved</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- View Tabs -->
+  <div class="view-tabs">
+    <button class="view-tab" [class.active]="activeView() === 'techniques'" (click)="setView('techniques')">
+      Techniques
+    </button>
+    <button class="view-tab" [class.active]="activeView() === 'history'" (click)="setView('history')">
+      📋 History
+    </button>
+    <button class="view-tab" [class.active]="activeView() === 'stats'" (click)="setView('stats')">
+      📊 Stats
+    </button>
+  </div>
+
+  <!-- ═══════ TECHNIQUES VIEW ═══════ -->
+  @if (activeView() === 'techniques') {
+    <!-- Category Filter -->
+    <div class="category-chips">
+      @for (cat of categories; track cat.value) {
+        <button
+          class="cat-chip"
+          [class.active]="activeFilter() === cat.value"
+          (click)="filterByCategory(cat.value)">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading techniques...</p>
+      </div>
+    }
+
+    @if (!loading()) {
+      <div class="technique-grid">
+        @for (tech of techniques(); track tech.id) {
+          <div class="technique-card" (click)="startSession(tech)">
+            <div class="tech-emoji">{{ tech.emoji }}</div>
+            <h3 class="tech-name">{{ tech.name }}</h3>
+            <p class="tech-desc">{{ tech.description }}</p>
+            <div class="tech-pattern">{{ tech.pattern_display }}</div>
+            <div class="tech-meta">
+              <span class="tech-cycles">{{ tech.recommended_cycles }} cycles</span>
+              <span
+                class="tech-difficulty"
+                [style.color]="getDifficultyColor(tech.difficulty)">
+                {{ tech.difficulty }}
+              </span>
+            </div>
+            <button class="btn-start">Start →</button>
+          </div>
+        }
+      </div>
+
+      @if (!techniques().length) {
+        <div class="empty-state">
+          <div class="empty-emoji">🧘</div>
+          <h3>No techniques found</h3>
+          <p>Try a different filter</p>
+        </div>
+      }
+    }
+  }
+
+  <!-- ═══════ HISTORY VIEW ═══════ -->
+  @if (activeView() === 'history') {
+    @if (sessions().length) {
+      <div class="sessions-list">
+        @for (session of sessions(); track session.id) {
+          <div class="session-card">
+            <div class="session-header">
+              <span class="session-emoji">{{ session.technique_emoji }}</span>
+              <div class="session-info">
+                <span class="session-name">{{ session.technique_name }}</span>
+                <span class="session-time">{{ session.time_ago }}</span>
+              </div>
+            </div>
+            <div class="session-details">
+              <span class="detail">🔄 {{ session.cycles_completed }} cycles</span>
+              <span class="detail">⏱️ {{ session.duration_display }}</span>
+              @if (session.mood_before_emoji && session.mood_after_emoji) {
+                <span class="detail">
+                  {{ session.mood_before_emoji }} → {{ session.mood_after_emoji }}
+                </span>
+              }
+            </div>
+            @if (session.notes) {
+              <p class="session-notes">"{{ session.notes }}"</p>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-emoji">🌊</div>
+        <h3>No sessions yet</h3>
+        <p>Complete your first breathing exercise!</p>
+      </div>
+    }
+  }
+
+  <!-- ═══════ STATS VIEW ═══════ -->
+  @if (activeView() === 'stats') {
+    @if (stats(); as s) {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-emoji">🧘</span>
+          <span class="stat-num">{{ s.total_sessions }}</span>
+          <span class="stat-desc">Total Sessions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">⏱️</span>
+          <span class="stat-num">{{ s.total_minutes | number:'1.1-1' }}</span>
+          <span class="stat-desc">Total Minutes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">🔄</span>
+          <span class="stat-num">{{ s.total_cycles }}</span>
+          <span class="stat-desc">Total Cycles</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">📈</span>
+          <span class="stat-num">{{ s.mood_improvement_rate }}%</span>
+          <span class="stat-desc">Mood Improved</span>
+        </div>
+      </div>
+
+      @if (s.favorite_technique) {
+  <div class="section-card">
+    <h3 class="section-title">⭐ Favorite Technique</h3>
+    <p class="fav-technique">{{ s.favorite_technique }}</p>
+  </div>
+}
+
+      <div class="section-card">
+        <h3 class="section-title">🔥 Activity</h3>
+        <div class="activity-row">
+          <div class="activity-item">
+            <span class="activity-num">{{ s.streak }}</span>
+            <span class="activity-label">Day Streak</span>
+          </div>
+          <div class="activity-item">
+            <span class="activity-num">{{ s.sessions_this_week }}</span>
+            <span class="activity-label">This Week</span>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

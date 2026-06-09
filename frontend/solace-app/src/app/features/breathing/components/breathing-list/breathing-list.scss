@@ -1,0 +1,197 @@
+// 🌿 SOLACE Breathing List — Ch 2.9
+
+.breathing-container { padding: 0.5rem 0; min-height: 80vh; }
+
+// ── HEADER ──
+.breathing-header { margin-bottom: 0.75rem; }
+
+.header-top {
+  margin-bottom: 0.75rem;
+  .page-title { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 0 0 0.15rem; }
+  .page-subtitle { font-size: 0.85rem; color: var(--text-secondary); margin: 0; font-style: italic; }
+}
+
+// ── QUICK STATS ──
+.quick-stats {
+  display: flex; gap: 0.4rem;
+  .qs-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 0.5rem 0.25rem; background: var(--surface);
+    border: 1px solid var(--color-card-border, var(--border));
+    border-radius: 10px; box-shadow: var(--shadow-sm);
+  }
+  .qs-value { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .qs-label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
+}
+
+// ── VIEW TABS ──
+.view-tabs {
+  display: flex; gap: 0.25rem; margin-bottom: 0.75rem;
+  background: var(--surface); border-radius: 10px; padding: 3px;
+  border: 1px solid var(--border);
+}
+.view-tab {
+  flex: 1; padding: 0.45rem; border: none; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--text-secondary); transition: all 0.2s;
+  &:hover { color: var(--text); }
+  &.active { background: var(--primary); color: white; box-shadow: 0 2px 6px rgba(46,125,50,0.25); }
+}
+
+// ── CATEGORY CHIPS ──
+.category-chips {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.75rem;
+  .cat-chip {
+    padding: 0.4rem 0.85rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text); cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    &:hover { border-color: var(--primary); }
+    &.active { background: var(--primary); color: white; border-color: var(--primary); }
+  }
+}
+
+// ── TECHNIQUE GRID — compact, 4 columns on desktop, 2 on mobile ──
+// ── TECHNIQUE GRID — 4 columns, fills the page ──
+.technique-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.technique-card {
+  background: var(--surface);
+  border: 1px solid var(--color-card-border, var(--border));
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-color: var(--primary);
+  }
+
+  .tech-emoji { font-size: 2rem; margin-bottom: 0.4rem; }
+
+  .tech-name {
+    font-size: 1.25rem; font-weight: 700; color: var(--text);
+    margin: 0 0 0.3rem; line-height: 1.50;
+  }
+
+  .tech-desc {
+    font-size: 1rem; color: var(--text-secondary); line-height: 1.4;
+    margin: 0 0 0.4rem; flex: 1;
+    display: -webkit-box; -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .tech-pattern {
+    font-size: 0.85rem; color: var(--primary); font-weight: 600;
+    background: var(--primary-soft); padding: 0.2rem 0.5rem;
+    border-radius: 5px; margin-bottom: 0.35rem;
+    display: inline-block;
+  }
+
+  .tech-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.85rem; margin-bottom: 0.4rem;
+    .tech-cycles { color: var(--text-secondary); }
+    .tech-difficulty { font-weight: 600; text-transform: capitalize; }
+  }
+
+  .btn-start {
+    width: 100%; padding: 0.75rem; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #43a047, #2e7d32); color: white;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    &:hover { box-shadow: 0 3px 10px rgba(46,125,50,0.3); }
+  }
+}
+
+// ── RESPONSIVE ──
+@media (max-width: 900px) {
+  .technique-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .breathing-container { padding-bottom: 5rem; }
+  .technique-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+// ── SESSIONS LIST ──
+.sessions-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.session-card {
+  background: var(--surface); border: 1px solid var(--color-card-border, var(--border));
+  border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-sm);
+}
+.session-header {
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;
+  .session-emoji { font-size: 1.5rem; }
+  .session-info { display: flex; flex-direction: column;
+    .session-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .session-time { font-size: 0.75rem; color: var(--text-hint); }
+  }
+}
+.session-details {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  .detail { font-size: 0.8rem; color: var(--text-secondary); }
+}
+.session-notes {
+  font-size: 0.8rem; color: var(--text-secondary); font-style: italic;
+  margin: 0.5rem 0 0; line-height: 1.4;
+}
+
+// ── STATS ──
+.stats-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 0.75rem;
+}
+.stat-card {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1rem 0.5rem; background: var(--surface);
+  border: 1px solid var(--color-card-border, var(--border));
+  border-radius: 14px; box-shadow: var(--shadow-sm);
+  .stat-emoji { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+  .stat-desc { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; }
+}
+.section-card {
+  background: var(--surface); border: 1px solid var(--color-card-border, var(--border));
+  border-radius: 14px; padding: 1rem; margin-bottom: 0.75rem; box-shadow: var(--shadow-sm);
+}
+.section-title { font-size: 0.95rem; font-weight: 700; color: var(--text); margin: 0 0 0.75rem; }
+.fav-technique { font-size: 1.1rem; font-weight: 600; color: var(--primary); margin: 0; }
+.activity-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.activity-item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0.75rem; border-radius: 10px;
+  background: var(--color-surface-muted, var(--hover-bg, rgba(0,0,0,0.02)));
+  .activity-num { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .activity-label { font-size: 0.7rem; color: var(--text-secondary); }
+}
+
+// ── COMMON ──
+.loading-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 30vh;
+  p { color: var(--text-secondary); margin-top: 0.75rem; font-style: italic; }
+}
+.spinner {
+  width: 40px; height: 40px; border: 3px solid var(--border);
+  border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state {
+  text-align: center; padding: 2.5rem 1rem;
+  .empty-emoji { font-size: 3rem; margin-bottom: 0.75rem; }
+  h3 { color: var(--text); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  p { color: var(--text-secondary); font-size: 0.85rem; }
+}
+
+@media (max-width: 600px) {
+  .breathing-container { padding-bottom: 5rem; }
+  .technique-grid { grid-template-columns: 1fr; }
+}

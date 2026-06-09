@@ -1,0 +1,182 @@
+<div class="session-container">
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Preparing your session...</p>
+    </div>
+  }
+
+  @if (!loading() && technique(); as tech) {
+
+    <!-- ═══════ SETUP ═══════ -->
+    @if (state() === 'setup') {
+      <div class="setup-screen">
+        <button class="btn-back" (click)="goBack()">← Back</button>
+
+        <div class="tech-info">
+          <span class="tech-emoji-lg">{{ tech.emoji }}</span>
+          <h1 class="tech-title">{{ tech.name }}</h1>
+          <p class="tech-description">{{ tech.description }}</p>
+          <div class="tech-pattern-display">{{ tech.pattern_display }}</div>
+        </div>
+
+        <!-- Cycle Adjuster -->
+        <div class="cycle-adjuster">
+          <span class="adj-label">Cycles</span>
+          <div class="adj-controls">
+            <button class="adj-btn" (click)="adjustCycles(-1)" [disabled]="totalCycles() <= 1">−</button>
+            <span class="adj-value">{{ totalCycles() }}</span>
+            <button class="adj-btn" (click)="adjustCycles(1)" [disabled]="totalCycles() >= 20">+</button>
+          </div>
+        </div>
+
+        <!-- Mood Before -->
+        <div class="mood-select">
+          <p class="mood-question">How are you feeling right now?</p>
+          <div class="mood-chips">
+            @for (mood of moodOptions; track mood.value) {
+              <button
+                class="mood-chip"
+                [class.selected]="moodBefore() === mood.value"
+                (click)="selectMoodBefore(mood.value)">
+                {{ mood.emoji }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <button class="btn-begin" (click)="startSession()">
+          Begin Session 🌿
+        </button>
+      </div>
+    }
+
+    <!-- ═══════ COUNTDOWN ═══════ -->
+    @if (state() === 'countdown') {
+      <div class="countdown-screen">
+        <p class="countdown-label">Get ready...</p>
+        <div class="countdown-number">{{ countdownValue() }}</div>
+        <p class="countdown-hint">Find a comfortable position</p>
+      </div>
+    }
+
+    <!-- ═══════ BREATHING ═══════ -->
+    @if (state() === 'breathing') {
+      <div class="breathing-screen">
+        <!-- Top bar -->
+        <div class="session-topbar">
+          <span class="cycle-indicator">
+            {{ currentCycle() }} / {{ totalCycles() }}
+          </span>
+          <span class="elapsed">{{ elapsedDisplay() }}</span>
+          <button class="btn-stop" (click)="stopSession()">✕</button>
+        </div>
+
+        <!-- THE BREATHING CIRCLE -->
+        <div class="circle-area">
+          <!-- Ripple rings -->
+          <div class="ripple ripple-1"
+            [style.transform]="'scale(' + circleScale() + ')'"
+            [style.border-color]="phaseColor()">
+          </div>
+          <div class="ripple ripple-2"
+            [style.transform]="'scale(' + (circleScale() * 0.85) + ')'"
+            [style.border-color]="phaseColor()">
+          </div>
+
+          <!-- Main circle -->
+          <div class="breathing-circle"
+            [style.transform]="'scale(' + circleScale() + ')'"
+            [style.background]="'radial-gradient(circle, ' + phaseColor() + '22, ' + phaseColor() + '44)'"
+            [style.box-shadow]="'0 0 60px ' + phaseColor() + '33, 0 0 120px ' + phaseColor() + '11'"
+            [style.border-color]="phaseColor()">
+
+            <div class="circle-content">
+              <div class="phase-text" [style.color]="phaseColor()">
+                {{ phaseLabel() }}
+              </div>
+              <div class="phase-timer">
+                {{ phaseTimeLeft() }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase indicator dots -->
+        <div class="phase-dots">
+          <div class="dot" [class.active]="currentPhase() === 'inhale'" [style.background]="currentPhase() === 'inhale' ? '#4CAF50' : ''">In</div>
+          @if (tech.hold_seconds > 0) {
+            <div class="dot" [class.active]="currentPhase() === 'hold'" [style.background]="currentPhase() === 'hold' ? '#42A5F5' : ''">Hold</div>
+          }
+          <div class="dot" [class.active]="currentPhase() === 'exhale'" [style.background]="currentPhase() === 'exhale' ? '#FF8F00' : ''">Out</div>
+          @if (tech.hold_after_exhale_seconds > 0) {
+            <div class="dot" [class.active]="currentPhase() === 'hold_after'" [style.background]="currentPhase() === 'hold_after' ? '#42A5F5' : ''">Hold</div>
+          }
+        </div>
+
+        <!-- Progress bar -->
+        <div class="overall-progress">
+          <div class="progress-fill" [style.width.%]="overallProgress()"></div>
+        </div>
+      </div>
+    }
+
+    <!-- ═══════ COMPLETE ═══════ -->
+    @if (state() === 'complete') {
+      <div class="complete-screen">
+        <div class="complete-emoji">🌿</div>
+        <h2 class="complete-title">Beautiful.</h2>
+        <p class="complete-message">
+          You just gave yourself {{ elapsedDisplay() }} of peace.
+        </p>
+        <p class="complete-cycles">
+          {{ currentCycle() }} cycles of {{ tech.name }}
+        </p>
+
+        <!-- Mood After -->
+        <div class="mood-select">
+          <p class="mood-question">How do you feel now?</p>
+          <div class="mood-chips">
+            @for (mood of moodOptions; track mood.value) {
+              <button
+                class="mood-chip"
+                [class.selected]="moodAfter() === mood.value"
+                (click)="selectMoodAfter(mood.value)">
+                {{ mood.emoji }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <textarea
+          class="session-notes"
+          placeholder="Any thoughts? (optional)"
+          [ngModel]="sessionNotes()"
+          (ngModelChange)="sessionNotes.set($event)"
+          rows="3">
+        </textarea>
+
+        <div class="complete-actions">
+          <button class="btn-save" (click)="saveSession()">Save & Done 💚</button>
+          <button class="btn-skip" (click)="goBack()">Skip</button>
+        </div>
+      </div>
+    }
+}
+ @if (showConfirmModal()) {
+    <div class="modal-backdrop" (click)="cancelStop()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-emoji">🧘</div>
+        <h3 class="modal-title">End session early?</h3>
+        <p class="modal-message">You've completed {{ currentCycle() - 1 }} of {{ totalCycles() }} cycles. Are you sure?</p>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" (click)="cancelStop()">Keep going</button>
+          <button class="modal-btn confirm" (click)="confirmStop()">End session</button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

@@ -78,7 +78,21 @@ export const routes: Routes = [
             (m) => m.JournalEntryComponent
           ),
       },
-      { path: 'breathe', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
+      // Inside the children array, replace the breathe placeholder:
+        {
+        path: 'breathe',
+        loadComponent: () =>
+            import('./features/breathing/components/breathing-list/breathing-list').then(
+            (m) => m.BreathingListComponent
+            ),
+        },
+        {
+        path: 'breathe/session/:id',
+        loadComponent: () =>
+            import('./features/breathing/components/breathing-session/breathing-session').then(
+            (m) => m.BreathingSessionComponent
+            ),
+        },
       { path: 'selfcare', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'emergency', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'profile', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
