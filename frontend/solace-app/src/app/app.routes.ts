@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-  // Public routes (no layout shell)
+  // Public routes
   {
     path: 'login',
     canActivate: [guestGuard],
@@ -36,11 +36,48 @@ export const routes: Routes = [
             (m) => m.DashboardComponent
           ),
       },
-      {path: 'dashboard', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard') .then(m => m.DashboardComponent), canActivate: [authGuard]},
-      // Placeholders for future chapters
-      { path: 'mood', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
-      { path: 'journal', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
-      { path: 'progress', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
+      {
+        path: 'mood',
+        loadComponent: () =>
+          import('./features/moods/components/mood-checkin/mood-checkin').then(
+            (m) => m.MoodCheckinComponent
+          ),
+      },
+      {
+        path: 'progress',
+        loadComponent: () =>
+          import('./features/moods/components/mood-analytics/mood-analytics').then(
+            (m) => m.MoodAnalyticsComponent
+          ),
+      },
+      {
+        path: 'journal',
+        loadComponent: () =>
+          import('./features/journal/components/journal-list/journal-list').then(
+            (m) => m.JournalListComponent
+          ),
+      },
+      {
+        path: 'journal/write',
+        loadComponent: () =>
+          import('./features/journal/components/journal-write/journal-write').then(
+            (m) => m.JournalWriteComponent
+          ),
+      },
+      {
+        path: 'journal/write/:id',
+        loadComponent: () =>
+          import('./features/journal/components/journal-write/journal-write').then(
+            (m) => m.JournalWriteComponent
+          ),
+      },
+      {
+        path: 'journal/:id',
+        loadComponent: () =>
+          import('./features/journal/components/journal-entry/journal-entry').then(
+            (m) => m.JournalEntryComponent
+          ),
+      },
       { path: 'breathe', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'selfcare', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'emergency', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },

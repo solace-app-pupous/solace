@@ -5,95 +5,240 @@
 
 @use 'variables' as *;
 
-// --- Light Theme (Default) ---
+// ══════════════════════════════════════════
+// ☀️  LIGHT THEME (Default) — Warm Sage Meadow
+// ══════════════════════════════════════════
 :root,
 .light-theme {
-  // Surfaces
-  --bg: #{$light-bg};
-  --surface: #{$light-surface};
-  --card: #{$light-card};
 
-  // Text
-  --text: #{$light-text};
-  --text-secondary: #{$light-text-secondary};
-  --text-hint: #{$light-text-hint};
+  // ── Surfaces ──
+  --bg:                       #{$light-bg};
+  --bg-secondary:             #{$light-bg-secondary};
+  --surface:                  #{$light-surface};
+  --surface-hover:            #{$light-surface-hover};
+  --card:                     #{$light-card};
 
-  // Borders
-  --border: #{$light-border};
-  --divider: #{$light-divider};
+  // ── Aliases for component compatibility ──
+  --color-bg:                 #{$light-bg};
+  --color-bg-secondary:       #{$light-bg-secondary};
+  --color-surface:            #{$light-surface};
+  --color-surface-hover:      #{$light-surface-hover};
+  --color-surface-muted:      #{$light-surface-hover};
 
-  // Brand
-  --primary: #{$solace-green};
-  --primary-light: #{$solace-green-light};
-  --primary-dark: #{$solace-green-dark};
-  --primary-soft: #{$solace-green-soft};
+  // ── Text ──
+  --text:                     #{$light-text};
+  --text-secondary:           #{$light-text-secondary};
+  --text-hint:                #{$light-text-hint};
 
-  --secondary: #{$solace-blue};
-  --secondary-light: #{$solace-blue-light};
-  --secondary-soft: #{$solace-blue-soft};
+  --color-text-primary:       #{$light-text};
+  --color-text-secondary:     #{$light-text-secondary};
+  --color-text-hint:          #{$light-text-hint};
+  --color-text-inverse:       #ffffff;
+  --color-text-on-primary:    #ffffff;
 
-  --accent: #{$solace-amber};
-  --accent-light: #{$solace-amber-light};
-  --accent-soft: #{$solace-amber-soft};
+  // ── Borders ──
+  --border:                   #{$light-border};
+  --border-light:             #{$light-border-light};
+  --divider:                  #{$light-divider};
 
-  --danger: #{$solace-red};
-  --danger-light: #{$solace-red-light};
-  --danger-soft: #{$solace-red-soft};
+  --color-border:             #{$light-border};
+  --color-border-light:       #{$light-border-light};
+  --color-divider:            #{$light-divider};
 
-  // Shadows
-  --shadow-sm: #{$shadow-sm};
-  --shadow-md: #{$shadow-md};
-  --shadow-lg: #{$shadow-lg};
+  // ── Brand ──
+  --primary:                  #{$solace-green};
+  --primary-light:            #{$solace-green-light};
+  --primary-dark:             #{$solace-green-dark};
+  --primary-soft:             #{$solace-green-soft};
 
-  // Specific
-  --navbar-bg: #{$solace-green-dark};
-  --navbar-text: #FFFFFF;
-  --input-bg: #{$light-surface};
-  --hover-bg: #{$gray-100};
-  --active-bg: #{$solace-green-soft};
+  --color-primary:            #{$solace-green};
+  --color-primary-hover:      #{$solace-green-dark};
+  --color-primary-light:      #{$solace-green-soft};
+  --color-primary-surface:    #f0f7f0;
+  --color-primary-text:       #{$solace-green-dark};
+
+  --secondary:                #{$solace-blue};
+  --secondary-light:          #{$solace-blue-light};
+  --secondary-soft:           #{$solace-blue-soft};
+
+  --accent:                   #{$solace-amber};
+  --accent-light:             #{$solace-amber-light};
+  --accent-soft:              #{$solace-amber-soft};
+
+  --color-accent:             #{$solace-amber};
+
+  --danger:                   #{$solace-red};
+  --danger-light:             #{$solace-red-light};
+  --danger-soft:              #{$solace-red-soft};
+
+  --color-danger:             #{$solace-red};
+  --color-danger-light:       #{$solace-red-soft};
+
+  // ── Shadows ──
+  --shadow-sm:                #{$shadow-sm};
+  --shadow-md:                #{$shadow-md};
+  --shadow-lg:                #{$shadow-lg};
+
+  --shadow-card:              #{$shadow-sm};
+  --shadow-card-hover:        #{$shadow-md};
+  --shadow-elevated:          #{$shadow-lg};
+
+  // ── Specific ──
+  --navbar-bg:                #{$solace-green-dark};
+  --navbar-text:              #FFFFFF;
+  --input-bg:                 #{$light-surface};
+  --hover-bg:                 #{$light-surface-hover};
+  --active-bg:                #{$solace-green-soft};
+
+  --color-input-bg:           #{$light-surface};
+  --color-input-border:       #{$light-border};
+  --color-input-focus:        rgba(46, 125, 50, 0.15);
+
+  // ── Dashboard specific ──
+  --color-banner-bg:          #{$solace-green-soft};
+  --color-banner-text:        #{$solace-green};
+  --color-welcome-bg:         #f0f7f0;
+  --color-welcome-text:       #{$light-text};
+  --color-welcome-sub:        #{$light-text-secondary};
+  --color-stat-bg:            #{$light-surface};
+  --color-stat-border:        #{$light-divider};
+  --color-stat-number:        #{$light-text};
+  --color-stat-label:         #{$light-text-secondary};
+  --color-card-bg:            #{$light-surface};
+  --color-card-border:        #{$light-border-light};
+  --color-card-title:         #{$light-text};
+  --color-card-text:          #{$light-text-secondary};
+  --color-card-link:          #{$solace-green};
+
+  // ── Gradient banners ──
+  --color-affirmation-from:   #E8F5E9;
+  --color-affirmation-to:     #C8E6C9;
+  --color-affirmation-text:   #{$light-text};
+  --color-emergency-from:     #FFEBEE;
+  --color-emergency-to:       #FFCDD2;
+  --color-nudge-from:         #FFF3E0;
+  --color-nudge-to:           #FFE0B2;
+
+  // ── Slider ──
+  --slider-color:             #{$solace-green};
 
   color-scheme: light;
 }
 
-// --- Dark Theme ---
+// ══════════════════════════════════════════
+// 🌙  DARK THEME — Deep Forest Night
+// ══════════════════════════════════════════
 .dark-theme {
-  --bg: #{$dark-bg};
-  --surface: #{$dark-surface};
-  --card: #{$dark-card};
 
-  --text: #{$dark-text};
-  --text-secondary: #{$dark-text-secondary};
-  --text-hint: #{$dark-text-hint};
+  // ── Surfaces — layered forest depth ──
+  --bg:                       #{$dark-bg};
+  --bg-secondary:             #{$dark-bg-secondary};
+  --surface:                  #{$dark-surface};
+  --surface-hover:            #{$dark-surface-hover};
+  --card:                     #{$dark-card};
 
-  --border: #{$dark-border};
-  --divider: #{$dark-divider};
+  --color-bg:                 #{$dark-bg};
+  --color-bg-secondary:       #{$dark-bg-secondary};
+  --color-surface:            #{$dark-surface};
+  --color-surface-hover:      #{$dark-surface-hover};
+  --color-surface-muted:      #{$dark-bg-secondary};
 
-  --primary: #{$solace-green-light};
-  --primary-light: #{$solace-green};
-  --primary-dark: #{$solace-green-dark};
-  --primary-soft: rgba(46, 125, 50, 0.15);
+  // ── Text — HIGH CONTRAST ──
+  --text:                     #{$dark-text};
+  --text-secondary:           #{$dark-text-secondary};
+  --text-hint:                #{$dark-text-hint};
 
-  --secondary: #{$solace-blue-light};
-  --secondary-light: #{$solace-blue};
-  --secondary-soft: rgba(21, 101, 192, 0.15);
+  --color-text-primary:       #{$dark-text};
+  --color-text-secondary:     #{$dark-text-secondary};
+  --color-text-hint:          #{$dark-text-hint};
+  --color-text-inverse:       #{$dark-bg};
+  --color-text-on-primary:    #ffffff;
 
-  --accent: #{$solace-amber-light};
-  --accent-light: #{$solace-amber};
-  --accent-soft: rgba(255, 143, 0, 0.15);
+  // ── Borders — VISIBLE green-tinted ──
+  --border:                   #{$dark-border};
+  --border-light:             #{$dark-border-light};
+  --divider:                  #{$dark-divider};
 
-  --danger: #{$solace-red-light};
-  --danger-light: #{$solace-red};
-  --danger-soft: rgba(198, 40, 40, 0.15);
+  --color-border:             #{$dark-border};
+  --color-border-light:       #{$dark-border-light};
+  --color-divider:            #{$dark-divider};
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  // ── Brand — BRIGHTER for dark bg ──
+  --primary:                  #{$solace-green-light};      // #4CAF50 — brighter!
+  --primary-light:            #{$solace-green};
+  --primary-dark:             #{$solace-green-dark};
+  --primary-soft:             rgba(76, 175, 80, 0.15);
 
-  --navbar-bg: #{$dark-surface};
-  --navbar-text: #{$dark-text};
-  --input-bg: #{$dark-card};
-  --hover-bg: #{$dark-card};
-  --active-bg: rgba(46, 125, 50, 0.2);
+  --color-primary:            #{$solace-green-light};
+  --color-primary-hover:      #66bb6a;                     // even brighter hover
+  --color-primary-light:      rgba(76, 175, 80, 0.15);
+  --color-primary-surface:    rgba(76, 175, 80, 0.08);
+  --color-primary-text:       #81c784;
+
+  --secondary:                #{$solace-blue-light};
+  --secondary-light:          #{$solace-blue};
+  --secondary-soft:           rgba(21, 101, 192, 0.15);
+
+  --accent:                   #{$solace-amber-light};
+  --accent-light:             #{$solace-amber};
+  --accent-soft:              rgba(255, 143, 0, 0.15);
+
+  --color-accent:             #{$solace-amber-light};
+
+  --danger:                   #{$solace-red-light};
+  --danger-light:             #{$solace-red};
+  --danger-soft:              rgba(198, 40, 40, 0.15);
+
+  --color-danger:             #{$solace-red-light};
+  --color-danger-light:       rgba(239, 83, 80, 0.12);
+
+  // ── Shadows — STRONGER for depth ──
+  --shadow-sm:                0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md:                0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg:                0 10px 25px rgba(0, 0, 0, 0.5);
+
+  --shadow-card:              0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover:        0 6px 16px rgba(0, 0, 0, 0.4);
+  --shadow-elevated:          0 10px 30px rgba(0, 0, 0, 0.5);
+
+  // ── Specific ──
+  --navbar-bg:                #{$dark-surface};
+  --navbar-text:              #{$dark-text};
+  --input-bg:                 #{$dark-card};
+  --hover-bg:                 #{$dark-card-hover};
+  --active-bg:                rgba(76, 175, 80, 0.2);
+
+  --color-input-bg:           #{$dark-bg-secondary};
+  --color-input-border:       #{$dark-border};
+  --color-input-focus:        rgba(76, 175, 80, 0.2);
+
+  // ── Dashboard specific ──
+  --color-banner-bg:          rgba(76, 175, 80, 0.1);
+  --color-banner-text:        #a5d6a7;                     // 🔑 LIGHT green — readable!
+  --color-welcome-bg:         #{$dark-surface};
+  --color-welcome-text:       #{$dark-text};
+  --color-welcome-sub:        #{$dark-text-secondary};
+  --color-stat-bg:            #{$dark-surface};
+  --color-stat-border:        #{$dark-border};
+  --color-stat-number:        #{$dark-text};               // 🔑 bright numbers
+  --color-stat-label:         #81c784;                     // 🔑 green labels
+  --color-card-bg:            #{$dark-surface};
+  --color-card-border:        #{$dark-border};             // 🔑 visible edges!
+  --color-card-title:         #{$dark-text};
+  --color-card-text:          #{$dark-text-secondary};
+  --color-card-link:          #81c784;                     // 🔑 bright green links
+
+  // ── Gradient banners — translucent for dark ──
+  --color-affirmation-from:   rgba(76, 175, 80, 0.12);
+  --color-affirmation-to:     rgba(76, 175, 80, 0.06);
+  --color-affirmation-text:   #a5d6a7;                     // 🔑 readable!
+  --color-emergency-from:     rgba(239, 83, 80, 0.1);
+  --color-emergency-to:       rgba(239, 83, 80, 0.05);
+  --color-nudge-from:         rgba(255, 183, 77, 0.1);
+  --color-nudge-to:           rgba(255, 183, 77, 0.05);
+
+  // ── Slider ──
+  --slider-color:             #{$solace-green-light};
 
   color-scheme: dark;
 }

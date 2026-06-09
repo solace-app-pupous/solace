@@ -1,73 +1,78 @@
+// ============================================================
+// 🌿 SOLACE — Mood Models
+// Chapter 2.6: "Every feeling is valid."
+// ============================================================
+
+export interface MoodType {
+  key: string;
+  label: string;
+  emoji: string;
+  color: string;
+  category: 'positive' | 'neutral' | 'negative';
+}
+
+export interface MoodCheckinRequest {
+  mood_type: string;
+  intensity: number;
+  note?: string;
+  triggers?: string[];
+}
+
 export interface MoodEntry {
   id: number;
-  mood: string;
-  mood_display: string;
+  mood_type: string;
+  emoji: string;
   intensity: number;
   note: string;
-  triggers: string;
+  triggers: string[];
   time_ago: string;
   created_at: string;
 }
 
-export interface MoodCheckIn {
-  mood: string;
-  intensity: number;
-  note?: string;
-  triggers?: string;
-}
-
-export interface MoodSummary {
-  period_days: number;
-  total_entries: number;
-  average_intensity: number;
-  dominant_mood: string;
-  mood_distribution: Record<string, number>;
-  current_streak: number;
-  daily_breakdown: DailyBreakdown[];
-}
-
-export interface DailyBreakdown {
-  date: string;
-  count: number;
-  avg_intensity: number;
-}
-
-export interface MoodCalendar {
-  month: number;
-  year: number;
-  days_in_month: number;
-  days_tracked: number;
-  tracking_percentage: number;
-  calendar: CalendarDay[];
-}
-
-export interface CalendarDay {
-  date: string;
-  entries: CalendarEntry[];
-  dominant_mood: string;
-  avg_intensity: number;
-  count: number;
-}
-
-export interface CalendarEntry {
+export interface MoodCheckinResponse {
   id: number;
-  mood: string;
-  mood_display: string;
+  mood_type: string;
+  emoji: string;
   intensity: number;
-  time: string;
+  note: string;
+  triggers: string[];
+  message: string;
+  created_at: string;
 }
 
-export const MOOD_CHOICES = [
-  { value: 'happy', label: 'Happy', emoji: '😊' },
-  { value: 'calm', label: 'Calm', emoji: '😌' },
-  { value: 'grateful', label: 'Grateful', emoji: '🙏' },
-  { value: 'hopeful', label: 'Hopeful', emoji: '🌱' },
-  { value: 'neutral', label: 'Neutral', emoji: '😐' },
-  { value: 'tired', label: 'Tired', emoji: '😴' },
-  { value: 'sad', label: 'Sad', emoji: '😢' },
-  { value: 'anxious', label: 'Anxious', emoji: '😰' },
-  { value: 'lonely', label: 'Lonely', emoji: '🥺' },
-  { value: 'frustrated', label: 'Frustrated', emoji: '😤' },
-  { value: 'angry', label: 'Angry', emoji: '😡' },
-  { value: 'overwhelmed', label: 'Overwhelmed', emoji: '😵' },
+export interface MoodTodayResponse {
+  date: string;
+  count: number;
+  entries: MoodEntry[];
+}
+
+// All 12 Solace mood types
+export const MOOD_TYPES: MoodType[] = [
+  { key: 'happy',     label: 'Happy',     emoji: '😊', color: '#FFD54F', category: 'positive' },
+  { key: 'grateful',  label: 'Grateful',  emoji: '🙏', color: '#81C784', category: 'positive' },
+  { key: 'calm',      label: 'Calm',      emoji: '😌', color: '#80DEEA', category: 'positive' },
+  { key: 'hopeful',   label: 'Hopeful',   emoji: '🌟', color: '#FFF176', category: 'positive' },
+  { key: 'energetic', label: 'Energetic', emoji: '⚡', color: '#FFB74D', category: 'positive' },
+  { key: 'loved',     label: 'Loved',     emoji: '🥰', color: '#F48FB1', category: 'positive' },
+  { key: 'tired',     label: 'Tired',     emoji: '😴', color: '#B0BEC5', category: 'neutral' },
+  { key: 'anxious',   label: 'Anxious',   emoji: '😰', color: '#CE93D8', category: 'negative' },
+  { key: 'sad',       label: 'Sad',       emoji: '😢', color: '#90CAF9', category: 'negative' },
+  { key: 'stressed',  label: 'Stressed',  emoji: '😫', color: '#EF9A9A', category: 'negative' },
+  { key: 'angry',     label: 'Angry',     emoji: '😠', color: '#E57373', category: 'negative' },
+  { key: 'lonely',    label: 'Lonely',    emoji: '🥺', color: '#B39DDB', category: 'negative' },
 ];
+
+export const TRIGGER_OPTIONS: string[] = [
+  'School', 'Exams', 'Work', 'Sleep', 'Family',
+  'Friends', 'Relationships', 'Health', 'Money',
+  'Social Media', 'Weather', 'Exercise', 'Food',
+  'News', 'Alone Time', 'Music', 'Other'
+];
+
+export const INTENSITY_LABELS: { [key: number]: string } = {
+  1: 'Barely there',
+  2: 'A little',
+  3: 'Moderate',
+  4: 'Quite a lot',
+  5: 'Very intense'
+};

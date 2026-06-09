@@ -34,36 +34,43 @@ $gray-700:  #616161;
 $gray-800:  #424242;
 $gray-900:  #212121;
 
-// --- Light Theme ---
-$light-bg:           #F5F5F5;
-$light-surface:      #FFFFFF;
-$light-card:         #FFFFFF;
-$light-text:         #212121;
-$light-text-secondary: #616161;
-$light-text-hint:    #9E9E9E;
-$light-border:       #E0E0E0;
-$light-divider:      #EEEEEE;
+// --- ☀️ Light Theme — Warm Sage Meadow ---
+$light-bg:              #f5f9f5;
+$light-bg-secondary:    #eef4ee;
+$light-surface:         #FFFFFF;
+$light-surface-hover:   #f8faf8;
+$light-card:            #FFFFFF;
+$light-text:            #1a2e1a;
+$light-text-secondary:  #4a6349;
+$light-text-hint:       #8fa898;
+$light-border:          #d4e4d4;
+$light-border-light:    #e8f0e8;
+$light-divider:         #e2ece2;
 
-// --- Dark Theme ---
-$dark-bg:            #121212;
-$dark-surface:       #1E1E1E;
-$dark-card:          #252525;
-$dark-text:          #E0E0E0;
-$dark-text-secondary: #AAAAAA;
-$dark-text-hint:     #757575;
-$dark-border:        #333333;
-$dark-divider:       #2C2C2C;
+// --- 🌙 Dark Theme — Deep Forest Night ---
+$dark-bg:              #0d1a0d;
+$dark-bg-secondary:    #122312;
+$dark-surface:         #1a2e1a;
+$dark-surface-hover:   #1f3620;
+$dark-card:            #1a2e1a;
+$dark-card-hover:      #213d23;
+$dark-text:            #e8f5e9;
+$dark-text-secondary:  #a5c9a7;
+$dark-text-hint:       #6b9a6e;
+$dark-border:          #2d4a2d;
+$dark-border-light:    #243d24;
+$dark-divider:         #2d4a2d;
 
 // --- Typography ---
 $font-family:        'Nunito', 'Quicksand', 'Segoe UI', sans-serif;
-$font-size-xs:       0.75rem;    // 12px
-$font-size-sm:       0.875rem;   // 14px
-$font-size-base:     1rem;       // 16px
-$font-size-md:       1.125rem;   // 18px
-$font-size-lg:       1.25rem;    // 20px
-$font-size-xl:       1.5rem;     // 24px
-$font-size-2xl:      2rem;       // 32px
-$font-size-3xl:      2.5rem;     // 40px
+$font-size-xs:       0.75rem;
+$font-size-sm:       0.875rem;
+$font-size-base:     1rem;
+$font-size-md:       1.125rem;
+$font-size-lg:       1.25rem;
+$font-size-xl:       1.5rem;
+$font-size-2xl:      2rem;
+$font-size-3xl:      2.5rem;
 
 $font-weight-light:    300;
 $font-weight-regular:  400;
@@ -75,13 +82,13 @@ $line-height-normal:   1.5;
 $line-height-relaxed:  1.75;
 
 // --- Spacing ---
-$space-xs:  0.25rem;   // 4px
-$space-sm:  0.5rem;    // 8px
-$space-md:  1rem;      // 16px
-$space-lg:  1.5rem;    // 24px
-$space-xl:  2rem;      // 32px
-$space-2xl: 3rem;      // 48px
-$space-3xl: 4rem;      // 64px
+$space-xs:  0.25rem;
+$space-sm:  0.5rem;
+$space-md:  1rem;
+$space-lg:  1.5rem;
+$space-xl:  2rem;
+$space-2xl: 3rem;
+$space-3xl: 4rem;
 
 // --- Border Radius ---
 $radius-sm:    4px;

@@ -1,0 +1,160 @@
+<!-- 🌿 SOLACE — Mood Check-In | Chapter 2.6 -->
+<div class="checkin-container">
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- STEP 1: SELECT MOOD                    -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="step step-select" *ngIf="step === 'select'">
+
+    <div class="checkin-header">
+      <h1 class="checkin-title">How are you feeling?</h1>
+      <p class="checkin-subtitle">Tap the emoji that best describes your mood right now</p>
+    </div>
+
+    <!-- Today's check-in count -->
+    <div class="today-badge" *ngIf="todayCount > 0">
+      <span>📊 {{ todayCount }} check-in{{ todayCount > 1 ? 's' : '' }} today</span>
+    </div>
+
+    <!-- Mood Grid -->
+    <div class="mood-grid">
+      <button
+        class="mood-card"
+        *ngFor="let mood of moods"
+        (click)="selectMood(mood)"
+        [style]="getMoodBgStyle(mood)"
+        [class.positive]="mood.category === 'positive'"
+        [class.neutral]="mood.category === 'neutral'"
+        [class.negative]="mood.category === 'negative'"
+      >
+        <span class="mood-card-emoji">{{ mood.emoji }}</span>
+        <span class="mood-card-label">{{ mood.label }}</span>
+      </button>
+    </div>
+
+    <!-- Today's entries -->
+    <div class="today-entries" *ngIf="todayEntries.length > 0">
+      <h3 class="section-label">Today's check-ins</h3>
+      <div class="entry-list">
+        <div class="entry-item" *ngFor="let entry of todayEntries">
+          <span class="entry-emoji">{{ entry.emoji }}</span>
+          <span class="entry-type">{{ entry.mood_type | titlecase }}</span>
+          <span class="entry-intensity">{{ entry.intensity }}/5</span>
+          <span class="entry-time">{{ entry.time_ago }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- STEP 2: DETAILS (Intensity + Note)     -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="step step-details" *ngIf="step === 'details' && selectedMood">
+
+    <!-- Back button -->
+    <button class="btn-back" (click)="goBack()">
+      ← Back
+    </button>
+
+    <!-- Selected mood display -->
+    <div class="selected-mood-display">
+      <span class="selected-emoji" [style.background-color]="selectedMood.color + '25'">
+        {{ selectedMood.emoji }}
+      </span>
+      <h2 class="selected-label">{{ selectedMood.label }}</h2>
+    </div>
+
+    <!-- Intensity Slider -->
+    <div class="intensity-section">
+      <label class="section-label">How intense is this feeling?</label>
+      <div class="intensity-slider-wrap">
+        <input
+          type="range"
+          min="1"
+          max="5"
+          step="1"
+          [(ngModel)]="intensity"
+          class="intensity-slider"
+          [style.--slider-color]="selectedMood.color"
+        />
+        <div class="intensity-labels">
+          <span *ngFor="let i of [1,2,3,4,5]"
+            class="intensity-dot"
+            [class.active]="i <= intensity"
+            (click)="intensity = i"
+          >
+            {{ i }}
+          </span>
+        </div>
+        <p class="intensity-description">{{ intensityLabel }}</p>
+      </div>
+    </div>
+
+    <!-- Triggers -->
+    <div class="triggers-section">
+      <label class="section-label">What's influencing your mood? <span class="optional">(optional)</span></label>
+      <div class="trigger-chips">
+        <button
+          class="trigger-chip"
+          *ngFor="let trigger of triggers"
+          [class.selected]="isTriggerSelected(trigger)"
+          (click)="toggleTrigger(trigger)"
+        >
+          {{ trigger }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Note -->
+    <div class="note-section">
+      <label class="section-label">Anything you want to add? <span class="optional">(optional)</span></label>
+      <textarea
+        class="note-input"
+        [(ngModel)]="note"
+        placeholder="Write your thoughts here... This is your safe space."
+        maxlength="500"
+        rows="3"
+      ></textarea>
+      <span class="char-count" *ngIf="note.length > 0">{{ note.length }}/500</span>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn-submit" (click)="submitMood()" [style.background-color]="selectedMood.color">
+      Log my mood 💚
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- STEP 3: SUBMITTING                     -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="step step-submitting" *ngIf="step === 'submitting'">
+    <div class="submitting-content">
+      <div class="spinner"></div>
+      <p>Saving your check-in...</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- STEP 4: SUCCESS                        -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="step step-success" *ngIf="step === 'success'">
+    <div class="success-content">
+      <div class="success-emoji-bounce">{{ successEmoji }}</div>
+      <h2 class="success-title">Mood logged! 💚</h2>
+      <p class="success-message">{{ successMessage }}</p>
+      <p class="success-reminder">Every feeling is valid. Thank you for checking in.</p>
+
+      <div class="success-actions">
+        <button class="btn-another" (click)="checkInAgain()">
+          Check in again
+        </button>
+        <button class="btn-dashboard" (click)="goToDashboard()">
+          Go to Dashboard →
+        </button>
+      </div>
+
+      <p class="auto-redirect">Redirecting to dashboard in a moment...</p>
+    </div>
+  </div>
+
+</div>

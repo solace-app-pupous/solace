@@ -1,0 +1,50 @@
+<div class="entry-container">
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading entry...</p>
+    </div>
+  }
+
+  @if (!loading() && entry(); as e) {
+    <!-- Header -->
+    <div class="entry-header">
+      <button class="btn-back" (click)="goBack()">← Back to Journal</button>
+      <div class="entry-actions">
+        <button
+          class="action-btn"
+          [class.favorited]="e.is_favorite"
+          (click)="toggleFavorite()">
+          {{ e.is_favorite ? '❤️' : '🤍' }}
+        </button>
+        <button class="action-btn" (click)="goToEdit()">✏️ Edit</button>
+        <button class="action-btn delete" (click)="deleteEntry()">🗑️</button>
+      </div>
+    </div>
+
+    <!-- Meta -->
+    <div class="entry-meta">
+      @if (e.mood_emoji) {
+        <span class="meta-mood">{{ e.mood_emoji }}</span>
+      }
+      <span class="meta-date">{{ e.created_at | date:'fullDate' }}</span>
+      <span class="meta-words">{{ e.word_count }} words</span>
+      @if (e.mood_tag) {
+        <span class="meta-tag">{{ e.mood_tag }}</span>
+      }
+    </div>
+
+    <!-- Title -->
+    <h1 class="entry-title">{{ e.title }}</h1>
+
+    <!-- Content -->
+    <div class="entry-content">
+      <p>{{ e.content }}</p>
+    </div>
+
+    <!-- Footer -->
+    @if (e.updated_at !== e.created_at) {
+      <p class="entry-edited">Last edited {{ e.updated_at | date:'medium' }}</p>
+    }
+  }
+</div>

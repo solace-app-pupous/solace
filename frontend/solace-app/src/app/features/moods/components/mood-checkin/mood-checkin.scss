@@ -1,0 +1,558 @@
+// 🌿 SOLACE Mood Check-In — Ch 2.6
+
+.checkin-container {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 80vh;
+}
+
+// ── SHARED ──
+.section-label {
+  font-size: 0.95rem;                            // ✨ slightly larger for readability
+  font-weight: 700;                               // ✨ bolder for warmth
+  color: var(--color-text-primary);
+  margin-bottom: 0.6rem;
+  display: block;
+  letter-spacing: 0.2px;                          // ✨ gentle spacing
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--color-text-hint);
+  font-size: 0.8rem;
+}
+
+.step {
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ══════════════════════════════════
+// STEP 1: SELECT MOOD
+// ══════════════════════════════════
+.checkin-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  .checkin-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 0.5rem;
+    letter-spacing: 0.3px;                        // ✨ gentle
+  }
+
+  .checkin-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;                             // ✨ breathable
+  }
+}
+
+.today-badge {
+  text-align: center;
+  margin-bottom: 1rem;
+
+  span {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: var(--color-primary-light, #E8F5E9);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 768px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 480px) { grid-template-columns: repeat(2, 1fr); }
+}
+
+.mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0.75rem;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  &:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  .mood-card-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+    transition: transform 0.2s;
+  }
+
+  .mood-card-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  &:hover .mood-card-emoji {
+    transform: scale(1.2);
+  }
+}
+
+// ── Today's entries ──
+.today-entries { margin-top: 1rem; }
+.entry-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+
+  .entry-emoji    { font-size: 1.3rem; }
+  .entry-type     { font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); flex: 1; }
+  .entry-intensity { font-size: 0.8rem; color: var(--color-text-secondary); font-weight: 500; }
+  .entry-time     { font-size: 0.75rem; color: var(--color-text-hint); }
+}
+
+// ══════════════════════════════════
+// STEP 2: DETAILS
+// ══════════════════════════════════
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  transition: color 0.2s, transform 0.2s;         // ✨ smooth hover
+
+  &:hover {
+    text-decoration: underline;
+    transform: translateX(-2px);                   // ✨ subtle nudge left
+  }
+}
+
+.selected-mood-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  .selected-emoji {
+    font-size: 3.5rem;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+               gentlePulse 2.8s ease-in-out 0.5s infinite;   // ✨ breathing after pop
+  }
+
+  .selected-label {
+    font-size: 1.5rem;                            // ✨ slightly bigger
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0;
+    letter-spacing: 0.5px;                        // ✨ breathable
+  }
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+// ✨ NEW — gentle breathing animation on selected emoji
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+// ── Intensity ──
+.intensity-section { margin-bottom: 1.5rem; }
+
+.intensity-slider-wrap {
+  text-align: center;
+  position: relative;                              // ✅ anchor for z-index stacking
+  z-index: 1;
+}
+
+.intensity-slider {
+  width: 100%;
+  height: 6px;                                     // ✅ thinner — less overlap
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg,
+    #c8e6c9, var(--color-primary, #2e7d32));
+  position: relative;
+  z-index: 2;                                      // ✅ slider above track, below dots
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;                                   // ✅ slightly smaller to reduce overlap
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--color-primary, #2e7d32);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  &::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 3px 12px rgba(46, 125, 50, 0.3);
+  }
+
+  &::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--color-primary, #2e7d32);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.intensity-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;                             // ✅ more gap between slider and dots
+  padding: 0 0.25rem;
+  position: relative;
+  z-index: 3;                                      // ✅ dots ABOVE the slider thumb
+
+  .intensity-dot {
+    width: 34px;                                   // ✅ slightly larger for readability
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;                            // ✅ bigger number text
+    font-weight: 700;                              // ✅ bolder — always visible
+    cursor: pointer;
+    color: #4a5568;                                // ✅ DARK fallback — never invisible
+    background: #f7fafc;                           // ✅ light but not white
+    border: 2px solid #cbd5e0;                     // ✅ visible border fallback
+    transition: all 0.25s ease;
+
+    &:hover {
+      border-color: var(--color-primary, #2e7d32);
+      color: var(--color-primary, #2e7d32);
+      background: #f0fff0;                         // ✅ subtle green tint
+      transform: scale(1.12);
+    }
+
+    &.active {
+      background: var(--color-primary, #2e7d32);
+      color: #ffffff !important;                   // ✅ always white on green
+      border-color: var(--color-primary, #2e7d32);
+      box-shadow: 0 2px 10px rgba(46, 125, 50, 0.35);
+      transform: scale(1.1);
+    }
+  }
+}
+
+.intensity-description {
+  font-size: 0.9rem;
+  color: var(--color-primary, #2e7d32);
+  margin-top: 0.6rem;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+}
+
+// ── Triggers ──
+.triggers-section { margin-bottom: 1.5rem; }
+.trigger-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+// ✅ FIX: SELECTED CHIP VISIBILITY
+.trigger-chip {
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  user-select: none;                               // ✨ prevent text selection
+
+  &:hover {
+    border-color: var(--color-primary, #2e7d32);
+    color: var(--color-primary, #2e7d32);
+    background: rgba(46, 125, 50, 0.06);          // ✨ subtle green tint on hover
+    transform: translateY(-1px);                   // ✨ micro lift
+  }
+
+  // ✅ THE KEY FIX — explicit fallback colors so it's NEVER invisible
+  &.selected {
+    background: var(--color-primary, #2e7d32);     // green bg with fallback
+    color: #ffffff !important;                     // ✅ always white text
+    border-color: var(--color-primary, #2e7d32);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3); // ✨ green glow
+    transform: translateY(-1px);                   // ✨ stays lifted
+  }
+}
+
+// ── Note ──
+.note-section {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.note-input {
+  width: 100%;
+  padding: 0.85rem 1rem;                          // ✨ slightly more padding
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: border-color 0.3s, box-shadow 0.3s; // ✨ smoother
+  box-sizing: border-box;
+  line-height: 1.6;                               // ✨ breathable text
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1); // ✨ green focus glow
+  }
+
+  &::placeholder {
+    color: var(--color-text-hint);
+    font-style: italic;                            // ✨ gentle italic hint
+  }
+}
+
+.char-count {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 1rem;
+  font-size: 0.7rem;
+  color: var(--color-text-hint);
+}
+
+// ── Submit ──
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: linear-gradient(135deg,
+    #43a047, #2e7d32);                             // ✨ green gradient instead of flat
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);  // ✨ green shadow
+  letter-spacing: 0.3px;                           // ✨ gentle spacing
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ══════════════════════════════════
+// STEP 3: SUBMITTING
+// ══════════════════════════════════
+.step-submitting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+
+  .submitting-content {
+    text-align: center;
+
+    p {
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+      margin-top: 1rem;
+      font-style: italic;                         // ✨ calming italic
+    }
+  }
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ══════════════════════════════════
+// STEP 4: SUCCESS
+// ══════════════════════════════════
+.step-success {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.success-content {
+  text-align: center;
+  max-width: 400px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.success-emoji-bounce {
+  font-size: 4rem;
+  animation: bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-bottom: 1rem;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(0) rotate(-15deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.success-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.success-message {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 0.5rem;
+  line-height: 1.6;                               // ✨ breathable
+}
+
+.success-reminder {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 1.5rem;
+}
+
+.success-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.btn-another {
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);                   // ✨ lift on hover
+  }
+}
+
+.btn-dashboard {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+  }
+}
+
+.auto-redirect {
+  font-size: 0.8rem;
+  color: var(--color-text-hint);
+  font-style: italic;
+}
+
+// ══════════════════════════════════
+// RESPONSIVE
+// ══════════════════════════════════
+@media (max-width: 600px) {
+  .checkin-container {
+    padding: 1rem;
+    padding-bottom: 5rem;
+  }
+
+  .checkin-header .checkin-title { font-size: 1.3rem; }
+
+  .mood-card {
+    padding: 1rem 0.5rem;
+    .mood-card-emoji { font-size: 1.8rem; }
+  }
+
+  .selected-mood-display .selected-emoji {
+    font-size: 3rem;
+    width: 75px;
+    height: 75px;
+  }
+
+  .btn-submit {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+}

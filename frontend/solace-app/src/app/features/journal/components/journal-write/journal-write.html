@@ -1,0 +1,60 @@
+<div class="write-container">
+  <!-- Header -->
+  <div class="write-header">
+    <button class="btn-back" (click)="goBack()">← Back</button>
+    <div class="header-right">
+      <span class="word-info">{{ wordCount() }} words</span>
+      @if (saved()) {
+        <span class="save-indicator saved">✓ Saved</span>
+      }
+      <button
+        class="btn-save"
+        [disabled]="!canSave()"
+        (click)="save()">
+        @if (saving()) {
+          Saving...
+        } @else {
+          {{ isEditing() ? 'Update' : 'Save' }} 💚
+        }
+      </button>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <input
+    type="text"
+    class="title-input"
+    placeholder="Give your entry a title..."
+    [ngModel]="title()"
+    (ngModelChange)="onTitleChange($event)"
+    maxlength="200" />
+
+  <!-- Mood Tag Selector -->
+  <div class="mood-selector">
+    <span class="mood-label">How are you feeling?</span>
+    <div class="mood-chips">
+      @for (mood of moodOptions; track mood.value) {
+        <button
+          class="mood-chip"
+          [class.selected]="selectedMood() === mood.value"
+          (click)="selectMood(mood.value)"
+          [title]="mood.label">
+          {{ mood.emoji }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Content -->
+  <textarea
+    class="content-input"
+    placeholder="Write your thoughts here... This is your safe space. ✨"
+    [ngModel]="content()"
+    (ngModelChange)="onContentChange($event)"
+    rows="12">
+  </textarea>
+
+  <div class="write-footer">
+    <span class="char-info">{{ charCount() }} characters</span>
+  </div>
+</div>

@@ -1,0 +1,254 @@
+<div class="journal-container">
+  <!-- Header -->
+  <div class="journal-header">
+    <div class="header-top">
+      <div>
+        <h1 class="page-title">📓 My Journal</h1>
+        <p class="page-subtitle">Your thoughts are safe here</p>
+      </div>
+      <button class="btn-write" (click)="goToWrite()">
+        ✏️ Write
+      </button>
+    </div>
+
+    <!-- Stats Summary -->
+    @if (stats(); as s) {
+      <div class="quick-stats">
+        <div class="qs-item">
+          <span class="qs-value">{{ s.total_entries }}</span>
+          <span class="qs-label">Entries</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.total_words | number }}</span>
+          <span class="qs-label">Words</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.favorites_count }}</span>
+          <span class="qs-label">Favorites</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-value">{{ s.entries_this_week }}</span>
+          <span class="qs-label">This Week</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Search & Filter Bar -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search your journal..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        (keyup.enter)="onSearch()" />
+      @if (searchQuery()) {
+        <button class="search-clear" (click)="clearSearch()">✕</button>
+      }
+    </div>
+
+    <!-- View Tabs -->
+    <div class="view-tabs">
+      <button
+        class="view-tab"
+        [class.active]="activeView() === 'all'"
+        (click)="setView('all')">
+        All
+      </button>
+      <button
+        class="view-tab"
+        [class.active]="activeView() === 'favorites'"
+        (click)="setView('favorites')">
+        ⭐ Favorites
+      </button>
+      <button
+        class="view-tab"
+        [class.active]="activeView() === 'stats'"
+        (click)="setView('stats')">
+        📊 Stats
+      </button>
+    </div>
+
+    <!-- Mood Filter Chips -->
+    @if (activeView() !== 'stats') {
+      <div class="mood-filter-chips">
+        @for (mood of moodOptions; track mood.value) {
+          <button
+            class="mood-chip"
+            [class.active]="selectedMood() === mood.value"
+            (click)="filterByMood(mood.value)">
+            {{ mood.emoji }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ═══════════ JOURNAL LIST ═══════════ -->
+  @if (activeView() !== 'stats') {
+
+    <!-- Loading -->
+    @if (loading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your entries...</p>
+      </div>
+    }
+
+    <!-- Entries -->
+    @if (!loading()) {
+      @if (entries().length) {
+        <div class="entries-list">
+          @for (entry of entries(); track entry.id) {
+            <div class="entry-card" (click)="goToEntry(entry.id)">
+              <div class="entry-header">
+                <div class="entry-meta">
+                  @if (entry.mood_emoji) {
+                    <span class="entry-mood">{{ entry.mood_emoji }}</span>
+                  }
+                  <span class="entry-date">{{ entry.time_ago || (entry.created_at | date:'mediumDate') }}</span>
+                  <span class="entry-words">{{ entry.word_count }} words</span>
+                </div>
+                <div class="entry-actions">
+                  <button
+                    class="action-btn fav-btn"
+                    [class.favorited]="entry.is_favorite"
+                    (click)="toggleFavorite(entry, $event)"
+                    [title]="entry.is_favorite ? 'Remove from favorites' : 'Add to favorites'">
+                    {{ entry.is_favorite ? '❤️' : '🤍' }}
+                  </button>
+                  <button
+                    class="action-btn edit-btn"
+                    (click)="goToEdit(entry.id, $event)"
+                    title="Edit">
+                    ✏️
+                  </button>
+                  <button
+                    class="action-btn delete-btn"
+                    (click)="deleteEntry(entry, $event)"
+                    title="Delete">
+                    🗑️
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="entry-title">{{ entry.title }}</h3>
+              <p class="entry-preview">{{ entry.content_preview || entry.content }}</p>
+
+              @if (entry.mood_tag) {
+                <span class="entry-tag">{{ entry.mood_tag }}</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Pagination -->
+        @if (totalCount() > 20) {
+          <div class="pagination">
+            <button
+              class="page-btn"
+              [disabled]="currentPage() <= 1"
+              (click)="prevPage()">
+              ← Previous
+            </button>
+            <span class="page-info">Page {{ currentPage() }}</span>
+            <button
+              class="page-btn"
+              [disabled]="!hasNext()"
+              (click)="nextPage()">
+              Next →
+            </button>
+          </div>
+        }
+      } @else {
+        <!-- Empty State -->
+        <div class="empty-state">
+          <div class="empty-emoji">📓</div>
+          <h3>
+            @if (searchQuery() || selectedMood()) {
+              No entries found
+            } @else if (showFavoritesOnly()) {
+              No favorites yet
+            } @else {
+              Your journal awaits
+            }
+          </h3>
+          <p>
+            @if (searchQuery() || selectedMood()) {
+              Try a different search or filter
+            } @else if (showFavoritesOnly()) {
+              Tap ❤️ on an entry to save it here
+            } @else {
+              Start writing — your thoughts are safe here
+            }
+          </p>
+          @if (!searchQuery() && !selectedMood() && !showFavoritesOnly()) {
+            <button class="btn-cta" (click)="goToWrite()">Write your first entry →</button>
+          }
+        </div>
+      }
+    }
+  }
+
+  <!-- ═══════════ STATS VIEW ═══════════ -->
+  @if (activeView() === 'stats') {
+    @if (stats(); as s) {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-emoji">📝</span>
+          <span class="stat-num">{{ s.total_entries }}</span>
+          <span class="stat-desc">Total Entries</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">📖</span>
+          <span class="stat-num">{{ s.total_words | number }}</span>
+          <span class="stat-desc">Total Words</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">📊</span>
+          <span class="stat-num">{{ s.avg_words | number:'1.0-0' }}</span>
+          <span class="stat-desc">Avg per Entry</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-emoji">⭐</span>
+          <span class="stat-num">{{ s.favorites_count }}</span>
+          <span class="stat-desc">Favorites</span>
+        </div>
+      </div>
+
+      <!-- Mood Distribution -->
+      @if (s.mood_distribution.length) {
+        <div class="section-card">
+          <h3 class="section-title">😊 Journal Mood Tags</h3>
+          <div class="mood-dist-list">
+            @for (mood of s.mood_distribution; track mood.mood_tag) {
+              <div class="mood-dist-row">
+                <span class="mood-dist-emoji">{{ getMoodEmoji(mood.mood_tag) }}</span>
+                <span class="mood-dist-label">{{ mood.mood_tag | titlecase }}</span>
+                <span class="mood-dist-count">{{ mood.count }}×</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Writing Activity -->
+      <div class="section-card">
+        <h3 class="section-title">✍️ Writing Activity</h3>
+        <div class="activity-grid">
+          <div class="activity-item">
+            <span class="activity-num">{{ s.entries_this_week }}</span>
+            <span class="activity-label">This Week</span>
+          </div>
+          <div class="activity-item">
+            <span class="activity-num">{{ s.entries_this_month }}</span>
+            <span class="activity-label">This Month</span>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

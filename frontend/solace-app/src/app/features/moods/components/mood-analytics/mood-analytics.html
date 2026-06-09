@@ -1,0 +1,336 @@
+
+<div class="analytics-container">
+  <!-- Header -->
+  <div class="analytics-header">
+    <button class="btn-back" (click)="goBack()">← Back</button>
+    <h1 class="page-title">📊 Your Progress</h1>
+    <p class="page-subtitle">See how you've been feeling</p>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading your journey...</p>
+    </div>
+  }
+
+  <!-- Content -->
+  @if (!loading()) {
+    <!-- Streak & Quick Stats -->
+    @if (summary(); as s) {
+      <div class="streak-bar">
+        <div class="streak-item">
+            <span class="streak-emoji">🔥</span>
+            <span class="streak-value">{{ s.streak || 0 }}</span>
+            <span class="streak-label">Day Streak</span>
+        </div>
+        <div class="streak-item">
+            <span class="streak-emoji">📝</span>
+            <span class="streak-value">{{ s.total_entries || 0 }}</span>
+            <span class="streak-label">Check-ins</span>
+        </div>
+        <div class="streak-item">
+            <span class="streak-emoji">💚</span>
+            <span class="streak-value">{{ s.avg_intensity ? (s.avg_intensity | number:'1.1-1') : '0.0' }}</span>
+            <span class="streak-label">Avg Intensity</span>
+        </div>
+        </div>
+    }
+
+    <!-- Tab Switcher -->
+    <div class="tab-bar">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'overview'"
+        (click)="setTab('overview')">
+        Overview
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'calendar'"
+        (click)="setTab('calendar')">
+        Calendar
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'insights'"
+        (click)="setTab('insights')">
+        Insights
+      </button>
+    </div>
+
+    <!-- ═══════════ OVERVIEW TAB ═══════════ -->
+    @if (activeTab() === 'overview') {
+      <div class="tab-content step">
+
+        <!-- Mood Distribution -->
+        @if (summary(); as s) {
+          @if (s.distribution.length) {
+            <div class="section-card">
+              <h3 class="section-title">😊 Mood Distribution</h3>
+              <div class="distribution-list">
+                @for (mood of s.distribution; track mood.mood_type) {
+                  <div class="dist-row">
+                    <span class="dist-emoji">{{ mood.emoji }}</span>
+                    <span class="dist-label">{{ mood.mood_type | titlecase }}</span>
+                    <div class="dist-bar-wrap">
+                      <div
+                        class="dist-bar"
+                        [style.width.%]="mood.percentage"
+                        [style.background]="getMoodColor(mood.mood_type)">
+                      </div>
+                    </div>
+                    <span class="dist-count">{{ mood.count }}</span>
+                    <span class="dist-pct">{{ mood.percentage | number:'1.0-0' }}%</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+
+        <!-- Weekly Trends Chart -->
+        @if (weeklyTrends().length) {
+          <div class="section-card">
+            <h3 class="section-title">📈 Weekly Intensity</h3>
+            <div class="chart-container">
+              <div class="bar-chart">
+                @for (week of weeklyTrends(); track week.week_start) {
+                  <div class="bar-group">
+                    <div class="bar-value">
+                      {{ week.avg_intensity ? (week.avg_intensity | number:'1.1-1') : '-' }}
+                    </div>
+                    <div class="bar-track">
+                      <div
+                        class="bar-fill"
+                        [style.height]="getBarHeight(week.avg_intensity)"
+                        [style.background]="getMoodColor(week.dominant_mood)">
+                      </div>
+                    </div>
+                    <div class="bar-label">
+                      {{ week.dominant_emoji || '·' }}
+                    </div>
+                    <div class="bar-sublabel">
+                      {{ week.entry_count }}
+                    </div>
+                  </div>
+                }
+              </div>
+              <p class="chart-hint">Emoji = dominant mood • Number = check-ins that week</p>
+            </div>
+          </div>
+        }
+
+        <!-- Empty State -->
+        @if (!summary()?.distribution?.length && !weeklyTrends().length) {
+          <div class="empty-state">
+            <div class="empty-emoji">📊</div>
+            <h3>No data yet</h3>
+            <p>Start checking in daily to see your mood trends!</p>
+            <button class="btn-cta" (click)="goToCheckin()">Check in now →</button>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- ═══════════ CALENDAR TAB ═══════════ -->
+    @if (activeTab() === 'calendar') {
+      <div class="tab-content step">
+        <div class="section-card">
+          <!-- Month Navigator -->
+          <div class="month-nav">
+            <button class="nav-btn" (click)="prevMonth()">‹</button>
+            <h3 class="month-label">{{ monthName() }}</h3>
+            <button
+              class="nav-btn"
+              [class.disabled]="!canGoNext()"
+              (click)="nextMonth()">
+              ›
+            </button>
+          </div>
+
+          <!-- Tracking Progress -->
+          @if (calendar(); as cal) {
+            <div class="tracking-bar">
+              <div class="tracking-fill" [style.width.%]="cal.tracking_percentage"></div>
+            </div>
+            <p class="tracking-label">
+              {{ cal.days_tracked }} of {{ cal.days_in_month }} days tracked
+              ({{ cal.tracking_percentage | number:'1.0-0' }}%)
+            </p>
+          }
+
+          <!-- Calendar Grid -->
+          <div class="calendar-header">
+            @for (day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; track day) {
+              <div class="cal-day-name">{{ day }}</div>
+            }
+          </div>
+
+          <div class="calendar-grid">
+            @for (day of calendarGrid(); track $index) {
+              @if (day === null) {
+                <div class="cal-cell empty"></div>
+              } @else {
+                <div
+                  class="cal-cell"
+                  [class.has-mood]="day.entry_count > 0"
+                  [class.today]="isToday(day)">
+                  <span class="cal-date">{{ day.date | date:'d' }}</span>
+                  @if (day.dominant_emoji) {
+                    <span class="cal-emoji">{{ day.dominant_emoji }}</span>
+                  }
+                  @if (day.entry_count > 1) {
+                    <span class="cal-count">{{ day.entry_count }}</span>
+                  }
+                  <div
+                    class="cal-indicator"
+                    [style.background]="getMoodColor(day.dominant_mood)">
+                  </div>
+                </div>
+              }
+            }
+          </div>
+
+          <!-- Legend -->
+          <div class="mood-legend">
+            <span class="legend-title">Mood Colors:</span>
+            @for (mood of [
+              {name:'Happy', color:'#FFD93D'},
+              {name:'Calm', color:'#90CAF9'},
+              {name:'Anxious', color:'#CE93D8'},
+              {name:'Sad', color:'#90CAF9'},
+              {name:'Stressed', color:'#EF9A9A'},
+              {name:'Angry', color:'#EF5350'}
+            ]; track mood.name) {
+              <div class="legend-item">
+                <div class="legend-dot" [style.background]="mood.color"></div>
+                <span>{{ mood.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ═══════════ INSIGHTS TAB ═══════════ -->
+    @if (activeTab() === 'insights') {
+      <div class="tab-content step">
+        @if (patterns(); as p) {
+
+          <!-- Mood Balance -->
+          <div class="section-card">
+            <h3 class="section-title">⚖️ Mood Balance</h3>
+            <div class="balance-visual">
+              <div class="balance-bar">
+                <div
+                  class="balance-positive"
+                  [style.width.%]="p.mood_balance.positive_percentage">
+                </div>
+              </div>
+              <div class="balance-labels">
+                <span class="positive-label">
+                  😊 {{ p.mood_balance.positive }} positive
+                </span>
+                <span class="negative-label">
+                  😔 {{ p.mood_balance.negative }} negative
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intensity Trend -->
+          <div class="section-card">
+            <h3 class="section-title">
+              {{ getTrendIcon(p.intensity_trend.trend) }} Intensity Trend
+            </h3>
+            <div class="trend-display">
+              <div class="trend-values">
+                <div class="trend-item">
+                  <span class="trend-num">{{ p.intensity_trend.previous_avg | number:'1.1-1' }}</span>
+                  <span class="trend-sub">Before</span>
+                </div>
+                <span class="trend-arrow">→</span>
+                <div class="trend-item">
+                  <span class="trend-num highlight">{{ p.intensity_trend.recent_avg | number:'1.1-1' }}</span>
+                  <span class="trend-sub">Recent</span>
+                </div>
+              </div>
+              <p class="trend-desc">{{ getTrendLabel(p.intensity_trend.trend) }}</p>
+            </div>
+          </div>
+
+          <!-- Time of Day -->
+          <!-- Find this section -->
+            <div class="section-card">
+            <h3 class="section-title">⏰ Time of Day</h3>
+            <div class="time-grid">
+                @for (slot of [
+                {key:'morning', emoji:'🌅', label:'Morning'},
+                {key:'afternoon', emoji:'☀️', label:'Afternoon'},
+                {key:'evening', emoji:'🌇', label:'Evening'},
+                {key:'night', emoji:'🌙', label:'Night'}
+                ]; track slot.key) {
+                <div
+                    class="time-slot"
+                    [class.peak]="p.time_of_day.peak_time === slot.key">
+                    <span class="time-emoji">{{ slot.emoji }}</span>
+                    <span class="time-count">
+                    @switch (slot.key) {
+                        @case ('morning') { {{ p.time_of_day.morning }} }
+                        @case ('afternoon') { {{ p.time_of_day.afternoon }} }
+                        @case ('evening') { {{ p.time_of_day.evening }} }
+                        @case ('night') { {{ p.time_of_day.night }} }
+                    }
+                    </span>
+                    <span class="time-label">{{ slot.label }}</span>
+                </div>
+                }
+            </div>
+            </div>
+
+          <!-- Top Triggers -->
+          @if (p.top_triggers.length) {
+            <div class="section-card">
+              <h3 class="section-title">🏷️ Top Triggers</h3>
+              <div class="triggers-list">
+                @for (trigger of p.top_triggers; track trigger.trigger; let i = $index) {
+                  <div class="trigger-row">
+                    <span class="trigger-rank">#{{ i + 1 }}</span>
+                    <span class="trigger-name">{{ trigger.trigger | titlecase }}</span>
+                    <span class="trigger-count">{{ trigger.count }}×</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- AI Insights -->
+          @if (p.insights.length) {
+            <div class="section-card insights-card">
+              <h3 class="section-title">🧠 Insights for You</h3>
+              <div class="insights-list">
+                @for (insight of p.insights; track $index) {
+                  <div class="insight-item">
+                    <span class="insight-icon">💡</span>
+                    <p>{{ insight }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+        } @else {
+          <!-- No Pattern Data -->
+          <div class="empty-state">
+            <div class="empty-emoji">🧠</div>
+            <h3>Not enough data for insights</h3>
+            <p>Keep checking in — patterns emerge after a few days!</p>
+            <button class="btn-cta" (click)="goToCheckin()">Check in now →</button>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>
