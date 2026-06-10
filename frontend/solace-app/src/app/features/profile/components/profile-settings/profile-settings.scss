@@ -1,0 +1,450 @@
+// ============================================
+// 👤 Profile & Settings — Chapter 2.12
+// Clean 2-col, auto-height, no awkward gaps
+// ============================================
+
+$primary: #2E7D32;
+$primary-light: #4CAF50;
+$danger: #C62828;
+$bg-light: #F1F8E9;
+$bg-card: #ffffff;
+$text-dark: #2E3A2E;
+$text-muted: #6B7B6B;
+$radius: 16px;
+$radius-sm: 10px;
+$shadow: 0 2px 12px rgba(46, 125, 50, 0.08);
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+// ── Page Container ──
+.profile-container {
+  width: 100%;
+  padding: 20px 24px 40px;
+  box-sizing: border-box;
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ── Loading ──
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba($primary, 0.2);
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  p {
+    color: $text-muted;
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ══════════════════════════════════════
+// HEADER — full width, stats inline
+// ══════════════════════════════════════
+.profile-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, $primary, $primary-light);
+  color: #fff;
+  padding: 30px 40px;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .avatar-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .header-info {
+    h2 {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    // ✅ NEW
+    .status-text {
+    margin: 4px 0 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #fff;
+    opacity: 1;
+    font-weight: 600;
+    font-family: 'Quicksand', sans-serif;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 12px;
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 14px 22px;
+      border-radius: $radius-sm;
+      backdrop-filter: blur(4px);
+
+      .stat-icon {
+        font-size: 1.2rem;
+      }
+
+      .stat-value {
+        font-family: 'Nunito', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// CARDS GRID — 2 columns, auto height
+// ══════════════════════════════════════
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: $bg-card;
+  border-radius: $radius;
+  padding: 30px 34px;
+  box-shadow: $shadow;
+
+  h3 {
+    margin: 0 0 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+}
+
+// ── Messages ──
+.msg {
+  padding: 12px 18px;
+  border-radius: $radius-sm;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+
+  &.success {
+    background: #E8F5E9;
+    color: $primary;
+    border-left: 4px solid $primary;
+  }
+
+  &.error {
+    background: #FFEBEE;
+    color: $danger;
+    border-left: 4px solid $danger;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ── Form ──
+.form-group {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $text-dark;
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #E0E0E0;
+    border-radius: $radius-sm;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    color: $text-dark;
+    background: #FAFAFA;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      background: #fff;
+    }
+
+    &::placeholder {
+      color: #BDBDBD;
+    }
+  }
+}
+
+// ── Info Rows ──
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #F0F0F0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .info-label {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  .info-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: $text-dark;
+    font-weight: 700;
+    text-align: right;
+    word-break: break-all;
+  }
+}
+
+// ── Buttons ──
+.btn-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  margin-top: 4px;
+  background: $primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #256b29;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  background: $bg-light;
+  color: $primary;
+  border: 2px solid $primary;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $primary;
+    color: #fff;
+  }
+}
+
+.btn-cancel {
+  padding: 12px 20px;
+  background: transparent;
+  color: $text-muted;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $text-dark;
+  }
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+
+  .btn-save {
+    width: auto;
+    flex: 1;
+  }
+}
+
+.password-form {
+  animation: fadeIn 0.3s ease;
+}
+
+// ── About Card ──
+.about-card {
+  .tagline {
+    font-family: 'Quicksand', sans-serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: $primary;
+    margin: 0 0 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .description {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.92rem;
+    color: $text-dark;
+    line-height: 1.7;
+    margin: 0 0 18px;
+  }
+
+  .version-row {
+    display: flex;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #F0F0F0;
+
+    span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      color: $text-muted;
+      font-weight: 600;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Tablet
+// ══════════════════════════════════════
+@media (max-width: 1024px) {
+  .profile-header-card {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    padding: 24px;
+
+    .header-left {
+      flex-direction: column;
+    }
+
+    .header-stats {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Mobile
+// ══════════════════════════════════════
+@media (max-width: 640px) {
+  .profile-container {
+    padding: 14px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-header-card {
+    padding: 20px;
+
+    .header-stats {
+      flex-direction: column;
+      gap: 8px;
+
+      .stat-pill {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

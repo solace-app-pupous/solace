@@ -1,0 +1,173 @@
+<!-- ============================================
+     👤 Profile & Settings — Solace Chapter 2.12
+     HORIZONTAL layout — everything in one view
+     ============================================ -->
+
+    <!-- ═══ Messages ═══ -->
+    <div class="msg success" *ngIf="successMsg()">{{ successMsg() }}</div>
+    <div class="msg error" *ngIf="errorMsg()">{{ errorMsg() }}</div>
+    <div class="msg success" *ngIf="passwordMsg()">{{ passwordMsg() }}</div>
+    <div class="msg error" *ngIf="passwordError()">{{ passwordError() }}</div>
+
+    <!-- ============================================
+     👤 Profile & Settings — Solace Chapter 2.12
+     Clean 2-column layout, no awkward spaces
+     ============================================ -->
+
+<div class="profile-container">
+
+  <!-- ── Loading ── -->
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <p>Loading your profile...</p>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div class="profile-content" *ngIf="!loading() && profile()">
+
+    <!-- ═══ HEADER: Profile + Stats ═══ -->
+    <div class="profile-header-card">
+      <div class="header-left">
+        <div class="avatar-circle">
+          <span>{{ getInitials() }}</span>
+        </div>
+        <div class="header-info">
+          <h2>{{ profile()!.alias }}</h2>
+          <p class="status-text" *ngIf="profile()!.custom_status">
+            "{{ profile()!.custom_status }}"
+          </p>
+          <span class="role-badge">{{ profile()!.role }}</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill">
+          <span class="stat-icon">🔥</span>
+          <span class="stat-value">{{ profile()!.mood_streak }}</span>
+          <span class="stat-label">Streak</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-icon">📓</span>
+          <span class="stat-value">{{ profile()!.journal_count }}</span>
+          <span class="stat-label">Journals</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-icon">💚</span>
+          <span class="stat-value">{{ profile()!.selfcare_score }}%</span>
+          <span class="stat-label">Self-Care</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Messages ═══ -->
+    <div class="msg success" *ngIf="successMsg()">{{ successMsg() }}</div>
+    <div class="msg error" *ngIf="errorMsg()">{{ errorMsg() }}</div>
+    <div class="msg success" *ngIf="passwordMsg()">{{ passwordMsg() }}</div>
+    <div class="msg error" *ngIf="passwordError()">{{ passwordError() }}</div>
+
+    <!-- ═══ CARDS GRID ═══ -->
+    <div class="cards-grid">
+
+      <!-- Card 1: Edit Profile -->
+      <div class="card">
+        <h3>✏️ Edit Profile</h3>
+        <div class="form-group">
+          <label for="alias">Alias</label>
+          <input
+            id="alias"
+            type="text"
+            [(ngModel)]="editAlias"
+            placeholder="Your display name"
+            maxlength="30"
+            autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="status">Custom Status</label>
+          <input
+            id="status"
+            type="text"
+            [(ngModel)]="editStatus"
+            placeholder="How are you feeling today?"
+            maxlength="100"
+            autocomplete="off" />
+        </div>
+        <button
+          class="btn-save"
+          (click)="saveProfile()"
+          [disabled]="saving()">
+          {{ saving() ? 'Saving...' : '💾 Save Changes' }}
+        </button>
+      </div>
+
+      <!-- Card 2: Account Info -->
+      <div class="card">
+        <h3>📋 Account Info</h3>
+        <div class="info-row">
+          <span class="info-label">Username</span>
+          <span class="info-value">{{ profile()!.username }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value">{{ profile()!.email }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Joined</span>
+          <span class="info-value">{{ profile()!.date_joined | date:'mediumDate' }}</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Security -->
+      <div class="card">
+        <h3>🔒 Security</h3>
+
+        <button
+          class="btn-outline"
+          *ngIf="!showPasswordForm()"
+          (click)="showPasswordForm.set(true)">
+          🔑 Change Password
+        </button>
+
+        <div *ngIf="showPasswordForm()" class="password-form">
+          <div class="form-group">
+            <label for="currentPw">Current Password</label>
+            <input id="currentPw" type="password" [(ngModel)]="currentPassword"
+              placeholder="Enter current password" autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label for="newPw">New Password</label>
+            <input id="newPw" type="password" [(ngModel)]="newPassword"
+              placeholder="At least 8 characters" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPw">Confirm New Password</label>
+            <input id="confirmPw" type="password" [(ngModel)]="confirmPassword"
+              placeholder="Re-enter new password" autocomplete="new-password" />
+          </div>
+          <div class="btn-row">
+            <button class="btn-save" (click)="changePassword()"
+              [disabled]="savingPassword()">
+              {{ savingPassword() ? 'Changing...' : '🔒 Update Password' }}
+            </button>
+            <button class="btn-cancel" (click)="showPasswordForm.set(false)">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: About -->
+      <div class="card about-card">
+        <h3>🌿 About Solace</h3>
+        <p class="tagline">"If ever you need help, we are just right here."</p>
+        <p class="description">
+          A mental health companion app designed for students and working
+          students of PUP – Open University System. Built with empathy,
+          privacy, and care — your data belongs to you.
+        </p>
+        <div class="version-row">
+          <span>Version 1.0</span>
+          <span>•</span>
+          <span>Made with 💚</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

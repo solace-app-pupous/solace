@@ -1,9 +1,12 @@
 {
-  "name": "solace-app",
-  "short_name": "solace-app",
+  "name": "Solace — Mental Health Companion",
+  "short_name": "Solace",
+  "description": "A mental health companion for PUP-OUS students. Built with empathy, privacy, and care.",
+  "start_url": "/",
   "display": "standalone",
-  "scope": "./",
-  "start_url": "./",
+  "orientation": "portrait-primary",
+  "background_color": "#F1F8E9",
+  "theme_color": "#2E7D32",
   "icons": [
     {
       "src": "icons/icon-72x72.png",

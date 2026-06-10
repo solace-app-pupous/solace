@@ -1,0 +1,574 @@
+// ============================================
+// 🔐 Privacy & Consent — Chapter 2.13
+// Clean 2-col, RA 10173 compliant UI
+// ============================================
+
+$primary: #2E7D32;
+$primary-light: #4CAF50;
+$danger: #C62828;
+$warning: #E65100;
+$bg-light: #F1F8E9;
+$bg-card: #ffffff;
+$text-dark: #2E3A2E;
+$text-muted: #6B7B6B;
+$radius: 16px;
+$radius-sm: 10px;
+$shadow: 0 2px 12px rgba(46, 125, 50, 0.08);
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.privacy-container {
+  width: 100%;
+  padding: 20px 24px 40px;
+  box-sizing: border-box;
+}
+
+.privacy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ── Loading ──
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba($primary, 0.2);
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  p {
+    color: $text-muted;
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ══════════════════════════════════════
+// HEADER
+// ══════════════════════════════════════
+.privacy-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #1565C0, #1976D2);
+  color: #fff;
+  padding: 28px 36px;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  .header-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    flex: 1;
+
+    h1 {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 4px 0 0;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+  }
+
+  .consent-badge {
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.15);
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &.active {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// ── Messages ──
+.msg {
+  padding: 12px 18px;
+  border-radius: $radius-sm;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+
+  &.success {
+    background: #E8F5E9;
+    color: $primary;
+    border-left: 4px solid $primary;
+  }
+
+  &.error {
+    background: #FFEBEE;
+    color: $danger;
+    border-left: 4px solid $danger;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ══════════════════════════════════════
+// CARDS GRID
+// ══════════════════════════════════════
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: $bg-card;
+  border-radius: $radius;
+  padding: 28px 32px;
+  box-shadow: $shadow;
+
+  h3 {
+    margin: 0 0 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+
+  .card-desc {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.88rem;
+    color: $text-muted;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+}
+
+// ══════════════════════════════════════
+// Card 1: Consent Status
+// ══════════════════════════════════════
+.consent-status {
+  margin-bottom: 14px;
+
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $danger;
+      flex-shrink: 0;
+    }
+
+    &.granted .status-dot {
+      background: $primary;
+      box-shadow: 0 0 8px rgba($primary, 0.4);
+    }
+
+    .status-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+  }
+
+  .consent-date {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.8rem;
+    color: $text-muted;
+    margin: 0;
+  }
+}
+
+.consent-desc {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.85rem;
+  color: $text-muted;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.btn-consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  background: $primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #256b29;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.withdraw {
+    background: #FFF3E0;
+    color: $warning;
+    border: 2px solid $warning;
+
+    &:hover:not(:disabled) {
+      background: $warning;
+      color: #fff;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// Card 2: Data Summary
+// ══════════════════════════════════════
+.data-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.data-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F0F0F0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .data-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .data-label {
+    flex: 1;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  .data-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: $primary;
+    min-width: 32px;
+    text-align: right;
+  }
+}
+
+// ══════════════════════════════════════
+// Card 3: Export & Delete
+// ══════════════════════════════════════
+.btn-export {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  background: $bg-light;
+  color: $primary;
+  border: 2px solid $primary;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 24px;
+
+  &:hover:not(:disabled) {
+    background: $primary;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.danger-zone {
+  padding-top: 20px;
+  border-top: 2px dashed #FFCDD2;
+
+  h4 {
+    margin: 0 0 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $danger;
+  }
+
+  p {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    color: $text-muted;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+}
+
+.btn-delete-trigger {
+  padding: 12px 20px;
+  background: #FFEBEE;
+  color: $danger;
+  border: 2px solid $danger;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $danger;
+    color: #fff;
+  }
+}
+
+.delete-confirm {
+  animation: fadeIn 0.3s ease;
+
+  .confirm-warning {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    color: $danger;
+    margin: 0 0 10px;
+  }
+
+  .confirm-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #FFCDD2;
+    border-radius: $radius-sm;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    color: $danger;
+    background: #FFF8F8;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+
+    &:focus {
+      outline: none;
+      border-color: $danger;
+    }
+
+    &::placeholder {
+      color: #EF9A9A;
+    }
+  }
+
+  .confirm-btns {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+.btn-delete-final {
+  flex: 1;
+  padding: 12px 20px;
+  background: $danger;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #a82222;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-cancel {
+  padding: 12px 20px;
+  background: transparent;
+  color: $text-muted;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $text-dark;
+  }
+}
+
+// ══════════════════════════════════════
+// Card 4: Consent History
+// ══════════════════════════════════════
+.history-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #F0F0F0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .history-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #BDBDBD;
+    flex-shrink: 0;
+    margin-top: 4px;
+
+    &.granted {
+      background: $primary;
+    }
+
+    &.withdrawn {
+      background: $warning;
+    }
+  }
+
+  .history-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .history-action {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+
+    .history-time {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      color: $text-muted;
+    }
+
+    .history-detail {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      color: $text-muted;
+      font-style: italic;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// FOOTER
+// ══════════════════════════════════════
+.privacy-footer {
+  background: #E3F2FD;
+  border-radius: $radius;
+  padding: 20px 28px;
+  border-left: 4px solid #1565C0;
+
+  p {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.88rem;
+    color: #1565C0;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Tablet
+// ══════════════════════════════════════
+@media (max-width: 1024px) {
+  .privacy-header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 24px;
+
+    .consent-badge {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Mobile
+// ══════════════════════════════════════
+@media (max-width: 640px) {
+  .privacy-container {
+    padding: 14px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

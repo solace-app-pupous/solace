@@ -107,8 +107,20 @@ export const routes: Routes = [
         (m) => m.EmergencyPageComponent
         ),
         },
-      { path: 'profile', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
-      { path: 'privacy', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
+      {
+        path: 'profile',
+        loadComponent: () =>
+            import('./features/profile/components/profile-settings/profile-settings')
+            .then(m => m.ProfileSettingsComponent),
+        canActivate: [authGuard]
+        },
+      {
+        path: 'privacy',
+        loadComponent: () =>
+            import('./features/privacy/components/privacy-dashboard/privacy-dashboard')
+            .then(m => m.PrivacyDashboardComponent),
+        canActivate: [authGuard]
+        },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },

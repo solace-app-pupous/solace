@@ -1,0 +1,181 @@
+<!-- ============================================
+     🔐 Privacy & Consent — Solace Chapter 2.13
+     RA 10173 Data Privacy Act Compliance
+     ============================================ -->
+
+<div class="privacy-container">
+
+  <!-- ── Loading ── -->
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <p>Loading privacy settings...</p>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div class="privacy-content" *ngIf="!loading()">
+
+    <!-- ═══ HEADER ═══ -->
+    <div class="privacy-header">
+      <div class="header-icon">🔐</div>
+      <div class="header-text">
+        <h1>Privacy & Consent</h1>
+        <p>Your data, your control. In compliance with RA 10173 — Data Privacy Act of 2012.</p>
+      </div>
+      <div class="consent-badge" [class.active]="hasConsented()">
+        {{ hasConsented() ? '✅ Consent Active' : '⚠️ No Consent' }}
+      </div>
+    </div>
+
+    <!-- ═══ Messages ═══ -->
+    <div class="msg success" *ngIf="successMsg()">{{ successMsg() }}</div>
+    <div class="msg error" *ngIf="errorMsg()">{{ errorMsg() }}</div>
+
+    <!-- ═══ CARDS GRID ═══ -->
+    <div class="cards-grid">
+
+      <!-- Card 1: Consent Status -->
+      <div class="card consent-card">
+        <h3>📋 Data Consent</h3>
+        <div class="consent-status">
+          <div class="status-indicator" [class.granted]="hasConsented()">
+            <span class="status-dot"></span>
+            <span class="status-label">
+              {{ hasConsented() ? 'Consent Granted' : 'Consent Not Given' }}
+            </span>
+          </div>
+          <p class="consent-date" *ngIf="consentDate()">
+            Last updated: {{ consentDate() | date:'medium' }}
+          </p>
+        </div>
+        <p class="consent-desc">
+          By giving consent, you allow Solace to securely store your mood entries,
+          journal entries, and wellness data to provide personalized support.
+        </p>
+        <button
+          class="btn-consent"
+          [class.withdraw]="hasConsented()"
+          (click)="toggleConsent()"
+          [disabled]="togglingConsent()">
+          {{ togglingConsent() ? 'Updating...' :
+             (hasConsented() ? '🔓 Withdraw Consent' : '✅ Give Consent') }}
+        </button>
+      </div>
+
+      <!-- Card 2: Your Data Summary -->
+      <div class="card">
+        <h3>📊 Your Data Summary</h3>
+        <div class="data-summary" *ngIf="dataSummary()">
+          <div class="data-row">
+            <span class="data-icon">😊</span>
+            <span class="data-label">Mood Entries</span>
+            <span class="data-value">{{ dataSummary()!.mood_entries }}</span>
+          </div>
+          <div class="data-row">
+            <span class="data-icon">📓</span>
+            <span class="data-label">Journal Entries</span>
+            <span class="data-value">{{ dataSummary()!.journal_entries }}</span>
+          </div>
+          <div class="data-row">
+            <span class="data-icon">✅</span>
+            <span class="data-label">Self-Care Logs</span>
+            <span class="data-value">{{ dataSummary()!.selfcare_logs }}</span>
+          </div>
+          <div class="data-row">
+            <span class="data-icon">🌬️</span>
+            <span class="data-label">Breathing Sessions</span>
+            <span class="data-value">{{ dataSummary()!.breathing_sessions }}</span>
+          </div>
+          <div class="data-row">
+            <span class="data-icon">📜</span>
+            <span class="data-label">Consent Records</span>
+            <span class="data-value">{{ dataSummary()!.consent_records }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Export & Delete -->
+      <div class="card actions-card">
+        <h3>📦 Data Portability</h3>
+        <p class="card-desc">
+          Download a copy of all your personal data stored in Solace.
+          Your export will be in JSON format.
+        </p>
+        <button
+          class="btn-export"
+          (click)="exportData()"
+          [disabled]="exporting()">
+          {{ exporting() ? 'Exporting...' : '📥 Export My Data' }}
+        </button>
+
+        <div class="danger-zone">
+          <h4>🗑️ Danger Zone</h4>
+          <p>Permanently delete all your data. This action <strong>cannot be undone</strong>.</p>
+
+          <button
+            class="btn-delete-trigger"
+            *ngIf="!showDeleteConfirm()"
+            (click)="showDeleteConfirm.set(true)">
+            Delete All My Data
+          </button>
+
+          <div class="delete-confirm" *ngIf="showDeleteConfirm()">
+            <p class="confirm-warning">
+              ⚠️ Type <strong>DELETE MY DATA</strong> to confirm:
+            </p>
+            <input
+              type="text"
+              [(ngModel)]="deleteConfirmText"
+              placeholder="Type DELETE MY DATA"
+              class="confirm-input"
+              autocomplete="off" />
+            <div class="confirm-btns">
+              <button
+                class="btn-delete-final"
+                (click)="confirmDelete()"
+                [disabled]="deleting()">
+                {{ deleting() ? 'Deleting...' : '🗑️ Permanently Delete' }}
+              </button>
+              <button class="btn-cancel" (click)="cancelDelete()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Consent History -->
+      <div class="card history-card">
+        <h3>📜 Consent Audit Trail</h3>
+        <p class="card-desc" *ngIf="consentHistory().length === 0">
+          No consent changes recorded yet.
+        </p>
+        <div class="history-list" *ngIf="consentHistory().length > 0">
+          <div class="history-item" *ngFor="let record of consentHistory()">
+            <div class="history-dot"
+              [class.granted]="record.action === 'consent_given'"
+              [class.withdrawn]="record.action === 'consent_withdrawn'">
+            </div>
+            <div class="history-info">
+              <span class="history-action">
+                {{ record.action === 'consent_given' ? '✅ Consent Given' :
+                   record.action === 'consent_withdrawn' ? '🔓 Consent Withdrawn' :
+                   record.action }}
+              </span>
+              <span class="history-time">{{ record.timestamp | date:'medium' }}</span>
+              <span class="history-detail" *ngIf="record.details">{{ record.details }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ FOOTER NOTE ═══ -->
+    <div class="privacy-footer">
+      <p>
+        🔒 Solace is committed to protecting your data in accordance with
+        <strong>Republic Act No. 10173</strong> — the Data Privacy Act of 2012.
+        Your personal information is encrypted, never shared, and always under your control.
+      </p>
+    </div>
+
+  </div>
+</div>
