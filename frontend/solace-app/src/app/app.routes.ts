@@ -93,7 +93,13 @@ export const routes: Routes = [
             (m) => m.BreathingSessionComponent
             ),
         },
-      { path: 'selfcare', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
+        {
+        path: 'selfcare',
+        loadComponent: () =>
+            import('./features/selfcare/components/selfcare-tracker/selfcare-tracker').then(
+            (m) => m.SelfcareTrackerComponent
+            ),
+        },
       { path: 'emergency', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'profile', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'privacy', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },

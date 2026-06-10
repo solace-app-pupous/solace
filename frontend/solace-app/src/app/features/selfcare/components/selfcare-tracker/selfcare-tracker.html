@@ -1,0 +1,153 @@
+<div class="selfcare-container">
+  <div class="selfcare-header">
+    <h1 class="page-title">✅ Self-Care</h1>
+    <p class="page-subtitle">How are you taking care of yourself?</p>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-tab" [class.active]="activeView() === 'today'" (click)="setView('today')">Today</button>
+    <button class="view-tab" [class.active]="activeView() === 'week'" (click)="setView('week')">📅 Week</button>
+    <button class="view-tab" [class.active]="activeView() === 'stats'" (click)="setView('stats')">📊 Stats</button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading your checklist...</p>
+    </div>
+  }
+
+  @if (!loading() && activeView() === 'today') {
+    <div class="today-layout">
+      <div class="progress-section">
+        <div class="ring-container">
+          <svg class="progress-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="8" />
+            <circle cx="60" cy="60" r="54" fill="none" [attr.stroke]="getScoreColor()" stroke-width="8" stroke-linecap="round" [attr.stroke-dasharray]="ringCircumference" [attr.stroke-dashoffset]="ringOffset()" class="progress-circle" />
+            <text x="60" y="54" text-anchor="middle" class="ring-score" fill="var(--text)">{{ score() }}</text>
+            <text x="60" y="72" text-anchor="middle" class="ring-total" fill="var(--text-secondary)">/ {{ total() }}</text>
+          </svg>
+        </div>
+        <p class="encouragement">{{ encouragement() }}</p>
+        <div class="save-status">
+          @if (saving()) { <span class="status saving">Saving...</span> }
+          @if (saved()) { <span class="status saved">✓ Saved</span> }
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        @if (today(); as t) {
+          <div class="checklist">
+            @for (item of t.items; track item.key) {
+              <div class="checklist-item" [class.checked]="item.checked" (click)="toggleItem(item)">
+                <div class="item-checkbox">
+                  @if (item.checked) { <span class="check-mark">✓</span> }
+                </div>
+                <span class="item-emoji">{{ item.emoji }}</span>
+                <span class="item-label">{{ item.label }}</span>
+              </div>
+            }
+          </div>
+          <div class="notes-section">
+            <textarea class="notes-input" placeholder="Any notes about your day? (optional)" [ngModel]="notes()" (ngModelChange)="onNotesChange($event)" rows="2"></textarea>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (activeView() === 'week') {
+    @if (weekly(); as w) {
+      <div class="week-section">
+        <div class="week-summary">
+          <div class="week-stat">
+            <span class="ws-value">{{ w.days_completed }}</span>
+            <span class="ws-label">Days Completed</span>
+          </div>
+          <div class="week-stat">
+            <span class="ws-value">{{ w.total_score }}</span>
+            <span class="ws-label">Total Score</span>
+          </div>
+        </div>
+        <div class="week-chart">
+          @for (day of w.days; track day.date) {
+            <div class="week-day">
+              <div class="day-bar-track">
+                <div class="day-bar-fill" [style.height]="getWeekBarHeight(day.score)" [style.background]="getWeekBarColor(day.score)"></div>
+              </div>
+              <span class="day-score">{{ day.score ?? '—' }}</span>
+              <span class="day-name">{{ day.day | slice:0:3 }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading week data...</p>
+      </div>
+    }
+  }
+
+  @if (activeView() === 'stats') {
+    @if (stats(); as s) {
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-emoji">📋</span>
+            <span class="stat-num">{{ s.total_logs }}</span>
+            <span class="stat-desc">Days Logged</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">🔥</span>
+            <span class="stat-num">{{ s.current_streak }}</span>
+            <span class="stat-desc">Current Streak</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">🏆</span>
+            <span class="stat-num">{{ s.perfect_days }}</span>
+            <span class="stat-desc">Perfect Days</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">📊</span>
+            <span class="stat-num">{{ s.average_score }}</span>
+            <span class="stat-desc">Avg Score</span>
+          </div>
+        </div>
+
+        <div class="strengths-row">
+          @if (s.strongest_habit) {
+            <div class="strength-card strong">
+              <span class="str-emoji">💪</span>
+              <span class="str-label">Strongest</span>
+              <span class="str-value">{{ s.strongest_habit }}</span>
+            </div>
+          }
+          @if (s.weakest_habit) {
+            <div class="strength-card weak">
+              <span class="str-emoji">🌱</span>
+              <span class="str-label">Area to Grow</span>
+              <span class="str-value">{{ s.weakest_habit }}</span>
+            </div>
+          }
+        </div>
+
+        @if (s.insights?.length) {
+          <div class="insights-section">
+            @for (insight of s.insights; track $index) {
+              <div class="insight-card">
+                <span class="insight-icon">💡</span>
+                <p>{{ insight }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading stats...</p>
+      </div>
+    }
+  }
+</div>
