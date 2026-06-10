@@ -121,6 +121,43 @@ export const routes: Routes = [
             .then(m => m.PrivacyDashboardComponent),
         canActivate: [authGuard]
         },
+        // Games Hub
+        {
+        path: 'games',
+        loadComponent: () =>
+            import('./features/games/components/games-hub/games-hub')
+            .then(m => m.GamesHubComponent),
+        canActivate: [authGuard]
+        },
+        // Individual Games (we'll build these next!)
+        {
+        path: 'games/bubble-wrap',
+        loadComponent: () =>
+            import('./features/games/components/bubble-wrap/bubble-wrap')
+            .then(m => m.BubbleWrapComponent),
+        canActivate: [authGuard]
+        },
+        {
+        path: 'games/coin-collector',
+        loadComponent: () =>
+            import('./features/games/components/coin-collector/coin-collector')
+            .then(m => m.CoinCollectorComponent),
+        canActivate: [authGuard]
+        },
+        {
+        path: 'games/zen-coloring',
+        loadComponent: () =>
+            import('./features/games/components/zen-coloring/zen-coloring')
+            .then(m => m.ZenColoringComponent),
+        canActivate: [authGuard]
+        },
+        {
+        path: 'games/slide-puzzle',
+        loadComponent: () =>
+            import('./features/games/components/slide-puzzle/slide-puzzle')
+            .then(m => m.SlidePuzzleComponent),
+        canActivate: [authGuard]
+        },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },

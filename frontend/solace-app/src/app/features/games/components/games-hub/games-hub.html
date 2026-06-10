@@ -1,0 +1,71 @@
+<!-- ============================================
+     🎮 Games Hub — Solace Chapter 3.1
+     Wellness Games selection — pick your vibe!
+     ============================================ -->
+
+<div class="games-container">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="games-header">
+    <div class="header-content">
+      <div class="header-icon">🎮</div>
+      <div class="header-text">
+        <h1>Wellness Games</h1>
+        <p>Take a break. Play a little. Feel a lot better.</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge">🧠 Brain</span>
+      <span class="badge">💆 Relax</span>
+      <span class="badge">😊 Mood</span>
+      <span class="badge">🔇 Sound On!</span>
+    </div>
+  </div>
+
+  <!-- ═══ GAME CARDS GRID ═══ -->
+  <div class="games-grid">
+    <div
+      class="game-card"
+      *ngFor="let game of games"
+      (click)="navigateToGame(game)"
+      [style.--card-color]="game.color">
+
+      <!-- Card Top — Icon + Preview Sound -->
+      <div class="card-top">
+        <span class="game-icon">{{ game.icon }}</span>
+        <button
+          class="sound-preview"
+          (click)="previewSound(game, $event)"
+          title="Preview sound">
+          🔊
+        </button>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <h3>{{ game.name }}</h3>
+        <p>{{ game.description }}</p>
+      </div>
+
+      <!-- Card Footer — Tags -->
+      <div class="card-footer">
+        <span class="tag">{{ game.tag }}</span>
+        <span class="difficulty" [attr.data-level]="game.difficulty">
+          {{ game.difficulty }}
+        </span>
+      </div>
+
+      <!-- Play Button -->
+      <div class="card-play">
+        <span>▶ Play</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER TIP ═══ -->
+  <div class="games-footer">
+    <p>💡 <strong>Tip:</strong> Games are designed for short 2–5 minute sessions. 
+    Perfect for study breaks, waiting time, or whenever you need a quick mood boost!</p>
+  </div>
+
+</div>

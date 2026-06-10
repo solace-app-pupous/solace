@@ -25,10 +25,13 @@ export class SidebarComponent {
     { icon: '📊', label: 'Progress', route: '/progress' },
     { icon: '🧘', label: 'Breathe', route: '/breathe' },
     { icon: '✅', label: 'Self-Care', route: '/selfcare' },
+    
   ];
 
   bottomItems: SidebarItem[] = [
     { icon: '🆘', label: 'Emergency', route: '/emergency' },
+    // In your nav items array, add:
+    { icon: '🎮', label: 'Games', route: '/games' },
     { icon: '👤', label: 'Profile', route: '/profile' },
     { icon: '🔒', label: 'Privacy', route: '/privacy' },
   ];
