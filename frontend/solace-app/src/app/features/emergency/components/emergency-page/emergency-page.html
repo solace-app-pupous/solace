@@ -1,0 +1,191 @@
+<div class="emergency-container">
+
+  @if (isPanicMode()) {
+    <div class="panic-overlay">
+      <div class="panic-content">
+        <button class="panic-close" (click)="exitPanic()">✕ Close</button>
+        <div class="panic-header">
+          <div class="panic-icon">🆘</div>
+          <h1>You are not alone.</h1>
+          <p class="panic-message">Help is available right now. Reach out to any of these numbers.</p>
+        </div>
+
+        @if (panicData(); as p) {
+          @if (p.priority_contact) {
+            <div class="priority-card" (click)="callNumber(p.priority_contact.phone)">
+              <span class="priority-label">📞 Priority Contact</span>
+              <span class="priority-name">{{ p.priority_contact.name }}</span>
+              <span class="priority-phone">{{ p.priority_contact.phone }}</span>
+              <span class="priority-tap">Tap to call</span>
+            </div>
+          }
+
+          <div class="panic-hotlines">
+            @for (h of p.hotlines; track h.id) {
+              <div class="panic-hotline-card" (click)="callNumber(h.phone)">
+                <div class="ph-info">
+                  <span class="ph-name">{{ h.name }}</span>
+                  <span class="ph-org">{{ h.organization }}</span>
+                </div>
+                <div class="ph-action">
+                  <span class="ph-phone">{{ h.phone }}</span>
+                  <span class="ph-call">📞 Call</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (p.personal_contacts?.length) {
+            <h3 class="panic-section-title">Your Emergency Contacts</h3>
+            @for (c of p.personal_contacts; track c.id) {
+              <div class="panic-hotline-card" (click)="callNumber(c.phone)">
+                <div class="ph-info">
+                  <span class="ph-name">{{ c.name }}</span>
+                  <span class="ph-org">{{ c.relationship }}</span>
+                </div>
+                <div class="ph-action">
+                  <span class="ph-phone">{{ c.phone }}</span>
+                  <span class="ph-call">📞 Call</span>
+                </div>
+              </div>
+            }
+          }
+        } @else {
+          <div class="panic-loading">
+            <div class="spinner-white"></div>
+            <p>Loading emergency resources...</p>
+          </div>
+        }
+
+        <p class="panic-footer">You matter. This moment will pass. 💚</p>
+      </div>
+    </div>
+  }
+
+  <div class="page-header">
+    <div class="header-left">
+      <h1 class="page-title">🆘 Emergency</h1>
+      <p class="page-subtitle">Help is always available</p>
+    </div>
+    <button class="btn-panic" (click)="triggerPanic()">
+      🆘 I Need Help Now
+    </button>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-tab" [class.active]="activeView() === 'hotlines'" (click)="setView('hotlines')">📞 Hotlines</button>
+    <button class="view-tab" [class.active]="activeView() === 'contacts'" (click)="setView('contacts')">👤 My Contacts</button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading resources...</p>
+    </div>
+  }
+
+  @if (!loading() && activeView() === 'hotlines') {
+    <div class="hotlines-list">
+      @for (h of hotlines(); track h.id) {
+        <div class="hotline-card">
+          <div class="hotline-info">
+            <h3 class="hotline-name">{{ h.name }}</h3>
+            <p class="hotline-org">{{ h.organization }}</p>
+            <p class="hotline-desc">{{ h.description }}</p>
+            <div class="hotline-badges">
+              @if (h.is_24_7) {
+                <span class="badge-247">24/7</span>
+              }
+              @if (h.website) {
+                <a class="badge-web" [href]="h.website" target="_blank" rel="noopener">🌐 Website</a>
+              }
+            </div>
+          </div>
+          <button class="btn-call" (click)="callNumber(h.phone)">
+            <span class="call-icon">📞</span>
+            <span class="call-number">{{ h.phone }}</span>
+            <span class="call-label">Call</span>
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && activeView() === 'contacts') {
+    <div class="contacts-section">
+      <div class="contacts-header">
+        <p class="contacts-info">Up to 5 personal emergency contacts</p>
+        @if (contacts().length < 5) {
+          <button class="btn-add" (click)="openAddModal()">+ Add Contact</button>
+        }
+      </div>
+
+      @if (contacts().length) {
+        <div class="contacts-list">
+          @for (c of contacts(); track c.id) {
+            <div class="contact-card" [class.primary]="c.is_primary">
+              @if (c.is_primary) {
+                <span class="primary-badge">⭐ Primary</span>
+              }
+              <h3 class="contact-name">{{ c.name }}</h3>
+              <p class="contact-rel">{{ c.relationship }}</p>
+              <p class="contact-phone">{{ c.phone }}</p>
+              @if (c.email) {
+                <p class="contact-email">{{ c.email }}</p>
+              }
+              <div class="contact-actions">
+                <button class="btn-call-sm" (click)="callNumber(c.phone)">📞 Call</button>
+                <button class="btn-delete-sm" (click)="confirmDelete(c)">🗑️</button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <div class="empty-emoji">👤</div>
+          <h3>No emergency contacts yet</h3>
+          <p>Add someone you trust who can help in a crisis</p>
+          <button class="btn-cta" (click)="openAddModal()">Add your first contact</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (showAddModal()) {
+    <div class="modal-backdrop" (click)="closeAddModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <h3 class="modal-title">Add Emergency Contact</h3>
+        <div class="modal-form">
+          <input type="text" placeholder="Name *" [ngModel]="newContact().name" (ngModelChange)="newContact.update(c => ({...c, name: $event}))" class="modal-input" />
+          <input type="text" placeholder="Relationship (e.g., Parent, Friend)" [ngModel]="newContact().relationship" (ngModelChange)="newContact.update(c => ({...c, relationship: $event}))" class="modal-input" />
+          <input type="tel" placeholder="Phone number *" [ngModel]="newContact().phone" (ngModelChange)="newContact.update(c => ({...c, phone: $event}))" class="modal-input" />
+          <input type="email" placeholder="Email (optional)" [ngModel]="newContact().email" (ngModelChange)="newContact.update(c => ({...c, email: $event}))" class="modal-input" />
+          <label class="checkbox-label">
+            <input type="checkbox" [ngModel]="newContact().is_primary" (ngModelChange)="newContact.update(c => ({...c, is_primary: $event}))" />
+            Set as primary contact
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" (click)="closeAddModal()">Cancel</button>
+          <button class="modal-btn confirm" [disabled]="!newContact().name.trim() || !newContact().phone.trim() || saving()" (click)="saveContact()">
+            {{ saving() ? 'Saving...' : 'Save Contact' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showDeleteModal()) {
+    <div class="modal-backdrop" (click)="cancelDelete()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-emoji">⚠️</div>
+        <h3 class="modal-title">Remove Contact?</h3>
+        <p class="modal-message">Remove {{ deleteTarget()?.name }} from your emergency contacts?</p>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" (click)="cancelDelete()">Keep</button>
+          <button class="modal-btn delete" (click)="executeDelete()">Remove</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -100,7 +100,13 @@ export const routes: Routes = [
             (m) => m.SelfcareTrackerComponent
             ),
         },
-      { path: 'emergency', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
+      {
+    path: 'emergency',
+    loadComponent: () =>
+        import('./features/emergency/components/emergency-page/emergency-page').then(
+        (m) => m.EmergencyPageComponent
+        ),
+        },
       { path: 'profile', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: 'privacy', loadComponent: () => import('./features/dashboard/components/dashboard/dashboard').then((m) => m.DashboardComponent) },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
