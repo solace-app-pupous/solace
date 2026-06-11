@@ -1,0 +1,138 @@
+<!-- ============================================
+     🪙 Coin Collector — Solace Chapter 3.3
+     ONE big emoji — tap, collect, evolve!
+     ============================================ -->
+
+<div class="coin-container" [style.background]="currentTheme().gradient">
+
+  
+<!-- ═══ ANIMATED WAVES ═══ -->
+  <div class="waves-container">
+    <div class="wave wave-1" [style.background]="getWaveColors().wave1"></div>
+    <div class="wave wave-2" [style.background]="getWaveColors().wave2"></div>
+    <div class="wave wave-3" [style.background]="getWaveColors().wave3"></div>
+  </div>
+
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="top-bar">
+    <button class="btn-back" (click)="goBack()">← Games</button>
+    <h2>🪙 Coin Collector</h2>
+    <div class="coin-counter">
+      <span>🪙</span>
+      <span class="coin-total">{{ totalCoins() }}</span>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN LAYOUT ═══ -->
+  <div class="main-layout">
+
+    <!-- LEFT: Tap Area -->
+    <div class="tap-area">
+
+      <!-- Theme Badge -->
+      <div class="theme-badge">
+        <span>{{ currentTheme().emoji }} {{ currentTheme().name }}</span>
+      </div>
+
+      <!-- Progress to Next Theme -->
+      <div class="theme-progress" *ngIf="getNextTheme()">
+        <div class="progress-label">
+          Next: {{ getNextTheme()!.emoji }} {{ getNextTheme()!.name }}
+          ({{ getNextTheme()!.minTaps }} taps)
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="getProgressToNext()"></div>
+        </div>
+      </div>
+      <div class="theme-progress maxed" *ngIf="!getNextTheme()">
+        <span>👑 MAX LEVEL REACHED!</span>
+      </div>
+
+      <!-- Milestone Popup -->
+      <div class="milestone-popup" *ngIf="showMilestone()">
+        {{ milestoneText() }}
+      </div>
+
+      <!-- ═══ THE BIG EMOJI BLOCK ═══ -->
+      <div class="emoji-block-wrapper">
+        <div
+          class="emoji-block"
+          [class.bouncing]="bouncing()"
+          (click)="tapEmoji()">
+
+          <div class="block-inner">
+            <span class="big-emoji">{{ currentEmoji() }}</span>
+          </div>
+
+          <!-- Flying Coins -->
+          <div
+            *ngFor="let fc of flyingCoins()"
+            class="flying-coin"
+            [style.--fly-x.px]="fc.x"
+            [style.--fly-y.px]="fc.y"
+            [style.--fly-rotation.deg]="fc.rotation">
+            🪙
+          </div>
+        </div>
+
+        <!-- Tap hint -->
+        <div class="tap-hint" *ngIf="totalCoins() === 0">
+          👆 Tap me!
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-pill">
+          <span>👆</span>
+          <span>{{ totalCoins() }} taps</span>
+        </div>
+        <div class="stat-pill action" (click)="resetGame()">
+          <span>🔄</span>
+          <span>Reset</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Coin Jar -->
+    <div class="coin-jar-area">
+      <div class="jar-header">
+        <span class="jar-icon">🏺</span>
+        <span class="jar-label">Coin Jar</span>
+        <span class="jar-count">{{ totalCoins() }}</span>
+      </div>
+
+      <div class="coin-jar">
+        <div
+          *ngFor="let coin of coinJar(); let i = index"
+          class="jar-coin">
+          {{ coin }}
+        </div>
+
+        <div class="jar-empty" *ngIf="coinJar().length === 0">
+          <p>Tap the emoji<br>to collect coins!</p>
+        </div>
+      </div>
+
+      <!-- Theme List -->
+      <div class="theme-list">
+        <div class="theme-list-title">🎨 Backgrounds</div>
+        <div
+          *ngFor="let theme of themes"
+          class="theme-item"
+          [class.unlocked]="totalCoins() >= theme.minTaps"
+          [class.current]="currentTheme().name === theme.name">
+          <span class="theme-emoji">{{ theme.emoji }}</span>
+          <span class="theme-name">{{ theme.name }}</span>
+          <span class="theme-req">
+            {{ totalCoins() >= theme.minTaps ? '✅' : theme.minTaps + ' taps' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

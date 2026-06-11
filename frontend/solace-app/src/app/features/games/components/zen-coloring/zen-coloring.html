@@ -1,0 +1,192 @@
+<!-- ============================================
+     🎨 Zen Coloring — Solace Chapter 3.4
+     Patterns + Free Paint!
+     ============================================ -->
+
+<div class="zen-container">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="top-bar">
+    <button class="btn-back" (click)="goBack()">← Games</button>
+    <h2>🎨 Zen Coloring</h2>
+    <div class="progress-badge" *ngIf="activeMode() === 'pattern'">
+      {{ getProgress() }}%
+    </div>
+    <div class="progress-badge paint" *ngIf="activeMode() === 'paint'">
+      🖌️ Free
+    </div>
+  </div>
+
+  <!-- ═══ MODE TABS ═══ -->
+  <div class="mode-tabs">
+    <button
+      [class.active]="activeMode() === 'pattern'"
+      (click)="setMode('pattern')">
+      🎨 Color Patterns
+    </button>
+    <button
+      [class.active]="activeMode() === 'paint'"
+      (click)="setMode('paint')">
+      🖌️ Free Paint
+    </button>
+  </div>
+
+  <!-- ═══ MAIN LAYOUT ═══ -->
+  <div class="main-layout">
+
+    <!-- LEFT: Canvas Area -->
+    <div class="canvas-area">
+
+      <!-- ══ PATTERN MODE ══ -->
+      <div *ngIf="activeMode() === 'pattern'">
+
+        <!-- Pattern Selector -->
+        <div class="pattern-selector">
+          <button
+            *ngFor="let p of patterns; let i = index"
+            [class.active]="activePattern() === i"
+            (click)="loadPattern(i)">
+            {{ p.icon }} {{ p.name }}
+          </button>
+        </div>
+
+        <!-- SVG Canvas -->
+        <div class="canvas-wrapper">
+          <svg viewBox="60 50 280 280" class="coloring-svg">
+            <circle cx="200" cy="180" r="130" fill="#FAFAFA" stroke="#E0E0E0" stroke-width="1" />
+            <path
+              *ngFor="let section of sections()"
+              [attr.d]="section.path"
+              [attr.fill]="section.fill"
+              stroke="#9E9E9E"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+              class="color-path"
+              (click)="colorSection(section)" />
+          </svg>
+
+          <!-- Completion Overlay — DISMISSABLE -->
+          <div class="complete-overlay" *ngIf="showComplete()" (click)="dismissComplete()">
+            <div class="complete-card">
+              <span class="complete-text">✨ Beautiful! ✨</span>
+              <span class="complete-hint">Tap to close & admire your art</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-actions">
+          <button class="btn-clear" (click)="clearAll()">🔄 Clear All</button>
+        </div>
+      </div>
+
+      <!-- ══ FREE PAINT MODE ══ -->
+      <div *ngIf="activeMode() === 'paint'" class="paint-mode">
+
+        <!-- Brush Size Selector -->
+        <div class="brush-selector">
+          <span class="brush-label">Brush:</span>
+          <button
+            *ngFor="let size of brushSizes"
+            class="brush-btn"
+            [class.active]="brushSize() === size && !isEraser()"
+            (click)="setBrushSize(size)">
+            <span class="brush-dot" [style.width.px]="size" [style.height.px]="size"></span>
+          </button>
+          <button
+            class="eraser-btn"
+            [class.active]="isEraser()"
+            (click)="toggleEraser()">
+            🧽
+          </button>
+        </div>
+
+        <!-- Paint Canvas -->
+        <div class="canvas-wrapper paint-canvas-wrapper">
+          <canvas
+            #paintCanvas
+            class="paint-canvas"
+            [class.eraser-cursor]="isEraser()"
+            (mousedown)="onCanvasMouseDown($event)"
+            (mousemove)="onCanvasMouseMove($event)"
+            (mouseup)="onCanvasMouseUp()"
+            (mouseleave)="onCanvasMouseLeave()"
+            (touchstart)="onCanvasTouchStart($event)"
+            (touchmove)="onCanvasTouchMove($event)"
+            (touchend)="onCanvasTouchEnd()">
+            </canvas>
+        </div>
+
+        <div class="canvas-actions">
+          <button class="btn-clear" (click)="clearCanvas()">🔄 Clear</button>
+          <button class="btn-save" (click)="saveCanvas()">💾 Save PNG</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Tools Panel -->
+    <div class="tools-panel">
+
+      <!-- Selected Color Preview -->
+      <div class="selected-preview">
+        <div
+          class="preview-circle"
+          [style.background]="isEraser() ? '#fff' : selectedColor()"
+          [class.eraser-mode]="isEraser()">
+          <span *ngIf="isEraser()">🧽</span>
+        </div>
+        <span class="preview-label">
+          {{ isEraser() ? 'Eraser' : 'Selected' }}
+        </span>
+      </div>
+
+      <!-- Palette Tabs -->
+      <div class="palette-tabs">
+        <button
+          *ngFor="let pal of palettes; let i = index"
+          [class.active]="activePalette() === i"
+          (click)="switchPalette(i)">
+          {{ pal.name }}
+        </button>
+      </div>
+
+      <!-- Color Grid -->
+      <div class="color-grid">
+        <div
+          *ngFor="let c of getCurrentColors()"
+          class="color-swatch"
+          [style.background]="c.color"
+          [class.selected]="selectedColor() === c.color && !isEraser()"
+          (click)="selectColor(c.color)"
+          [title]="c.name">
+        </div>
+      </div>
+
+      <!-- Progress (pattern mode only) -->
+      <div class="progress-section" *ngIf="activeMode() === 'pattern'">
+        <div class="progress-label">
+          🎨 {{ coloredCount() }} / {{ sections().length }} sections
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="getProgress()"></div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="zen-tips">
+        <div *ngIf="activeMode() === 'pattern'">
+          <p>🧘 No rules — just color</p>
+          <p>💡 Tap any section to fill it</p>
+          <p>🔄 Tap again to change its color</p>
+        </div>
+        <div *ngIf="activeMode() === 'paint'">
+          <p>🖌️ Click & drag to paint</p>
+          <p>📏 Pick a brush size above</p>
+          <p>🧽 Use eraser to fix mistakes</p>
+          <p>💾 Save your art as PNG!</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

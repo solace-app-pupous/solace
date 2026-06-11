@@ -1,0 +1,638 @@
+// ============================================
+// 🎨 Zen Coloring — Chapter 3.4
+// FULL PAGE — fills everything, no dead space
+// ============================================
+
+$teal: #26A69A;
+$teal-light: #4DB6AC;
+$teal-dark: #00897B;
+$bg-card: #ffffff;
+$text-dark: #2E3A2E;
+$text-muted: #6B7B6B;
+$radius: 16px;
+$radius-sm: 10px;
+$shadow: 0 4px 16px rgba(38, 166, 154, 0.1);
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zen-container {
+  width: 100%;
+  height: calc(100vh - 64px);
+  padding: 12px 20px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #E0F2F1, #B2DFDB, #E0F2F1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// ══════════════════════════════════════
+// TOP BAR
+// ══════════════════════════════════════
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+
+  .btn-back {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid $teal;
+    color: $teal;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    &:hover {
+      background: $teal;
+      color: #fff;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $teal-dark;
+  }
+
+  .progress-badge {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, $teal, $teal-light);
+    border-radius: 24px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba($teal, 0.3);
+
+    &.paint {
+      background: linear-gradient(135deg, #7E57C2, #AB47BC);
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// MODE TABS
+// ══════════════════════════════════════
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  justify-content: center;
+  flex-shrink: 0;
+
+  button {
+    padding: 8px 22px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.5);
+    color: $teal-dark;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    &.active {
+      background: $teal;
+      color: #fff;
+      border-color: $teal;
+      box-shadow: 0 2px 8px rgba($teal, 0.3);
+    }
+
+    &:hover:not(.active) {
+      border-color: $teal;
+      background: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// MAIN LAYOUT — fills remaining space
+// ══════════════════════════════════════
+.main-layout {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// ── Canvas Area — stretches to fill ──
+.canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+// ── Pattern Selector ──
+.pattern-selector {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+
+  button {
+    padding: 6px 16px;
+    border: 2px solid #B2DFDB;
+    background: rgba(255, 255, 255, 0.7);
+    color: $teal-dark;
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    &.active {
+      background: $teal;
+      color: #fff;
+      border-color: $teal;
+    }
+
+    &:hover:not(.active) {
+      border-color: $teal;
+    }
+  }
+}
+
+// ── SVG Canvas — fills available space ──
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: $bg-card;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .coloring-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    display: block;
+  }
+
+  .color-path {
+    cursor: pointer;
+    transition: fill 0.2s ease, opacity 0.15s ease;
+
+    &:hover {
+      opacity: 0.8;
+      stroke: $teal;
+      stroke-width: 2;
+    }
+
+    &:active {
+      opacity: 0.6;
+    }
+  }
+}
+
+// ── Completion Overlay ──
+.complete-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: $radius;
+  cursor: pointer;
+  animation: fadeIn 0.5s ease;
+  z-index: 10;
+
+  .complete-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 4px 16px rgba($teal, 0.2);
+  }
+
+  .complete-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: $teal-dark;
+  }
+
+  .complete-hint {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $text-muted;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// ── Canvas Actions ──
+.canvas-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+
+  .btn-clear,
+  .btn-save {
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid $teal;
+    color: $teal;
+    border-radius: $radius-sm;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    &:hover {
+      background: $teal;
+      color: #fff;
+    }
+  }
+
+  .btn-save {
+    border-color: #7E57C2;
+    color: #7E57C2;
+
+    &:hover {
+      background: #7E57C2;
+      color: #fff;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// FREE PAINT MODE
+// ══════════════════════════════════════
+.paint-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.brush-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+
+  .brush-label {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-right: 4px;
+  }
+
+  .brush-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &.active {
+      border-color: $teal;
+      background: #E0F2F1;
+    }
+
+    &:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .brush-dot {
+      border-radius: 50%;
+      background: $text-dark;
+      min-width: 2px;
+      min-height: 2px;
+    }
+  }
+
+  .eraser-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &.active {
+      border-color: #E91E63;
+      background: #FCE4EC;
+    }
+
+    &:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+}
+
+// ── Paint Canvas — FILLS remaining space ──
+.paint-canvas-wrapper {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+
+  .paint-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: $radius;
+    touch-action: none;
+
+    // 🖌️ Paint brush cursor
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 24 L4 28 L6 30 L10 26 Z' fill='%23795548'/%3E%3Cpath d='M10 26 L8 24 L22 6 L26 4 L28 6 L24 10 Z' fill='%23FFB74D'/%3E%3Cpath d='M22 6 L26 4 L28 6 L24 10 Z' fill='%23E0E0E0'/%3E%3Ccircle cx='5' cy='29' r='2' fill='%2326A69A'/%3E%3C/svg%3E") 4 28, crosshair;
+
+    &.eraser-cursor {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23fff' stroke='%23E91E63' stroke-width='2'/%3E%3Cline x1='8' y1='8' x2='16' y2='16' stroke='%23E91E63' stroke-width='1.5'/%3E%3Cline x1='16' y1='8' x2='8' y2='16' stroke='%23E91E63' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, crosshair;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// TOOLS PANEL — compact, right side
+// ══════════════════════════════════════
+.tools-panel {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+.selected-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: $radius-sm;
+  backdrop-filter: blur(4px);
+
+  .preview-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.eraser-mode {
+      border: 3px dashed #E91E63;
+      font-size: 1rem;
+    }
+  }
+
+  .preview-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+}
+
+.palette-tabs {
+  display: flex;
+  gap: 4px;
+
+  button {
+    flex: 1;
+    padding: 5px 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    color: $text-muted;
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: $teal;
+      color: #fff;
+    }
+  }
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: $radius-sm;
+  backdrop-filter: blur(4px);
+
+  .color-swatch {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    &.selected {
+      border-color: $text-dark;
+      transform: scale(1.1);
+      box-shadow: 0 0 0 3px rgba($teal, 0.3);
+    }
+  }
+}
+
+.progress-section {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: $radius-sm;
+  backdrop-filter: blur(4px);
+
+  .progress-label {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: #E0E0E0;
+    border-radius: 3px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, $teal, $teal-light);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+  }
+}
+
+.zen-tips {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: $radius-sm;
+  border-left: 3px solid $teal;
+  backdrop-filter: blur(4px);
+
+  p {
+    margin: 0 0 3px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $teal-dark;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Tablet
+// ══════════════════════════════════════
+@media (max-width: 900px) {
+  .tools-panel {
+    width: 170px;
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Mobile
+// ══════════════════════════════════════
+@media (max-width: 640px) {
+  .zen-container {
+    padding: 10px;
+    height: auto;
+    min-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .main-layout {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .canvas-area {
+    overflow: visible;
+  }
+
+  .tools-panel {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow: visible;
+    max-height: none;
+
+    .selected-preview,
+    .progress-section {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .color-grid {
+      width: 100%;
+      grid-template-columns: repeat(8, 1fr);
+    }
+
+    .zen-tips {
+      display: none;
+    }
+  }
+
+  .canvas-wrapper {
+    min-height: 300px;
+  }
+
+  .paint-canvas-wrapper {
+    min-height: 300px;
+  }
+
+  .pattern-selector button {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .mode-tabs button {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+}

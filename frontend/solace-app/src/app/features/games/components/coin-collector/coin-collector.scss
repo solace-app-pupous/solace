@@ -1,0 +1,629 @@
+// ============================================
+// 🪙 Coin Collector — Chapter 3.3
+// ONE big emoji, evolving backgrounds
+// ============================================
+
+$gold: #FF8F00;
+$gold-light: #FFB300;
+$gold-dark: #E65100;
+$brick: #D4A056;
+$brick-dark: #B8863A;
+$brick-shadow: #8B6332;
+$bg-card: #ffffff;
+$text-dark: #2E3A2E;
+$text-muted: #6B7B6B;
+$radius: 16px;
+$radius-sm: 10px;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+// ── Container — background changes via binding ──
+.coin-container {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  padding: 16px 24px 40px;
+  box-sizing: border-box;
+  transition: background 1s ease;
+}
+
+// ══════════════════════════════════════
+// TOP BAR
+// ══════════════════════════════════════
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+
+
+  .btn-back {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid $gold;
+    color: $gold;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    &:hover {
+      background: $gold;
+      color: #fff;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $gold-dark;
+  }
+
+  .coin-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, $gold, $gold-light);
+    border-radius: 24px;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba($gold, 0.3);
+    font-size: 1.1rem;
+
+    .coin-total {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// MAIN LAYOUT
+// ══════════════════════════════════════
+.main-layout {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.tap-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+// ── Theme Badge ──
+.theme-badge {
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: $gold-dark;
+  backdrop-filter: blur(4px);
+}
+
+// ── Theme Progress ──
+.theme-progress {
+  width: 100%;
+  max-width: 400px;
+
+  .progress-label {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $text-muted;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, $gold, $gold-light);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+  }
+
+  &.maxed {
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: $gold;
+    animation: comboPulse 1s ease infinite alternate;
+  }
+}
+
+// ── Milestone Popup ──
+.milestone-popup {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #E91E63, #F06292);
+  color: #fff;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  animation: milestonePop 0.5s ease;
+  box-shadow: 0 4px 16px rgba(#E91E63, 0.3);
+  text-align: center;
+}
+
+@keyframes milestonePop {
+  0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+  60% { transform: scale(1.1) translateY(-5px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+// ══════════════════════════════════════
+// 🪙 THE BIG EMOJI BLOCK
+// ══════════════════════════════════════
+.emoji-block-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.emoji-block {
+  width: 240px;
+  height: 240px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s ease;
+
+  &:active {
+    transform: scale(0.93);
+  }
+
+  &.bouncing {
+    animation: blockBounce 0.4s ease;
+  }
+}
+
+@keyframes blockBounce {
+  0% { transform: translateY(0); }
+  20% { transform: translateY(-20px) scale(1.05); }
+  50% { transform: translateY(-12px); }
+  75% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+.block-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: linear-gradient(180deg, $brick 0%, $brick-dark 100%);
+  border: 5px solid $brick-shadow;
+  box-shadow:
+    inset 0 -5px 0 $brick-shadow,
+    inset 0 5px 0 rgba(255, 255, 255, 0.2),
+    0 8px 24px rgba($brick-dark, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  // Corner rivets
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $brick-shadow;
+    opacity: 0.35;
+  }
+
+  &::before {
+    top: 12px;
+    left: 12px;
+  }
+
+  &::after {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .big-emoji {
+    font-size: 7rem;
+    user-select: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+    transition: transform 0.15s ease;
+    z-index: 1;
+    line-height: 1;
+  }
+}
+
+.emoji-block:hover .big-emoji {
+  transform: scale(1.08);
+}
+
+// ── Flying Coins ──
+.flying-coin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.6rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: coinSpill 0.8s ease forwards;
+}
+
+@keyframes coinSpill {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(0) translateY(0) rotate(0deg) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--fly-x) * 0.5))
+      translateY(calc(var(--fly-y) * 0.8))
+      rotate(calc(var(--fly-rotation) * 0.5))
+      scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translateX(var(--fly-x))
+      translateY(calc(var(--fly-y) - 30px))
+      rotate(var(--fly-rotation))
+      scale(0.3);
+  }
+}
+
+// ── Tap Hint ──
+.tap-hint {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $gold;
+  animation: hintPulse 1.5s ease infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+// ── Stats Row ──
+.stats-row {
+  display: flex;
+  gap: 10px;
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $gold-dark;
+    backdrop-filter: blur(4px);
+
+    &.action {
+      cursor: pointer;
+      border: 2px solid rgba($gold, 0.3);
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $gold;
+        color: #fff;
+        border-color: $gold;
+      }
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// 🏺 COIN JAR
+// ══════════════════════════════════════
+.coin-jar-area {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+
+.jar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, $gold, $gold-light);
+  color: #fff;
+  border-radius: $radius-sm $radius-sm 0 0;
+
+  .jar-icon {
+    font-size: 1.3rem;
+  }
+
+  .jar-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .jar-count {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+  }
+}
+
+.coin-jar {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #FFE0B2;
+  border-top: none;
+  border-radius: 0 0 $radius-sm $radius-sm;
+  padding: 12px;
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-content: flex-end;
+  backdrop-filter: blur(4px);
+
+  .jar-coin {
+    font-size: 1rem;
+    animation: coinDrop 0.3s ease;
+    line-height: 1;
+  }
+
+  .jar-empty {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+
+    p {
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: #BDBDBD;
+      line-height: 1.6;
+    }
+  }
+}
+
+@keyframes coinDrop {
+  0% { opacity: 0; transform: translateY(-15px) scale(0.5); }
+  60% { transform: translateY(3px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+// ── Theme Unlock List ──
+.theme-list {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: $radius-sm;
+  padding: 14px;
+  backdrop-filter: blur(4px);
+
+  .theme-list-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 10px;
+  }
+
+  .theme-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    opacity: 0.4;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.unlocked {
+      opacity: 1;
+    }
+
+    &.current {
+      opacity: 1;
+
+      .theme-name {
+        color: $gold;
+        font-weight: 800;
+      }
+    }
+
+    .theme-emoji {
+      font-size: 1rem;
+    }
+
+    .theme-name {
+      flex: 1;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $text-dark;
+    }
+
+    .theme-req {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: $text-muted;
+    }
+  }
+}
+
+@keyframes comboPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+// ══════════════════════════════════════
+// 📱 Tablet
+// ══════════════════════════════════════
+@media (max-width: 900px) {
+  .emoji-block {
+    width: 200px;
+    height: 200px;
+  }
+
+  .block-inner .big-emoji {
+    font-size: 5.5rem;
+  }
+
+  .coin-jar-area {
+    width: 180px;
+  }
+}
+
+// ══════════════════════════════════════
+// 📱 Mobile
+// ══════════════════════════════════════
+@media (max-width: 640px) {
+  .coin-container {
+    padding: 12px;
+  }
+
+  .main-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .emoji-block {
+    width: 180px;
+    height: 180px;
+  }
+
+  .block-inner .big-emoji {
+    font-size: 5rem;
+  }
+
+  .coin-jar-area {
+    width: 100%;
+    position: relative;
+    top: 0;
+  }
+
+  .coin-jar {
+    min-height: 80px;
+    max-height: 120px;
+  }
+
+  .theme-list {
+    display: none; // hide on mobile to save space
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    h2 {
+      width: 100%;
+      text-align: center;
+      order: -1;
+      font-size: 1.1rem;
+    }
+  }
+
+  // ══════════════════════════════════════
+// 🌊 ANIMATED WAVE BACKGROUND
+// ══════════════════════════════════════
+.waves-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  opacity: 0.35;
+  border-radius: 50% 50% 0 0;
+  transition: background 1.5s ease;
+}
+
+.wave-1 {
+  height: 100px;
+  animation: wave1 8s ease-in-out infinite;
+}
+
+.wave-2 {
+  height: 80px;
+  animation: wave2 6s ease-in-out infinite;
+}
+
+.wave-3 {
+  height: 60px;
+  animation: wave3 10s ease-in-out infinite;
+}
+
+@keyframes wave1 {
+  0%   { transform: translateX(0) translateY(0) scaleY(1); }
+  25%  { transform: translateX(2%) translateY(-8px) scaleY(1.1); }
+  50%  { transform: translateX(-1%) translateY(-4px) scaleY(0.95); }
+  75%  { transform: translateX(3%) translateY(-10px) scaleY(1.05); }
+  100% { transform: translateX(0) translateY(0) scaleY(1); }
+}
+
+@keyframes wave2 {
+  0%   { transform: translateX(0) translateY(0) scaleY(1); }
+  25%  { transform: translateX(-3%) translateY(-6px) scaleY(1.08); }
+  50%  { transform: translateX(2%) translateY(-12px) scaleY(0.92); }
+  75%  { transform: translateX(-1%) translateY(-5px) scaleY(1.1); }
+  100% { transform: translateX(0) translateY(0) scaleY(1); }
+}
+
+@keyframes wave3 {
+  0%   { transform: translateX(0) translateY(0) scaleY(1); }
+  20%  { transform: translateX(4%) translateY(-5px) scaleY(1.12); }
+  40%  { transform: translateX(-2%) translateY(-10px) scaleY(0.9); }
+  60%  { transform: translateX(1%) translateY(-3px) scaleY(1.06); }
+  80%  { transform: translateX(-3%) translateY(-8px) scaleY(0.95); }
+  100% { transform: translateX(0) translateY(0) scaleY(1); }
+}
+}

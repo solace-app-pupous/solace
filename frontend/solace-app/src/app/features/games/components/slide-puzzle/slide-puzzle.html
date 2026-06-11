@@ -1,0 +1,144 @@
+<!-- ============================================
+     🧩 Slide Puzzle — Solace Chapter 3.5
+     Classic tile slider — brain exercise!
+     ============================================ -->
+
+<div class="puzzle-container">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="top-bar">
+    <button class="btn-back" (click)="goBack()">← Games</button>
+    <h2>🧩 Slide Puzzle</h2>
+    <div class="move-counter">
+      <span>🔄</span>
+      <span class="move-count">{{ moves() }}</span>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN LAYOUT ═══ -->
+  <div class="main-layout">
+
+    <!-- LEFT: Puzzle Area -->
+    <div class="puzzle-area">
+
+      <!-- HUD: Timer + Moves -->
+      <div class="game-hud">
+        <div class="hud-item">
+          <span class="hud-icon">⏱️</span>
+          <span class="hud-value">{{ formatTime(timer()) }}</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-icon">🔄</span>
+          <span class="hud-value">{{ moves() }} moves</span>
+        </div>
+        <div class="hud-item best" *ngIf="bestMoves() !== null">
+          <span class="hud-icon">🏆</span>
+          <span class="hud-value">{{ bestMoves() }} / {{ formatTime(bestTime()!) }}</span>
+        </div>
+      </div>
+
+      <!-- ═══ PUZZLE GRID ═══ -->
+      <div
+        class="puzzle-grid"
+        [style.grid-template-columns]="'repeat(' + gridSize() + ', 1fr)'"
+        [class.solved]="isSolved()">
+
+        <div
+          *ngFor="let tile of tiles(); let i = index"
+          class="tile"
+          [class.empty]="tile.isEmpty"
+          [class.correct]="isCorrectPosition(tile, i) && isPlaying() && !tile.isEmpty"
+          (click)="moveTile(i)">
+
+          <span class="tile-content" *ngIf="!tile.isEmpty">
+            {{ getTileDisplay(tile) }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="puzzle-actions">
+        <button class="btn-shuffle" (click)="shufflePuzzle()">
+          {{ isPlaying() ? '🔀 Re-shuffle' : '🔀 Shuffle & Play' }}
+        </button>
+        <button class="btn-reset" (click)="resetPuzzle()" *ngIf="isPlaying()">
+          🔄 Reset
+        </button>
+      </div>
+
+      <!-- Victory -->
+      <div class="victory-banner" *ngIf="isSolved()">
+        <div class="victory-content">
+          <span class="victory-emoji">🎉</span>
+          <div class="victory-text">
+            <h3>Puzzle Complete!</h3>
+            <p>{{ moves() }} moves in {{ formatTime(timer()) }}</p>
+          </div>
+          <button class="btn-play-again" (click)="shufflePuzzle()">
+            🧩 Play Again
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Settings Panel -->
+    <div class="settings-panel">
+
+      <!-- Grid Size -->
+      <div class="setting-card">
+        <h4>📐 Grid Size</h4>
+        <div class="size-options">
+          <button
+            *ngFor="let opt of gridSizes; let i = index"
+            [class.active]="activeGridIndex() === i"
+            (click)="setGridSize(i)">
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div class="setting-card">
+        <h4>🎨 Tile Style</h4>
+        <div class="theme-options">
+          <button
+            *ngFor="let theme of themes; let i = index"
+            [class.active]="activeTheme() === i"
+            (click)="setTheme(i)">
+            {{ theme.icon }} {{ theme.name }}
+          </button>
+        </div>
+      </div>
+
+      <!-- How to Play -->
+      <div class="setting-card tips-card">
+        <h4>💡 How to Play</h4>
+        <p>Slide tiles to arrange them in order</p>
+        <p>Click a tile next to the empty space</p>
+        <p>🟢 Green = correct position</p>
+        <p>Fewer moves = better score!</p>
+      </div>
+
+      <!-- Preview (solved state) -->
+      <div class="setting-card preview-card">
+        <h4>🎯 Goal</h4>
+        <div
+          class="preview-grid"
+          [style.grid-template-columns]="'repeat(' + gridSize() + ', 1fr)'">
+          <div
+            *ngFor="let n of [].constructor(gridSize() * gridSize()); let i = index"
+            class="preview-tile"
+            [class.preview-empty]="i === gridSize() * gridSize() - 1">
+            <span *ngIf="i < gridSize() * gridSize() - 1">
+              {{ themes[activeTheme()].emojis.length === 0
+                 ? (i + 1)
+                 : themes[activeTheme()].emojis[i % themes[activeTheme()].emojis.length] }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

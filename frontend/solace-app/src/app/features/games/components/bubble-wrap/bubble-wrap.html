@@ -1,0 +1,93 @@
+<!-- ============================================
+     🫧 Bubble Wrap Pop — Solace Chapter 3.2
+     Pop bubbles, feel better!
+     ============================================ -->
+
+<div class="bubble-container">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="top-bar">
+    <button class="btn-back" (click)="goBack()">← Games</button>
+    <h2>🫧 Bubble Wrap Pop</h2>
+    <div class="stats">
+      <span class="stat">{{ poppedCount() }}/{{ totalBubbles() }}</span>
+      <span class="progress-text">{{ getProgress() }}%</span>
+    </div>
+  </div>
+
+  <!-- ═══ PROGRESS BAR ═══ -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" [style.width.%]="getProgress()"></div>
+  </div>
+
+  <!-- ═══ GRID SIZE SELECTOR ═══ -->
+  <div class="grid-selector">
+    <button
+      *ngFor="let opt of gridOptions; let i = index"
+      [class.active]="activeGrid() === i"
+      (click)="setGrid(i)">
+      {{ opt.label }}
+    </button>
+  </div>
+
+  <!-- ═══ COMBO INDICATOR ═══ -->
+  <div class="combo" *ngIf="comboCount() >= 3" [class.mega]="comboCount() >= 8">
+    🔥 {{ comboCount() }}x Combo!
+  </div>
+
+  <!-- ═══ BUBBLE GRID ═══ -->
+  <div
+    class="bubble-grid"
+    [style.grid-template-columns]="'repeat(' + gridCols() + ', 1fr)'">
+
+    <div
+      *ngFor="let bubble of bubbles()"
+      class="bubble"
+      [class.popped]="bubble.popped"
+      [class.pop-animation]="bubble.popAnimation"
+      [style.transform]="'scale(' + bubble.size + ')'"
+      (click)="popBubble(bubble)">
+      <div class="bubble-inner" *ngIf="!bubble.popped">
+        <div class="bubble-shine"></div>
+      </div>
+      <span class="pop-burst" *ngIf="bubble.popped">💨</span>
+    </div>
+
+  </div>
+
+  <!-- ═══ ACTIONS ═══ -->
+  <div class="actions">
+    <button class="btn-action reset" (click)="resetSheet()">
+      🔄 New Sheet
+    </button>
+    <button class="btn-action pop-all" (click)="popAll()" *ngIf="!allPopped()">
+      💥 Pop All!
+    </button>
+  </div>
+
+  <!-- ═══ BEST COMBO ═══ -->
+  <div class="best-combo" *ngIf="bestCombo() >= 3">
+    🏆 Best Combo: {{ bestCombo() }}x
+  </div>
+
+  <!-- ═══ CELEBRATION ═══ -->
+  <div class="celebration-overlay" *ngIf="showCelebration()">
+    <div class="celebration-card">
+      <div class="celebration-emoji">🎉</div>
+      <h3>All Popped!</h3>
+      <p>You popped all {{ totalBubbles() }} bubbles!</p>
+      <p class="combo-result" *ngIf="bestCombo() >= 3">
+        🔥 Best Combo: {{ bestCombo() }}x
+      </p>
+      <div class="celebration-btns">
+        <button class="btn-play-again" (click)="resetSheet()">
+          🫧 New Sheet
+        </button>
+        <button class="btn-back-hub" (click)="goBack()">
+          🎮 Games Hub
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

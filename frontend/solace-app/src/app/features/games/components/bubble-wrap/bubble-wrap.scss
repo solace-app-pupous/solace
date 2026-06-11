@@ -1,0 +1,458 @@
+// ============================================
+// 🫧 Bubble Wrap Pop — Chapter 3.2
+// Satisfying, tactile, stress-relieving
+// ============================================
+
+$purple: #7E57C2;
+$purple-light: #B39DDB;
+$purple-dark: #5E35B1;
+$text-dark: #2E3A2E;
+$text-muted: #6B7B6B;
+$bg-page: #F3E5F5;
+$bg-card: #ffffff;
+$radius: 16px;
+$radius-sm: 10px;
+$shadow: 0 4px 16px rgba(126, 87, 194, 0.12);
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.bubble-container {
+  width: 100%;
+  padding: 16px 24px 40px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+// ══════════════════════════════════════
+// TOP BAR
+// ══════════════════════════════════════
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  .btn-back {
+    padding: 8px 16px;
+    background: $bg-card;
+    border: 2px solid $purple;
+    color: $purple;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: $purple;
+      color: #fff;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $purple-dark;
+  }
+
+  .stats {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    .stat {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+
+    .progress-text {
+      padding: 4px 10px;
+      background: $purple;
+      color: #fff;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// PROGRESS BAR
+// ══════════════════════════════════════
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #E1BEE7;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  overflow: hidden;
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $purple, $purple-light);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+}
+
+// ══════════════════════════════════════
+// GRID SIZE SELECTOR
+// ══════════════════════════════════════
+.grid-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  justify-content: center;
+
+  button {
+    padding: 6px 16px;
+    border: 2px solid #E1BEE7;
+    background: $bg-card;
+    color: $purple;
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: $purple;
+      color: #fff;
+      border-color: $purple;
+    }
+
+    &:hover:not(.active) {
+      border-color: $purple;
+      background: #F3E5F5;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// COMBO INDICATOR
+// ══════════════════════════════════════
+.combo {
+  text-align: center;
+  padding: 8px 16px;
+  margin-bottom: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: $purple;
+  animation: comboIn 0.3s ease;
+
+  &.mega {
+    font-size: 1.2rem;
+    color: #E91E63;
+    animation: comboPulse 0.5s ease infinite alternate;
+  }
+}
+
+@keyframes comboIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes comboPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+// ══════════════════════════════════════
+// 🫧 BUBBLE GRID
+// ══════════════════════════════════════
+.bubble-grid {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-items: center;
+  padding: 16px;
+  background: $bg-card;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  margin-bottom: 16px;
+}
+
+.bubble {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 64px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  position: relative;
+
+  &:hover:not(.popped) {
+    transform: scale(1.1) !important;
+  }
+
+  &:active:not(.popped) {
+    transform: scale(0.85) !important;
+  }
+
+  .bubble-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.6), $purple-light 40%, $purple 100%);
+    box-shadow:
+      inset 0 -4px 8px rgba(0, 0, 0, 0.1),
+      0 2px 6px rgba(126, 87, 194, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.15s ease;
+
+    .bubble-shine {
+      position: absolute;
+      top: 18%;
+      left: 22%;
+      width: 30%;
+      height: 25%;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      transform: rotate(-30deg);
+    }
+  }
+
+  // ── Popped State ──
+  &.popped {
+    cursor: default;
+
+    .bubble-inner {
+      display: none;
+    }
+  }
+
+  // ── Pop Animation ──
+  &.pop-animation {
+    .pop-burst {
+      animation: burstAnim 0.4s ease forwards;
+    }
+  }
+
+  .pop-burst {
+    font-size: 1.2rem;
+    opacity: 0;
+  }
+}
+
+@keyframes burstAnim {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+// ══════════════════════════════════════
+// ACTIONS
+// ══════════════════════════════════════
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.btn-action {
+  padding: 12px 28px;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.reset {
+    background: $bg-card;
+    color: $purple;
+    border: 2px solid $purple;
+
+    &:hover {
+      background: $purple;
+      color: #fff;
+    }
+  }
+
+  &.pop-all {
+    background: linear-gradient(135deg, $purple, #AB47BC);
+    color: #fff;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba($purple, 0.4);
+    }
+  }
+}
+
+// ── Best Combo ──
+.best-combo {
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: $text-muted;
+}
+
+// ══════════════════════════════════════
+// CELEBRATION OVERLAY
+// ══════════════════════════════════════
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.celebration-card {
+  background: $bg-card;
+  border-radius: $radius;
+  padding: 40px 48px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.4s ease;
+
+  .celebration-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $purple-dark;
+  }
+
+  p {
+    margin: 0 0 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    color: $text-muted;
+  }
+
+  .combo-result {
+    font-weight: 700;
+    color: #E91E63;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .celebration-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+}
+
+.btn-play-again {
+  padding: 12px 28px;
+  background: $purple;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $purple-dark;
+    transform: translateY(-2px);
+  }
+}
+
+.btn-back-hub {
+  padding: 12px 28px;
+  background: transparent;
+  color: $purple;
+  border: 2px solid $purple;
+  border-radius: $radius-sm;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $purple;
+    color: #fff;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  50% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+// ══════════════════════════════════════
+// 📱 Mobile
+// ══════════════════════════════════════
+@media (max-width: 640px) {
+  .bubble-container {
+    padding: 12px;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    h2 {
+      font-size: 1.1rem;
+      order: -1;
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .bubble-grid {
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .bubble {
+    max-width: 48px;
+  }
+
+  .celebration-card {
+    padding: 28px 24px;
+    margin: 16px;
+  }
+}
