@@ -80,17 +80,19 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
+        
         fields = [
             'id', 'alias', 'display_name', 'avatar', 'avatar_emoji',
             'user_type', 'status', 'custom_status', 'bio', 'theme',
-            'is_verified', 'consent_given', 'consent_date',
+            'is_verified', 'is_staff', 'consent_given', 'consent_date',
             'data_sharing_mood', 'data_sharing_journal',
             'notify_mood_reminder', 'notify_journal_nudge',
             'notify_selfcare_reminder', 'notify_community_messages',
             'notify_affirmations',
             'last_mood_checkin', 'created_at',
         ]
-        read_only_fields = ['id', 'alias', 'is_verified', 'created_at']
+
+        read_only_fields = ['id', 'alias', 'is_verified', 'is_staff', 'created_at']
 
     def get_avatar_emoji(self, obj):
         for avatar in AVATAR_CHOICES:

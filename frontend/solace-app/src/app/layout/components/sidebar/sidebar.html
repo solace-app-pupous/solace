@@ -46,6 +46,18 @@
         <span class="item-label">{{ item.label }}</span>
       </a>
     }
+
+    <!-- Admin — Staff Only -->
+    @if (isStaff()) {
+      <a
+        class="sidebar-item"
+        routerLink="/admin"
+        routerLinkActive="active"
+      >
+        <span class="item-icon">📊</span>
+        <span class="item-label">Admin</span>
+      </a>
+    }
   </nav>
 
   <!-- Theme Toggle -->

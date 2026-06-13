@@ -10,6 +10,7 @@ export interface User {
   bio: string;
   theme: string;
   is_verified: boolean;
+  is_staff: boolean;  
   consent_given: boolean;
   consent_date: string | null;
   data_sharing_mood: boolean;

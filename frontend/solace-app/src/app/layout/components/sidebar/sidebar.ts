@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -25,16 +25,14 @@ export class SidebarComponent {
     { icon: '📊', label: 'Progress', route: '/progress' },
     { icon: '🧘', label: 'Breathe', route: '/breathe' },
     { icon: '✅', label: 'Self-Care', route: '/selfcare' },
-    
   ];
 
   bottomItems: SidebarItem[] = [
     { icon: '🆘', label: 'Emergency', route: '/emergency' },
-    // In your nav items array, add:
     { icon: '🎮', label: 'Games', route: '/games' },
     { icon: '👤', label: 'Profile', route: '/profile' },
     { icon: '🔒', label: 'Privacy', route: '/privacy' },
-    { icon: '📊', label: 'Admin', route: '/admin' },
+    // Admin REMOVED from here — handled separately in HTML
   ];
 
   constructor(
@@ -42,6 +40,11 @@ export class SidebarComponent {
     public themeService: ThemeService,
     private router: Router
   ) {}
+
+  isStaff(): boolean {
+    const user = this.authService.currentUser();
+    return user?.is_staff === true;
+  }
 
   logout(): void {
     this.authService.logout();

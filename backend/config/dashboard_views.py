@@ -4,6 +4,7 @@ The Grand Finale — one endpoint to rule them all.
 Everything the frontend needs on login, in a single response.
 """
 import random
+from apps.accounts.models import User
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -318,8 +319,9 @@ def admin_dashboard(request):
     new_users_month = User.objects.filter(date_joined__gte=month_ago).count()
 
     # Active today = users who logged a mood, journal, or selfcare today
+    # ✅ NEW
     active_today = User.objects.filter(
-        moodentry__created_at__date=today
+        mood_entries__created_at__date=today
     ).distinct().count()
 
     # --- Mood Stats ---
