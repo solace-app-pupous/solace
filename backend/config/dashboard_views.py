@@ -285,3 +285,116 @@ def _time_ago(dt):
     if minutes > 0:
         return f"{minutes}m ago"
     return "just now"
+
+
+# ----------------------------------------------------------
+# ADMIN DASHBOARD
+# ----------------------------------------------------------
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def admin_dashboard(request):
+    """
+    GET /api/admin/dashboard/
+    Admin-only dashboard — system-wide stats.
+    Only accessible by staff/superusers.
+    """
+    from apps.accounts.models import User
+    from apps.moods.models import MoodEntry
+    from apps.journals.models import JournalEntry
+    from apps.wellness.models import SelfCareLog, BreathingSession
+
+    user = request.user
+    if not user.is_staff:
+        return Response({'error': 'Admin access required.'}, status=403)
+
+    now = timezone.now()
+    today = timezone.localdate()
+    week_ago = now - timedelta(days=7)
+    month_ago = now - timedelta(days=30)
+
+    # --- User Stats ---
+    total_users = User.objects.filter(is_active=True).count()
+    new_users_week = User.objects.filter(date_joined__gte=week_ago).count()
+    new_users_month = User.objects.filter(date_joined__gte=month_ago).count()
+
+    # Active today = users who logged a mood, journal, or selfcare today
+    active_today = User.objects.filter(
+        moodentry__created_at__date=today
+    ).distinct().count()
+
+    # --- Mood Stats ---
+    total_moods = MoodEntry.objects.count()
+    moods_today = MoodEntry.objects.filter(created_at__date=today).count()
+    moods_week = MoodEntry.objects.filter(created_at__gte=week_ago).count()
+
+    # Top moods this week
+    top_moods = (
+        MoodEntry.objects.filter(created_at__gte=week_ago)
+        .values('mood')
+        .annotate(count=Count('id'))
+        .order_by('-count')[:5]
+    )
+
+    # --- Journal Stats ---
+    total_journals = JournalEntry.objects.count()
+    journals_today = JournalEntry.objects.filter(created_at__date=today).count()
+    journals_week = JournalEntry.objects.filter(created_at__gte=week_ago).count()
+    total_words = JournalEntry.objects.aggregate(w=Sum('word_count'))['w'] or 0
+
+    # --- Wellness Stats ---
+    total_selfcare = SelfCareLog.objects.count()
+    selfcare_today = SelfCareLog.objects.filter(date=today).count()
+    avg_selfcare = SelfCareLog.objects.aggregate(avg=Avg('completion_score'))['avg']
+
+    total_breathing = BreathingSession.objects.count()
+    breathing_minutes = round(
+        (BreathingSession.objects.aggregate(s=Sum('duration_seconds'))['s'] or 0) / 60, 1
+    )
+
+    # --- Recent Users ---
+    recent_users = list(
+        User.objects.filter(is_active=True)
+        .order_by('-date_joined')[:10]
+        .values('id', 'username', 'alias', 'user_type', 'date_joined', 'is_staff')
+    )
+    for u in recent_users:
+        u['date_joined'] = u['date_joined'].isoformat()
+
+    # --- User Type Distribution ---
+    user_types = list(
+        User.objects.filter(is_active=True)
+        .values('user_type')
+        .annotate(count=Count('id'))
+        .order_by('-count')
+    )
+
+    return Response({
+        'overview': {
+            'total_users': total_users,
+            'active_today': active_today,
+            'new_users_week': new_users_week,
+            'new_users_month': new_users_month,
+            'total_moods': total_moods,
+            'total_journals': total_journals,
+            'total_words': total_words,
+        },
+        'mood_stats': {
+            'today': moods_today,
+            'this_week': moods_week,
+            'top_moods': list(top_moods),
+        },
+        'journal_stats': {
+            'today': journals_today,
+            'this_week': journals_week,
+        },
+        'wellness_stats': {
+            'selfcare_logs_today': selfcare_today,
+            'selfcare_total': total_selfcare,
+            'selfcare_avg_score': round(avg_selfcare, 1) if avg_selfcare else 0,
+            'breathing_sessions': total_breathing,
+            'breathing_minutes': breathing_minutes,
+        },
+        'recent_users': recent_users,
+        'user_types': user_types,
+        'generated_at': now.isoformat(),
+    })

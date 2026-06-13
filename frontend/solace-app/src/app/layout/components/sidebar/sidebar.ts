@@ -34,6 +34,7 @@ export class SidebarComponent {
     { icon: '🎮', label: 'Games', route: '/games' },
     { icon: '👤', label: 'Profile', route: '/profile' },
     { icon: '🔒', label: 'Privacy', route: '/privacy' },
+    { icon: '📊', label: 'Admin', route: '/admin' },
   ];
 
   constructor(

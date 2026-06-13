@@ -158,6 +158,13 @@ export const routes: Routes = [
             .then(m => m.SlidePuzzleComponent),
         canActivate: [authGuard]
         },
+        {
+          path: 'admin',
+          loadComponent: () =>
+            import('./features/admin/components/admin-dashboard/admin-dashboard')
+              .then(m => m.AdminDashboardComponent),
+          canActivate: [authGuard]
+        },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },

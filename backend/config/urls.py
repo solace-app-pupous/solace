@@ -3,6 +3,7 @@ SOLACE — Main URL Configuration
 Mental Health Companion for PUP-OUS Students
 Phase 1 Complete — 15 Chapters, 62+ API Endpoints
 """
+from .dashboard_views import dashboard, admin_dashboard
 from django.contrib import admin
 from django.urls import path, include
 from .api_views import api_root, health_check, version_info, endpoint_list
@@ -19,6 +20,7 @@ urlpatterns = [
 
     # Dashboard
     path('api/dashboard/', dashboard, name='dashboard'),
+    path('api/admin/dashboard/', admin_dashboard, name='admin-dashboard'),  # Admin-specific dashboard endpoint
 
     # API Modules
     path('api/auth/', include('apps.accounts.urls')),

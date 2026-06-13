@@ -1,0 +1,174 @@
+<!-- ============================================
+     📊 Admin Dashboard — Solace
+     System-wide stats & user management
+     ============================================ -->
+
+<div class="admin-container">
+
+  <!-- ── Loading ── -->
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <p>Loading admin dashboard...</p>
+  </div>
+
+  <!-- ── Error ── -->
+  <div class="error-state" *ngIf="!loading() && error()">
+    <div class="error-card">
+      <span class="error-icon">🔒</span>
+      <h3>Access Denied</h3>
+      <p>{{ error() }}</p>
+    </div>
+  </div>
+
+  <!-- ── Dashboard Content ── -->
+  <div class="admin-content" *ngIf="!loading() && data()">
+
+    <!-- ═══ HEADER ═══ -->
+    <div class="admin-header">
+      <div class="header-left">
+        <h1>📊 Admin Dashboard</h1>
+        <p>System overview — Solace Mental Health Companion</p>
+      </div>
+      <div class="header-right">
+        <span class="last-updated">
+          Updated: {{ data()!.generated_at | date:'shortTime' }}
+        </span>
+        <button class="btn-refresh" (click)="refreshData()">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- ═══ OVERVIEW CARDS ═══ -->
+    <div class="overview-grid">
+      <div class="stat-card users">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ data()!.overview.total_users }}</span>
+          <span class="stat-label">Total Users</span>
+          <span class="stat-sub">+{{ data()!.overview.new_users_week }} this week</span>
+        </div>
+      </div>
+
+      <div class="stat-card active">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ data()!.overview.active_today }}</span>
+          <span class="stat-label">Active Today</span>
+          <span class="stat-sub">Logged mood/journal/selfcare</span>
+        </div>
+      </div>
+
+      <div class="stat-card moods">
+        <div class="stat-icon">😊</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ data()!.overview.total_moods }}</span>
+          <span class="stat-label">Mood Check-Ins</span>
+          <span class="stat-sub">{{ data()!.mood_stats.today }} today</span>
+        </div>
+      </div>
+
+      <div class="stat-card journals">
+        <div class="stat-icon">📓</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ data()!.overview.total_journals }}</span>
+          <span class="stat-label">Journal Entries</span>
+          <span class="stat-sub">{{ data()!.overview.total_words | number }} words</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DETAILS GRID ═══ -->
+    <div class="details-grid">
+
+      <!-- Top Moods This Week -->
+      <div class="detail-card">
+        <h3>😊 Top Moods This Week</h3>
+        <div class="mood-list" *ngIf="data()!.mood_stats.top_moods.length > 0">
+          <div class="mood-row" *ngFor="let m of data()!.mood_stats.top_moods">
+            <span class="mood-emoji">{{ getMoodEmoji(m.mood) }}</span>
+            <span class="mood-name">{{ m.mood }}</span>
+            <div class="mood-bar-track">
+              <div class="mood-bar-fill"
+                [style.width.%]="(m.count / data()!.mood_stats.this_week) * 100">
+              </div>
+            </div>
+            <span class="mood-count">{{ m.count }}</span>
+          </div>
+        </div>
+        <p class="empty-state" *ngIf="data()!.mood_stats.top_moods.length === 0">
+          No mood entries this week yet.
+        </p>
+      </div>
+
+      <!-- Wellness Stats -->
+      <div class="detail-card">
+        <h3>🌿 Wellness Overview</h3>
+        <div class="wellness-grid">
+          <div class="wellness-item">
+            <span class="w-icon">✅</span>
+            <span class="w-value">{{ data()!.wellness_stats.selfcare_logs_today }}</span>
+            <span class="w-label">Self-Care Today</span>
+          </div>
+          <div class="wellness-item">
+            <span class="w-icon">📊</span>
+            <span class="w-value">{{ data()!.wellness_stats.selfcare_avg_score }}/7</span>
+            <span class="w-label">Avg Score</span>
+          </div>
+          <div class="wellness-item">
+            <span class="w-icon">🌬️</span>
+            <span class="w-value">{{ data()!.wellness_stats.breathing_sessions }}</span>
+            <span class="w-label">Breathing Sessions</span>
+          </div>
+          <div class="wellness-item">
+            <span class="w-icon">⏱️</span>
+            <span class="w-value">{{ data()!.wellness_stats.breathing_minutes }}m</span>
+            <span class="w-label">Breathing Time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Types -->
+      <div class="detail-card">
+        <h3>🎓 User Distribution</h3>
+        <div class="type-list">
+          <div class="type-row" *ngFor="let t of data()!.user_types">
+            <span class="type-label">{{ getUserTypeLabel(t.user_type) }}</span>
+            <span class="type-count">{{ t.count }}</span>
+          </div>
+        </div>
+        <div class="type-summary">
+          <span>📈 +{{ data()!.overview.new_users_month }} new this month</span>
+        </div>
+      </div>
+
+      <!-- Recent Users -->
+      <div class="detail-card users-card">
+        <h3>👥 Recent Users</h3>
+        <div class="users-table">
+          <div class="table-header">
+            <span>Alias</span>
+            <span>Type</span>
+            <span>Joined</span>
+            <span>Role</span>
+          </div>
+          <div class="table-row" *ngFor="let u of data()!.recent_users">
+            <span class="user-alias">{{ u.alias }}</span>
+            <span class="user-type">{{ u.user_type }}</span>
+            <span class="user-date">{{ u.date_joined | date:'shortDate' }}</span>
+            <span class="user-role">
+              <span class="role-badge" [class.staff]="u.is_staff">
+                {{ u.is_staff ? '⭐ Staff' : '👤 User' }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <div class="admin-footer">
+      <p>🔒 Admin data is only visible to staff accounts. User privacy is protected per RA 10173.</p>
+    </div>
+
+  </div>
+</div>
